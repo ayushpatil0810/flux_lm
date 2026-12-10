@@ -11,14 +11,15 @@ import { Button } from "@/components/base/buttons/button";
 import { Drawer, DrawerBody, DrawerHeader } from "@/components/base/drawer/drawer";
 import { Tooltip, TooltipTrigger } from "@/components/base/tooltip/tooltip";
 import { FluxLogo } from "@/components/foundations/logo/flux-logo";
+import { FluxArtifactsPanel } from "@/components/flux/artifacts/flux-artifacts-panel";
+import { FluxArtifactsRail } from "@/components/flux/artifacts/flux-artifacts-rail";
 import { FluxChatView } from "@/components/flux/chat/flux-chat-view";
 import { MemoriesDrawer } from "@/components/flux/memories/memories-drawer";
 import { EditWorkspaceModal } from "@/components/flux/workspaces/edit-workspace-modal";
 import { FluxSourcesPanel } from "@/components/flux/sources/flux-sources-panel";
 import { FluxSourcesRail } from "@/components/flux/sources/flux-sources-rail";
 import { ImportSourceModal } from "@/components/flux/sources/import-source-modal";
-import { SidebarArtifacts } from "@/components/artifacts/sidebar-artifacts";
-import { SidebarArtifactsRail } from "@/components/artifacts/sidebar-artifacts-rail";
+
 import { useWorkspaceContext } from "@/components/shell/workspace-context";
 import {
   useWorkspacePanel,
@@ -182,7 +183,7 @@ export function WorkspaceView({ workspaceId }: WorkspaceViewProps) {
           className="hidden h-full shrink-0 flex-col overflow-hidden rounded-3xl bg-background-secondary-default md:flex"
           style={{ width: rightResize.width }}
         >
-          <SidebarArtifacts
+          <FluxArtifactsPanel
             workspaceId={workspaceId}
             onClose={() => setRightOpen(false)}
           />
@@ -193,7 +194,7 @@ export function WorkspaceView({ workspaceId }: WorkspaceViewProps) {
           className="hidden h-full shrink-0 ps-3 md:flex"
         >
           <div className="flex h-full flex-col overflow-hidden rounded-3xl bg-background-secondary-default">
-            <SidebarArtifactsRail
+            <FluxArtifactsRail
               workspaceId={workspaceId}
               onExpand={() => setRightOpen(true)}
               onPreviewArtifact={(id) => {
@@ -236,7 +237,7 @@ export function WorkspaceView({ workspaceId }: WorkspaceViewProps) {
           description={workspace?.title}
         />
         <DrawerBody className="flex min-h-0 flex-1 flex-col overflow-hidden p-0">
-          <SidebarArtifacts workspaceId={workspaceId} />
+          <FluxArtifactsPanel workspaceId={workspaceId} />
         </DrawerBody>
       </Drawer>
 

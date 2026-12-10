@@ -1,0 +1,89 @@
+import * as React from "react";
+import {
+  RiArticleLine,
+  RiCheckboxCircleLine,
+  RiFileTextLine,
+  RiMindMap,
+  RiQuestionAnswerLine,
+  RiStackLine,
+} from "@remixicon/react";
+
+import type { ArtifactType } from "@/lib/api";
+
+export const ARTIFACT_TYPE_ICONS: Record<
+  ArtifactType,
+  typeof RiFileTextLine
+> = {
+  SUMMARY: RiFileTextLine,
+  TAKEAWAYS: RiCheckboxCircleLine,
+  FLASHCARDS: RiStackLine,
+  QUIZ: RiQuestionAnswerLine,
+  MINDMAP: RiMindMap,
+  REPORT: RiArticleLine,
+};
+
+export const ARTIFACT_TYPE_LABELS: Record<ArtifactType, string> = {
+  SUMMARY: "Summary",
+  TAKEAWAYS: "Key takeaways",
+  FLASHCARDS: "Flashcards",
+  QUIZ: "Quiz",
+  MINDMAP: "Mind map",
+  REPORT: "Report",
+};
+
+export const ARTIFACT_TYPE_DESCRIPTIONS: Record<ArtifactType, string> = {
+  SUMMARY: "A tight prose overview of the material.",
+  TAKEAWAYS: "The main points as a scannable list.",
+  FLASHCARDS: "Prompt and answer cards for review.",
+  QUIZ: "Multiple-choice questions with explanations.",
+  MINDMAP: "A hierarchical outline of the concepts.",
+  REPORT: "A longer, structured write-up with sections.",
+};
+
+export const ARTIFACT_TYPE_ORDER: ArtifactType[] = [
+  "SUMMARY",
+  "TAKEAWAYS",
+  "FLASHCARDS",
+  "QUIZ",
+  "MINDMAP",
+  "REPORT",
+];
+
+export const ARTIFACT_TYPE_COLOR_CLASSES: Record<ArtifactType, string> = {
+  SUMMARY: "text-accent-600",
+  TAKEAWAYS: "text-chart-4",
+  FLASHCARDS: "text-chart-5",
+  QUIZ: "text-state-success-text",
+  MINDMAP: "text-chart-2",
+  REPORT: "text-chart-1",
+};
+
+export function cleanArtifactTitle(title: string): string {
+  if (!title) return "";
+  return title
+    .replace(
+      /\s*·\s*(\d{1,4}[-/.]\d{1,2}[-/.]\d{1,4}|\d{1,2}[-/.]\d{1,2}[-/.]\d{1,4}|[A-Za-z]{3,9}\s+\d{1,2}(?:st|nd|rd|th)?,?\s*\d{4}|\d{1,2}\s+[A-Za-z]{3,9},?\s*\d{4}).*$/,
+      "",
+    )
+    .replace(/\s*·\s*\d{1,4}[-/.]\d{1,2}.*$/, "")
+    .trim();
+}
+
+export function ArtifactTypeIcon({
+  type,
+  className,
+}: {
+  type: ArtifactType;
+  className?: string;
+}) {
+  const Icon = ARTIFACT_TYPE_ICONS[type];
+  return (
+    <Icon
+      className={
+        className ??
+        `size-4.5 shrink-0 ${ARTIFACT_TYPE_COLOR_CLASSES[type]}`
+      }
+      aria-hidden
+    />
+  );
+}
