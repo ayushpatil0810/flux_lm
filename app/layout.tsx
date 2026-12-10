@@ -2,9 +2,9 @@ import type { Metadata, Viewport } from "next";
 import {
   Inter,
   Geist_Mono,
+  JetBrains_Mono,
   Schibsted_Grotesk,
 } from "next/font/google";
-import "./globals.css";
 import { Providers } from "@/components/providers";
 import { cn } from "@/lib/utils";
 
@@ -16,10 +16,16 @@ const schibstedGrotesk = Schibsted_Grotesk({
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
+  axes: ["opsz"],
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-mono-source",
   subsets: ["latin"],
 });
 
@@ -68,6 +74,7 @@ export default function RootLayout({
         schibstedGrotesk.variable,
         inter.variable,
         geistMono.variable,
+        jetbrainsMono.variable,
       )}
     >
       <body className="flex min-h-full flex-col">
