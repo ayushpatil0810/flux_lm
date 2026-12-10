@@ -1,4 +1,4 @@
 export {
-  listMemories as GET,
-  createMemory as POST,
+  listMemoriesHandler as GET,
+  createMemoryHandler as POST,
 } from "@/server/modules/memory/memory.controller";

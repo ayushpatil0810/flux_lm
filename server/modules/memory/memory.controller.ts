@@ -10,7 +10,7 @@ import { createMemorySchema, updateMemorySchema } from "./memory.validator";
  * Handles GET /api/memories
  * Fetches all memories for the authenticated user.
  */
-export const listMemories = asyncHandler(async (req: NextRequest) => {
+export const listMemoriesHandler = asyncHandler(async (req: NextRequest) => {
   const user = await getAuthenticatedUser(req);
   const memories = await memoryService.getUserMemories(user.id);
   return ApiResponse.success(memories);
@@ -20,7 +20,7 @@ export const listMemories = asyncHandler(async (req: NextRequest) => {
  * Handles POST /api/memories
  * Manually creates a new memory for the authenticated user.
  */
-export const createMemory = asyncHandler(async (req: NextRequest) => {
+export const createMemoryHandler = asyncHandler(async (req: NextRequest) => {
   const user = await getAuthenticatedUser(req);
   const input = await parseValidatedBody(req, createMemorySchema);
 
@@ -32,7 +32,7 @@ export const createMemory = asyncHandler(async (req: NextRequest) => {
  * Handles PATCH /api/memories/[id]
  * Updates an existing memory's text.
  */
-export const updateMemory = asyncHandler(
+export const updateMemoryHandler = asyncHandler(
   async (
     req: NextRequest,
     { params }: { params: Promise<{ id: string }> },
@@ -50,7 +50,7 @@ export const updateMemory = asyncHandler(
  * Handles DELETE /api/memories/[id]
  * Deletes a specific memory.
  */
-export const deleteMemory = asyncHandler(
+export const deleteMemoryHandler = asyncHandler(
   async (
     req: NextRequest,
     { params }: { params: Promise<{ id: string }> },
