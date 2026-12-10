@@ -1,6 +1,6 @@
 import { db } from "@/server/db";
 import { conversation, message } from "@/server/db/schema";
-import { and, desc, eq, count, sql } from "drizzle-orm";
+import { and, desc, eq, sql } from "drizzle-orm";
 import {
   CreateConversationInput,
   RepositoryAddMessageInput,
@@ -30,11 +30,12 @@ export class ConversationRepository {
    * @param id - Conversation unique identifier.
    * @returns Conversation record or null if not found.
    */
-  static async findById(id: string) {
+  static async findById(id: string, workspaceId?: string) {
     const [result] = await db
       .select()
       .from(conversation)
-      .where(eq(conversation.id, id))
+      .where(and(eq(conversation.id, id),
+        workspaceId === undefined ? undefined : eq(conversation.workspaceId, workspaceId)))
       .limit(1);
 
     return result || null;
@@ -122,30 +123,48 @@ export class ConversationRepository {
    * @returns Inserted message record.
    */
   static async addMessage(input: RepositoryAddMessageInput) {
-    const [newMsg] = await db
-      .insert(message)
-      .values({
+    return db.transaction(async (tx) => {
+      const insertion = tx.insert(message).values({
+        id: input.id,
         conversationId: input.conversationId,
         role: input.role,
         content: input.content,
         citations: input.citations || null,
-      })
-      .returning();
+      });
+      const [newMsg] = await (input.id
+        ? insertion.onConflictDoNothing({ target: message.id }).returning()
+        : insertion.returning());
 
-    // Touch conversation updatedAt timestamp and increment summaryMessageCount
-    const [updatedConv] = await db
-      .update(conversation)
-      .set({
-        updatedAt: new Date(),
-        summaryMessageCount: sql`${conversation.summaryMessageCount} + 1`,
-      })
-      .where(eq(conversation.id, input.conversationId))
-      .returning({ summaryMessageCount: conversation.summaryMessageCount });
+      if (!newMsg) {
+        const [existing] = await tx.select().from(message).where(and(
+          eq(message.id, input.id!),
+          eq(message.conversationId, input.conversationId),
+          eq(message.role, input.role),
+        ));
+        if (!existing) throw new Error("Message ID does not belong to this conversation");
+        return { ...existing, messageCount: 0 };
+      }
 
-    return {
-      ...newMsg,
-      messageCount: updatedConv?.summaryMessageCount ?? 0,
-    };
+      const [updatedConv] = await tx
+        .update(conversation)
+        .set({
+          updatedAt: new Date(),
+          summaryMessageCount: sql`${conversation.summaryMessageCount} + 1`,
+        })
+        .where(eq(conversation.id, input.conversationId))
+        .returning({ summaryMessageCount: conversation.summaryMessageCount });
+
+      return { ...newMsg, messageCount: updatedConv?.summaryMessageCount ?? 0 };
+    });
+  }
+
+  static async findMessage(conversationId: string, id: string, role: "USER" | "ASSISTANT") {
+    const [result] = await db.select().from(message).where(and(
+      eq(message.conversationId, conversationId),
+      eq(message.id, id),
+      eq(message.role, role),
+    ));
+    return result ?? null;
   }
 
   /**
@@ -155,12 +174,22 @@ export class ConversationRepository {
    * @param limit - Optional maximum number of recent messages to return.
    * @returns Array of message records.
    */
-  static async findMessages(conversationId: string, limit?: number) {
+  static async findMessages(
+    conversationId: string,
+    limit?: number,
+    beforeId?: string,
+  ) {
     const query = db
       .select()
       .from(message)
-      .where(eq(message.conversationId, conversationId))
-      .orderBy(desc(message.createdAt));
+      .where(and(
+        eq(message.conversationId, conversationId),
+        beforeId ? sql`(${message.createdAt}, ${message.id}) < (
+          SELECT prior.created_at, prior.id FROM message AS prior
+          WHERE prior.id = ${beforeId} AND prior.conversation_id = ${conversationId}
+        )` : undefined,
+      ))
+      .orderBy(desc(message.createdAt), desc(message.id));
 
     if (limit) {
       const recentMessages = await query.limit(limit);

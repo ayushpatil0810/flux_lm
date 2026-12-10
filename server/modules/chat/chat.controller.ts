@@ -5,6 +5,7 @@ import { checkRateLimit } from "@/server/utils/rate-limiter";
 import { parseValidatedBody } from "@/server/utils/request";
 import { ConversationService } from "@/server/modules/conversation/conversation.service";
 import { streamChatSchema } from "@/server/modules/conversation/conversation.validator";
+import { CHAT_STREAM_TYPE } from "@/lib/api/chat-events";
 
 /**
  * Handles POST /api/workspaces/[id]/chat
@@ -27,6 +28,11 @@ export const streamWorkspaceChat = asyncHandler(
       workspaceId,
       user.id,
       input,
+      req.signal,
+      req.headers
+        .get("accept")
+        ?.split(",")
+        .some((type) => type.trim() === CHAT_STREAM_TYPE) ?? false,
     );
   },
 );

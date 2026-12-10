@@ -18,7 +18,11 @@ function getMem0Client(): MemoryClient {
  * Searches the user's long-term memory for relevant context.
  * Returns an array of memory objects if found.
  */
-export async function searchUserMemories(userId: string, query: string) {
+export async function searchUserMemories(
+  userId: string,
+  query: string,
+  workspaceId: string,
+) {
   if (!env.MEM0_API_KEY) {
     logger.warn({ userId }, "[Mem0] MEM0_API_KEY not set. Skipping search.");
     return [] as { memory: string }[];
@@ -28,9 +32,16 @@ export async function searchUserMemories(userId: string, query: string) {
     const response = await getMem0Client().search(query, {
       filters: { user_id: userId },
     });
-    return response.results.map((result) => ({
-      memory: result.memory || "",
-    }));
+    return response.results
+      .filter((result) => {
+        const metadata: unknown = result.metadata;
+        if (!metadata || typeof metadata !== "object") return true;
+        if ("source" in metadata && metadata.source === "learned") {
+          return "workspaceId" in metadata && metadata.workspaceId === workspaceId;
+        }
+        return !("workspaceId" in metadata) || metadata.workspaceId === workspaceId;
+      })
+      .map((result) => ({ memory: result.memory || "" }));
   } catch (error) {
     logger.error({ userId, error }, "[Mem0] Failed to search user memories.");
     return [] as { memory: string }[];

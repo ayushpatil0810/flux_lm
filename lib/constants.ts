@@ -38,5 +38,5 @@ export const RAG_HYDE_MODEL = "gpt-5.4-mini";
 /** Enqueue a conversation summary job every N persisted messages. */
 export const CONVERSATION_SUMMARY_INTERVAL = 8;
 
-/** Max recent UI messages sent to the model when a rolling summary exists. */
+/** Maximum recent persisted messages included in the chat model context. */
 export const RECENT_MESSAGE_WINDOW = 12;

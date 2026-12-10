@@ -120,6 +120,7 @@ export interface ChatRequestMessage {
 /** Request body for POST /api/workspaces/[id]/chat (plain text stream response). */
 export interface StreamChatRequest {
   conversationId?: string;
+  resumeRunId?: string;
   messages: ChatRequestMessage[];
   model?: ChatModel;
   webSearch?: boolean;

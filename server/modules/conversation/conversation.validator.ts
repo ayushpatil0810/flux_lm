@@ -20,6 +20,8 @@ export const createConversationSchema = z.object({
  * Zod validation schema for adding a message to a conversation.
  */
 const citationSchema = z.object({
+  label: z.string().regex(/^(?:W)?[1-9]\d*$/).optional(),
+  url: z.url({ protocol: /^https?$/ }).optional(),
   sourceId: z.string(),
   sourceTitle: z.string(),
   sourceType: z.string(),
@@ -63,6 +65,7 @@ const uiMessageSchema = z
  */
 export const streamChatSchema = z.object({
   conversationId: z.string().optional(),
+  resumeRunId: z.string().min(1).max(64).optional(),
   messages: z.array(uiMessageSchema).min(1, "messages array is required"),
   model: z.enum(CHAT_MODELS).optional(),
   webSearch: z.boolean().optional(),

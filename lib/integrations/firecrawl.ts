@@ -11,6 +11,11 @@ const firecrawl = new Firecrawl({
   apiKey: env.FIRECRAWL_API_KEY ?? "",
 });
 
+const firecrawlSearch = new Firecrawl({
+  apiKey: env.FIRECRAWL_API_KEY ?? "",
+  maxRetries: 0,
+});
+
 /**
  * Scrapes a single web URL and extracts clean Markdown content and page metadata.
  *
@@ -39,9 +44,11 @@ export async function scrapeUrl(url: string) {
  * @param limit - Maximum number of search results to return (default 5).
  * @returns Search results containing web page data and markdown content.
  */
-export async function searchWeb(query: string, limit = 5) {
-  const results = await firecrawl.search(query, {
+export async function searchWeb(query: string, limit = 5, timeout?: number) {
+  const results = await firecrawlSearch.search(query, {
     limit,
+    timeout,
+    sources: ["web"],
     scrapeOptions: {
       formats: ["markdown"],
       onlyMainContent: true,

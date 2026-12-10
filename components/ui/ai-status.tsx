@@ -5,9 +5,9 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
-export function AiStatus({ state }: { state: "thinking" | "writing" }) {
+export function AiStatus({ state, label }: { state: "thinking" | "writing"; label?: string }) {
   const reducedMotion = useReducedMotion();
-  const label = state === "thinking" ? "Thinking…" : "Writing…";
+  const statusLabel = label ?? (state === "thinking" ? "Thinking…" : "Writing…");
 
   return (
     <div
@@ -65,7 +65,7 @@ export function AiStatus({ state }: { state: "thinking" | "writing" }) {
           </motion.svg>
         </AnimatePresence>
       </span>
-      <span>{label}</span>
+      <span>{statusLabel}</span>
     </div>
   );
 }

@@ -12,7 +12,6 @@ import {
   shouldRetry,
   streamWorkspaceChat,
   type ChatModel,
-  type ChatRequestMessage,
   type Message,
 } from "@/lib/api";
 import { CHAT_MODEL, CHAT_MODELS } from "@/lib/constants";
@@ -75,6 +74,7 @@ export function ChatView({ workspaceId }: ChatViewProps) {
     null,
   );
   const abortRef = React.useRef<AbortController | null>(null);
+  const [openedAt] = React.useState(Date.now);
 
   /**
    * Once the user sends their first message, keep the MessageList mounted
@@ -109,9 +109,12 @@ export function ChatView({ workspaceId }: ChatViewProps) {
     };
   }, [workspaceId]);
 
-  async function send(text: string) {
+  async function send(
+    text: string,
+    resume?: { conversationId: string; runId: string },
+  ) {
     const content = text.trim();
-    if (!content || stream) return;
+    if (!content || stream || abortRef.current) return;
 
     hasEverStreamedRef.current = true;
     setStreamError(null);
@@ -123,40 +126,41 @@ export function ChatView({ workspaceId }: ChatViewProps) {
     setStream(newStream);
     lastStreamRef.current = newStream;
 
-    const history: ChatRequestMessage[] = (messagesQuery.data ?? []).map(
-      toRequestMessage,
-    );
-    history.push({ role: "user", parts: [{ type: "text", text: content }] });
-
     const controller = new AbortController();
     abortRef.current = controller;
 
     try {
-      const { conversationId: returnedId } = await streamWorkspaceChat(
+      const { conversationId: returnedId, runId: returnedRunId } = await streamWorkspaceChat(
         workspaceId,
         {
-          conversationId: activeConversationId,
-          messages: history,
+          conversationId: resume?.conversationId ?? activeConversationId,
+          resumeRunId: resume?.runId,
+          messages: [{ role: "user", parts: [{ type: "text", text: content }] }],
           model: effectiveModel,
           webSearch,
         },
         {
           signal: controller.signal,
-          onChunk: (chunk) =>
-            setStream((current) => {
-              if (!current) return current;
-              const updated = {
-                ...current,
-                assistantText: current.assistantText + chunk,
-                isStreaming: true,
-              };
-              lastStreamRef.current = updated;
-              return updated;
-            }),
+          onProgress(stage) {
+            const current = lastStreamRef.current;
+            if (!current || abortRef.current !== controller) return;
+            const updated = { ...current, stage };
+            lastStreamRef.current = updated;
+            setStream(updated);
+          },
+          onChunk(chunk) {
+            const current = lastStreamRef.current;
+            if (!current || abortRef.current !== controller) return;
+            const updated = { ...current, assistantText: current.assistantText + chunk };
+            lastStreamRef.current = updated;
+            setStream(updated);
+          },
         },
       );
 
-      const targetId = returnedId ?? activeConversationId;
+      if (abortRef.current !== controller) return;
+      const targetId = returnedId ?? resume?.conversationId ?? activeConversationId;
+      const assistantText = lastStreamRef.current?.assistantText ?? "";
       if (targetId) {
         setSelectedConversationId(targetId);
       }
@@ -178,25 +182,31 @@ export function ChatView({ workspaceId }: ChatViewProps) {
           );
         } catch {
           // If network fetch fails, keep optimistic messages in query cache so they never disappear
-          const fallbackMessages: Message[] = [
-            ...(messagesQuery.data ?? []),
-            {
-              id: `opt-user-${Date.now()}`,
+          const fallbackMessages = [...(messagesQuery.data ?? [])];
+          const fallbackId = `opt-${targetId}-${fallbackMessages.length}`;
+          if (!fallbackMessages.some((message) => message.id === returnedRunId)) {
+            fallbackMessages.push({
+              id: returnedRunId ?? `${fallbackId}-user`,
               conversationId: targetId,
               role: "USER",
               content,
               citations: null,
               createdAt: new Date().toISOString(),
-            },
-            {
-              id: `opt-asst-${Date.now()}`,
+            });
+          }
+          const replyId = returnedRunId
+            ? `reply-${returnedRunId}`
+            : `${fallbackId}-assistant`;
+          if (!fallbackMessages.some((message) => message.id === replyId)) {
+            fallbackMessages.push({
+              id: replyId,
               conversationId: targetId,
               role: "ASSISTANT",
-              content: lastStreamRef.current?.assistantText ?? "",
+              content: assistantText,
               citations: null,
               createdAt: new Date().toISOString(),
-            },
-          ];
+            });
+          }
           queryClient.setQueryData(
             queryKeys.conversations.messages(targetId),
             fallbackMessages,
@@ -210,12 +220,19 @@ export function ChatView({ workspaceId }: ChatViewProps) {
       });
 
       // Clear stream now that messages are committed to the cache
-      setStream(null);
-      lastStreamRef.current = null;
+      if (abortRef.current === controller) {
+        setStream(null);
+        lastStreamRef.current = null;
+      }
     } catch (error) {
+      if (abortRef.current !== controller) return;
+      const streamIds = error as {
+        conversationId?: string | null;
+        runId?: string | null;
+      };
       const returnedId =
-        (error as { conversationId?: string | null })?.conversationId ??
-        activeConversationId;
+        streamIds?.conversationId ?? resume?.conversationId ?? activeConversationId;
+      const runId = streamIds?.runId ?? resume?.runId;
       if (returnedId) {
         setSelectedConversationId(returnedId);
       }
@@ -237,7 +254,12 @@ export function ChatView({ workspaceId }: ChatViewProps) {
       lastStreamRef.current = null;
       setStream(null);
       const message = getErrorMessage(error);
-      setStreamError({ userText: content, message });
+      setStreamError({
+        userText: content,
+        message,
+        resume:
+          returnedId && runId ? { conversationId: returnedId, runId } : undefined,
+      });
       if (error instanceof ApiClientError && error.isRateLimited) {
         push({
           variant: "destructive",
@@ -245,13 +267,19 @@ export function ChatView({ workspaceId }: ChatViewProps) {
           description: message,
         });
       }
+    } finally {
+      if (abortRef.current === controller) abortRef.current = null;
     }
   }
 
-  function retry(text: string) {
-    setStreamError(null);
-    void send(text);
-  }
+  const lastMessage = messagesQuery.data?.at(-1);
+  const interrupted =
+    !stream &&
+    !streamError &&
+    lastMessage?.role === "USER" &&
+    openedAt - Date.parse(lastMessage.createdAt) < 24 * 60 * 60 * 1000
+      ? lastMessage
+      : null;
 
   if (isConversationsPending) {
     return <ChatSkeleton />;
@@ -299,7 +327,19 @@ export function ChatView({ workspaceId }: ChatViewProps) {
                   (messagesQuery.isPending ? lastStreamRef.current : null)
                 }
                 streamError={streamError}
-                onRetry={retry}
+                onRetry={() => {
+                  if (streamError) {
+                    void send(streamError.userText, streamError.resume);
+                  }
+                }}
+                onContinue={
+                  interrupted
+                    ? () => void send(interrupted.content, {
+                        conversationId: interrupted.conversationId,
+                        runId: interrupted.id,
+                      })
+                    : undefined
+                }
                 onOpenSource={(sourceId) => {
                   const src = sources?.find((s) => s.id === sourceId);
                   if (src) setPreviewSource(src);
@@ -402,12 +442,4 @@ export function ChatView({ workspaceId }: ChatViewProps) {
       </section>
     </div>
   );
-}
-
-function toRequestMessage(message: Message): ChatRequestMessage {
-  return {
-    id: message.id,
-    role: message.role.toLowerCase() as "user" | "assistant",
-    parts: [{ type: "text", text: message.content }],
-  };
 }

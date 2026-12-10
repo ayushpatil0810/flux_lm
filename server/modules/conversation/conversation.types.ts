@@ -11,4 +11,5 @@ export type StreamChatInput = z.infer<typeof streamChatSchema>;
 
 export type RepositoryAddMessageInput = AddMessageInput & {
   conversationId: string;
+  id?: string;
 };

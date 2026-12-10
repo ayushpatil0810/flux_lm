@@ -84,6 +84,13 @@ export class SourceRepository {
       .where(and(...conditions));
   }
 
+  static async listReadyIdentities(workspaceId: string) {
+    return db.select({ id: source.id, title: source.title })
+      .from(source)
+      .where(and(eq(source.workspaceId, workspaceId), eq(source.status, "READY")))
+      .orderBy(desc(source.createdAt));
+  }
+
   /**
    * Queries a source record by its unique ID.
    *

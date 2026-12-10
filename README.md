@@ -173,7 +173,8 @@ flowchart TB
 | **Vector Database**               | [Pinecone 8.2.0](https://www.pinecone.io/)                                                   | High-dimensional similarity search with metadata filtering            |
 | **Object Storage**                | [Cloudflare R2](https://www.cloudflare.com/developer-platform/r2/) via `@aws-sdk/client-s3`  | S3-compatible private storage for uploaded raw documents              |
 | **Background Workflows**          | [Inngest 4.18.1](https://www.inngest.com/)                                                   | Durable execution, retries, and step-function orchestration           |
-| **AI Framework**                  | [Vercel AI SDK 7](https://sdk.vercel.ai/) (`ai`, `@ai-sdk/openai`)                           | Streaming LLM completions, structured object generation, tool calling |
+| **Research Orchestration**        | [LangGraph.js](https://docs.langchain.com/oss/javascript/langgraph/overview)                   | Routing, evidence evaluation, and resumable research                  |
+| **Model Integration**             | [Vercel AI SDK 7](https://ai-sdk.dev/) (`ai`, `@ai-sdk/openai`)                                 | Model streaming and structured generation                             |
 | **AI Models**                     | OpenAI (`gpt-5.4-mini`, `gpt-5.4-nano`, `text-embedding-3-small`)                            | Generation, hypothetical document synthesis, and 512-dim embeddings   |
 | **Long-Term Memory**              | [Mem0 3.1.6](https://mem0.ai/) (`mem0ai`)                                                    | Cross-session user memory extraction and semantic memory search       |
 | **Web Scraping**                  | [Firecrawl 4.32.2](https://www.firecrawl.dev/)                                               | Webpage-to-Markdown conversion and live web search tools              |
@@ -273,8 +274,7 @@ The fastest way to launch the complete system (Flux Next.js application, Postgre
 3. **Initialize the database schema**:
    ```bash
    bun db:push
-   # or with npm/npx:
-   npx drizzle-kit push
+   bun run db:research
    ```
 
 The services will be reachable at:
@@ -325,7 +325,7 @@ DATABASE_URL="postgresql://user:password@localhost:5432/flux?sslmode=disable"
 BETTER_AUTH_SECRET="your-32-char-random-secret-string-here"
 BETTER_AUTH_URL="http://localhost:3000"
 
-# OpenAI & AI SDK (Required)
+# OpenAI (Required for chat and embeddings)
 OPENAI_API_KEY="sk-proj-..."
 
 # Pinecone Vector DB (Required for RAG)
@@ -350,6 +350,7 @@ UPSTASH_REDIS_REST_TOKEN=""
 
 # External Integrations (Optional)
 MEM0_API_KEY=""
+# Enables live web research when opted in for a chat turn.
 FIRECRAWL_API_KEY=""
 GITHUB_CLIENT_ID=""
 GITHUB_CLIENT_SECRET=""
@@ -359,11 +360,14 @@ GOOGLE_CLIENT_SECRET=""
 
 ### 3. Initialize Database Schema
 
-Push the Drizzle schema directly to your PostgreSQL database:
+Initialize the application tables and the research checkpoint schema in the same PostgreSQL database.
 
 ```bash
 bun db:push
+bun run db:research
 ```
+
+On an existing installation, run `bun run db:research` before serving the upgraded chat route.
 
 To open Drizzle Studio for visual database browsing:
 
@@ -418,37 +422,11 @@ Step 5: Vectors and metadata upserted into Pinecone (100 vectors/batch)
 Step 6: Mark source as READY in PostgreSQL
 ```
 
-### RAG Chat & Retrieval Flow
+### Research chat
 
-```text
-User sends query in Workspace Chat
-    ↓
-POST /api/workspaces/[id]/chat
-    ↓
-Verify user session & apply sliding-window rate limit (Upstash / Memory)
-    ↓
-Parallel Context Gathering:
-    ├── 1. Advanced RAG Retrieval:
-    │      ├── Query Enhancement + HyDE Passage generation (single LLM pass)
-    │      ├── Parallel OpenAI Embeddings (enhanced query + hypothetical passage)
-    │      ├── Parallel Pinecone Vector Queries (workspace metadata filter)
-    │      ├── Reciprocal Rank Fusion (RRF k=60) merges ranked candidate lists
-    │      └── Adjacent-chunk proximity deduplication (top 8 chunks selected)
-    │
-    ├── 2. Mem0 Semantic Memory Search (retrieves user profile & preferences)
-    │
-    └── 3. PostgreSQL Conversation Rolling Summary (from previous turns)
-    ↓
-System Prompt Assembly (Citations context + Rolling summary + User memories)
-    ↓
-Vercel AI SDK streamText (gpt-5.4-mini / gpt-5.4-nano)
-    ├── Optional tool execution: Firecrawl web_search tool (if web toggle active)
-    └── Streaming text tokens piped directly to client ReadableStream
-    ↓
-Assistant reply persisted to PostgreSQL with exact chunk citations
-    ↓
-Message counter check: every 8 messages, dispatches 'conversation/summarize' to Inngest
-```
+LangGraph routes conversations directly or plans a bounded research run across workspace sources and, when enabled for the turn, the web. Workspace retrieval uses the existing HyDE and RRF pipeline. The graph reviews evidence before synthesis and streams progress, Markdown, and citations to chat. PostgreSQL checkpoints let users continue a recent reply after a failure or reload.
+
+See the [Flux research architecture](docs/research-architecture.md) for the graph, database setup, validation results, and runtime limits.
 
 ---
 

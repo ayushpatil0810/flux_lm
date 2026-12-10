@@ -26,14 +26,14 @@ const openai = new OpenAI({
 // Clamping to 24,000 chars (~6,000 tokens) safely prevents 400 Bad Request errors on huge chunks.
 const MAX_EMBEDDING_CHARS = 24000;
 
-export async function generateEmbedding(text: string): Promise<number[]> {
+export async function generateEmbedding(text: string, signal?: AbortSignal): Promise<number[]> {
   const sanitizedText = text.replace(/\n/g, " ").slice(0, MAX_EMBEDDING_CHARS);
 
   const response = await openai.embeddings.create({
     model: EMBEDDING_MODEL,
     dimensions: EMBEDDING_DIMENSIONS,
     input: sanitizedText,
-  });
+  }, signal ? { signal, maxRetries: 1 } : undefined);
 
   return response.data[0].embedding;
 }
