@@ -19,7 +19,10 @@
     "db:clear": "bun scripts/db_clear.ts"
   },
   "dependencies": {
+    "@ai-sdk/anthropic": "4.0.47",
+    "@ai-sdk/google": "4.0.61",
     "@ai-sdk/openai": "^4.0.78",
+    "@ai-sdk/react": "4.0.90",
     "@aws-sdk/client-s3": "^3.1141.0",
     "@aws-sdk/s3-request-presigner": "^3.1141.0",
     "@dagrejs/dagre": "^3.1.1",
@@ -34,6 +37,7 @@
     "@remixicon/react": "^4.9.0",
     "@supadata/js": "^1.4.0",
     "@tanstack/react-query": "^5.104.0",
+    "@tanstack/react-table": "8.21.3",
     "@upstash/ratelimit": "^2.2.0",
     "@upstash/redis": "^1.39.0",
     "@xyflow/react": "^12.12.0",
@@ -60,6 +64,7 @@
     "react-aria-components": "^1.23.0",
     "react-dom": "19.3.0",
     "react-markdown": "^10.1.0",
+    "recharts": "3.9.2",
     "remark-gfm": "^4.0.1",
     "sonner": "^2.0.8",
     "tailwind-merge": "^3.7.0",
