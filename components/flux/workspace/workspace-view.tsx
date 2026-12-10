@@ -14,6 +14,9 @@ import { FluxLogo } from "@/components/foundations/logo/flux-logo";
 import { FluxChatView } from "@/components/flux/chat/flux-chat-view";
 import { MemoriesDrawer } from "@/components/flux/memories/memories-drawer";
 import { EditWorkspaceModal } from "@/components/flux/workspaces/edit-workspace-modal";
+import { FluxSourcesPanel } from "@/components/flux/sources/flux-sources-panel";
+import { FluxSourcesRail } from "@/components/flux/sources/flux-sources-rail";
+import { ImportSourceModal } from "@/components/flux/sources/import-source-modal";
 import { SidebarArtifacts } from "@/components/artifacts/sidebar-artifacts";
 import { SidebarArtifactsRail } from "@/components/artifacts/sidebar-artifacts-rail";
 import { useWorkspaceContext } from "@/components/shell/workspace-context";
@@ -21,9 +24,7 @@ import {
   useWorkspacePanel,
   useWorkspacePreview,
 } from "@/components/shell/workspace-panel-context";
-import { ImportSourceDialog } from "@/components/sources/import-dialog";
-import { SidebarSources } from "@/components/sources/sidebar-sources";
-import { SidebarSourcesRail } from "@/components/sources/sidebar-sources-rail";
+
 import { cx } from "@/utils/cx";
 
 export interface WorkspaceViewProps {
@@ -100,7 +101,7 @@ export function WorkspaceView({ workspaceId }: WorkspaceViewProps) {
           </div>
 
           <div className="min-h-0 flex-1 overflow-hidden">
-            <SidebarSources workspaceId={workspaceId} />
+            <FluxSourcesPanel workspaceId={workspaceId} />
           </div>
         </aside>
       ) : (
@@ -109,7 +110,7 @@ export function WorkspaceView({ workspaceId }: WorkspaceViewProps) {
           className="hidden h-full shrink-0 pe-3 md:flex"
         >
           <div className="flex h-full flex-col overflow-hidden rounded-3xl bg-background-secondary-default">
-            <SidebarSourcesRail
+            <FluxSourcesRail
               workspaceId={workspaceId}
               onExpand={() => setLeftOpen(true)}
             />
@@ -218,7 +219,7 @@ export function WorkspaceView({ workspaceId }: WorkspaceViewProps) {
           description={workspace?.title}
         />
         <DrawerBody className="flex min-h-0 flex-1 flex-col overflow-hidden p-0">
-          <SidebarSources workspaceId={workspaceId} />
+          <FluxSourcesPanel workspaceId={workspaceId} />
         </DrawerBody>
       </Drawer>
 
@@ -240,9 +241,9 @@ export function WorkspaceView({ workspaceId }: WorkspaceViewProps) {
       </Drawer>
 
       {/* Global Dialogs & Drawers */}
-      <ImportSourceDialog
+      <ImportSourceModal
         workspaceId={workspaceId}
-        open={importDialogOpen}
+        isOpen={importDialogOpen}
         onOpenChange={setImportDialogOpen}
       />
       <EditWorkspaceModal
