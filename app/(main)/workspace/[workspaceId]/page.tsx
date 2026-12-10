@@ -3,8 +3,8 @@ import { headers } from "next/headers";
 import type { Metadata } from "next";
 import { auth } from "@/server/auth";
 import { getWorkspaceById } from "@/server/modules/workspace/workspace.service";
-import { WorkspaceView } from "@/components/workspace/workspace-view";
-import { WorkspaceViewSkeleton } from "@/components/workspace/workspace-view-skeleton";
+import { WorkspaceView } from "@/components/flux/workspace/workspace-view";
+import { WorkspaceViewSkeleton } from "@/components/flux/workspace/workspace-view-skeleton";
 
 export async function generateMetadata({
   params,

@@ -1,7 +1,9 @@
 "use client";
 
 import * as React from "react";
-import { Button } from "@/components/ui/button";
+import Link from "next/link";
+import { RiArrowLeftLine, RiErrorWarningLine, RiRefreshLine } from "@remixicon/react";
+import { Button } from "@/components/base/buttons/button";
 
 export default function WorkspaceError({
   error,
@@ -15,23 +17,29 @@ export default function WorkspaceError({
   }, [error]);
 
   return (
-    <div className="bg-background flex h-svh w-full flex-col items-center justify-center gap-4">
-      <div className="flex flex-col items-center gap-2 text-center">
-        <h2 className="text-foreground text-xl font-semibold">
-          Something went wrong
-        </h2>
-        <p className="text-muted-foreground max-w-md text-sm">
-          {error.message || "An unexpected error occurred in the workspace."}
-        </p>
-      </div>
-      <div className="flex items-center gap-4">
-        <Button
-          onClick={() => (window.location.href = "/dashboard")}
-          variant="outline"
-        >
-          Back to Dashboard
-        </Button>
-        <Button onClick={() => reset()}>Try again</Button>
+    <div className="flex min-h-dvh w-full items-center justify-center bg-background-full p-6">
+      <div className="flex w-full max-w-md flex-col items-center gap-4 rounded-3xl border border-border-error-default bg-background-primary-default p-6 text-center shadow-card">
+        <span className="flex size-10 items-center justify-center rounded-full bg-notification-error-background text-notification-error-foreground">
+          <RiErrorWarningLine className="size-5" aria-hidden />
+        </span>
+        <div className="flex flex-col gap-1">
+          <h2 className="text-title-3-semibold text-text-primary">
+            Something went wrong
+          </h2>
+          <p className="text-body-regular text-text-secondary">
+            {error.message || "An unexpected error occurred in the workspace."}
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+          <Link href="/dashboard">
+            <Button variant="secondary" leadingIcon={RiArrowLeftLine}>
+              Back to dashboard
+            </Button>
+          </Link>
+          <Button leadingIcon={RiRefreshLine} onClick={() => reset()}>
+            Try again
+          </Button>
+        </div>
       </div>
     </div>
   );
