@@ -25,6 +25,7 @@ COPY . .
 # Compile-time environment variables to satisfy Zod schema and SDK client initialization
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
+ENV NEXT_OUTPUT=standalone
 ENV DATABASE_URL="postgresql://placeholder:placeholder@localhost:5432/placeholder"
 ENV BETTER_AUTH_SECRET="placeholder_secret_at_least_32_chars_long"
 ENV OPENAI_API_KEY="sk-placeholder"
