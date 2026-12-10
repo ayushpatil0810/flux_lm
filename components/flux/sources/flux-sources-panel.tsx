@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
 import {
   RiAddLine,
   RiArrowLeftLine,
@@ -10,7 +9,6 @@ import {
   RiEyeLine,
   RiMoreFill,
   RiPencilLine,
-  RiSettings3Line,
   RiSideBarLine,
 } from "@remixicon/react";
 
@@ -32,13 +30,10 @@ import {
 import { Spinner } from "@/components/base/spinner/spinner";
 import { toast } from "@/components/base/toast/toast";
 import { Tooltip, TooltipTrigger } from "@/components/base/tooltip/tooltip";
-import { ThemeToggle } from "@/components/application/theme/theme-toggle";
-import { FluxLogo } from "@/components/foundations/logo/flux-logo";
 import {
   ScrollFade,
   useScrollFade,
 } from "@/components/foundations/scroll-fade/scroll-fade";
-import { FluxUserMenu } from "@/components/flux/shell/flux-user-menu";
 import { ConfirmDeleteModal } from "@/components/flux/shared/confirm-delete-modal";
 import { FluxMarkdown } from "@/components/flux/shared/flux-markdown";
 import { ErrorState, LoadingState } from "@/components/flux/shared/state-cards";
@@ -61,15 +56,11 @@ import { cx } from "@/utils/cx";
 export interface FluxSourcesPanelProps {
   workspaceId: string;
   onCollapse?: () => void;
-  onOpenSettings?: () => void;
-  onOpenMemories?: () => void;
 }
 
 export function FluxSourcesPanel({
   workspaceId,
   onCollapse,
-  onOpenSettings,
-  onOpenMemories,
 }: FluxSourcesPanelProps) {
   const {
     data: sources,
@@ -373,18 +364,21 @@ export function FluxSourcesPanel({
         </>
       ) : (
         <>
-          {/* Single clean header row matching chat-starter */}
-          {onCollapse ? (
-            <div className="flex shrink-0 items-center justify-between px-1 pb-2">
-              <Link
-                href="/dashboard"
-                aria-label="Back to workspaces"
-                className="inline-flex items-center gap-2 rounded-lg px-1.5 py-1 text-body-medium text-text-primary transition-colors hover:bg-background-secondary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring"
-              >
-                <FluxLogo className="size-5 shrink-0" />
-                <span>Flux</span>
-              </Link>
+          {/* Top action bar matching right rail ("+ Add source" + Collapse) */}
+          <div className="flex shrink-0 items-center justify-between gap-1">
+            <button
+              type="button"
+              onClick={() => setImportDialogOpen(true)}
+              className="flex h-9 min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-xl px-2 text-body-2-medium text-text-primary transition-colors hover:bg-background-secondary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring"
+            >
+              <RiAddLine
+                className="size-4 shrink-0 text-foreground-icon-secondary"
+                aria-hidden
+              />
+              <span>Add source</span>
+            </button>
 
+            {onCollapse ? (
               <TooltipTrigger delay={300}>
                 <Button
                   variant="ghost"
@@ -393,25 +387,12 @@ export function FluxSourcesPanel({
                   leadingIcon={RiSideBarLine}
                   aria-label="Collapse sources panel"
                   onClick={onCollapse}
-                  className="size-7 rounded-md"
+                  className="size-7 shrink-0 rounded-md"
                 />
                 <Tooltip placement="right">Collapse sources (⌘B)</Tooltip>
               </TooltipTrigger>
-            </div>
-          ) : null}
-
-          {/* Primary action row matching chat-starter "+ New chat" */}
-          <button
-            type="button"
-            onClick={() => setImportDialogOpen(true)}
-            className="flex h-9 w-full shrink-0 cursor-pointer items-center gap-2 rounded-xl px-2 text-body-2-medium text-text-primary transition-colors hover:bg-background-secondary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring"
-          >
-            <RiAddLine
-              className="size-4 shrink-0 text-foreground-icon-secondary"
-              aria-hidden
-            />
-            <span>Add source</span>
-          </button>
+            ) : null}
+          </div>
 
           {sources && sources.length > 3 ? (
             <div className="shrink-0 pt-2">
@@ -490,30 +471,6 @@ export function FluxSourcesPanel({
               progress={listFade.progress}
               surfaceClassName="from-background-secondary-default"
             />
-          </div>
-
-          {/* Pinned Footer matching chat-starter rail */}
-          <div className="mt-auto flex shrink-0 items-center justify-between gap-2 border-t border-separator-border pt-2.5">
-            <div className="min-w-0 flex-1">
-              <FluxUserMenu variant="sidebar" onMemoriesOpen={onOpenMemories} />
-            </div>
-            <div className="flex shrink-0 items-center gap-1">
-              <ThemeToggle />
-              {onOpenSettings ? (
-                <TooltipTrigger delay={300}>
-                  <Button
-                    variant="ghost"
-                    size="xs"
-                    iconOnly
-                    leadingIcon={RiSettings3Line}
-                    aria-label="Workspace settings"
-                    onClick={onOpenSettings}
-                    className="size-7 rounded-md"
-                  />
-                  <Tooltip placement="top">Workspace settings</Tooltip>
-                </TooltipTrigger>
-              ) : null}
-            </div>
           </div>
         </>
       )}

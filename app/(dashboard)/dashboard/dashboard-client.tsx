@@ -27,7 +27,6 @@ import {
   DropdownPopover,
   DropdownTrigger,
 } from "@/components/base/dropdown/dropdown";
-import { SearchField } from "@/components/base/search-field/search-field";
 import {
   SegmentedControl,
   SegmentedControlItem,
@@ -35,6 +34,7 @@ import {
 import { toast } from "@/components/base/toast/toast";
 import { ConfirmDeleteModal } from "@/components/flux/shared/confirm-delete-modal";
 import { EmptyState } from "@/components/flux/shared/state-cards";
+import { useDashboardSearch } from "@/components/flux/shell/dashboard-search-context";
 import { CreateWorkspaceModal } from "@/components/flux/workspaces/create-workspace-modal";
 import { EditWorkspaceModal } from "@/components/flux/workspaces/edit-workspace-modal";
 
@@ -168,7 +168,7 @@ export function DashboardClient({
   const deleteWorkspace = useDeleteWorkspace();
   const { data: session } = authClient.useSession();
 
-  const [searchQuery, setSearchQuery] = React.useState("");
+  const { searchQuery, setSearchQuery } = useDashboardSearch();
   const [sortBy, setSortBy] = React.useState<"recent" | "name">("recent");
   const [createOpen, setCreateOpen] = React.useState(false);
   const [editTarget, setEditTarget] = React.useState<Workspace | null>(null);
@@ -255,17 +255,9 @@ export function DashboardClient({
         </Button>
       </header>
 
-      {/* Toolbar */}
+      {/* Sort Toolbar */}
       {totalCount > 0 ? (
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <SearchField
-            aria-label="Search workspaces"
-            placeholder="Search workspaces…"
-            value={searchQuery}
-            onChange={setSearchQuery}
-            className="w-full sm:max-w-sm"
-          />
-
+        <div className="flex items-center justify-end">
           <SegmentedControl
             aria-label="Sort workspaces"
             selectedKeys={[sortBy]}

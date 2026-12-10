@@ -14,8 +14,7 @@ export default function DashboardLoading() {
         <Skeleton className="h-9 w-36 rounded-2lg" />
       </div>
 
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <Skeleton className="h-9 w-full max-w-sm rounded-full" />
+      <div className="flex justify-end">
         <Skeleton className="h-9 w-40 rounded-full" />
       </div>
 
