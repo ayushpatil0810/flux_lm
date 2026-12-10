@@ -20,11 +20,11 @@ import { FluxSourcesPanel } from "@/components/flux/sources/flux-sources-panel";
 import { FluxSourcesRail } from "@/components/flux/sources/flux-sources-rail";
 import { ImportSourceModal } from "@/components/flux/sources/import-source-modal";
 
-import { useWorkspaceContext } from "@/components/shell/workspace-context";
+import { useWorkspaceContext } from "@/components/flux/workspace/workspace-context";
 import {
   useWorkspacePanel,
   useWorkspacePreview,
-} from "@/components/shell/workspace-panel-context";
+} from "@/components/flux/workspace/workspace-panel-context";
 
 import { cx } from "@/utils/cx";
 

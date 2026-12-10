@@ -44,7 +44,7 @@ import { ArtifactViewer } from "@/components/flux/artifacts/artifact-viewers";
 import { RenameArtifactModal } from "@/components/flux/artifacts/rename-artifact-modal";
 import { ConfirmDeleteModal } from "@/components/flux/shared/confirm-delete-modal";
 import { ErrorState } from "@/components/flux/shared/state-cards";
-import { useWorkspacePreview } from "@/components/shell/workspace-panel-context";
+import { useWorkspacePreview } from "@/components/flux/workspace/workspace-panel-context";
 import { cx } from "@/utils/cx";
 
 export interface ArtifactFullscreenModalProps {

@@ -9,7 +9,7 @@ import { Counter } from "@/components/base/badges/counter";
 import { Button } from "@/components/base/buttons/button";
 import { Tooltip, TooltipTrigger } from "@/components/base/tooltip/tooltip";
 import { FluxLogo } from "@/components/foundations/logo/flux-logo";
-import { useWorkspacePanel } from "@/components/shell/workspace-panel-context";
+import { useWorkspacePanel } from "@/components/flux/workspace/workspace-panel-context";
 
 export interface FluxSourcesRailProps {
   workspaceId: string;

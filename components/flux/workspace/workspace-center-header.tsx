@@ -23,8 +23,8 @@ import { ThemeToggle } from "@/components/application/theme/theme-toggle";
 import { FluxLogo } from "@/components/foundations/logo/flux-logo";
 import { FluxUserMenu } from "@/components/flux/shell/flux-user-menu";
 import { WorkspaceSwitcher } from "@/components/flux/workspace/workspace-switcher";
-import { useWorkspaceContext } from "@/components/shell/workspace-context";
-import { useWorkspacePanel } from "@/components/shell/workspace-panel-context";
+import { useWorkspaceContext } from "@/components/flux/workspace/workspace-context";
+import { useWorkspacePanel } from "@/components/flux/workspace/workspace-panel-context";
 import { cx } from "@/utils/cx";
 
 export interface WorkspaceCenterHeaderProps {

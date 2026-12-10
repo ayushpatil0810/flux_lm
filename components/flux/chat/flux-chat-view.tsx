@@ -21,11 +21,11 @@ import { Skeleton, SkeletonText } from "@/components/base/skeleton/skeleton";
 import { toast } from "@/components/base/toast/toast";
 import { ErrorState, LoadingState } from "@/components/flux/shared/state-cards";
 import { WorkspaceCenterHeader } from "@/components/flux/workspace/workspace-center-header";
-import { useWorkspaceContext } from "@/components/shell/workspace-context";
+import { useWorkspaceContext } from "@/components/flux/workspace/workspace-context";
 import {
   useWorkspacePanel,
   useWorkspacePreview,
-} from "@/components/shell/workspace-panel-context";
+} from "@/components/flux/workspace/workspace-panel-context";
 import { FluxComposer } from "@/components/flux/chat/flux-composer";
 import {
   FluxMessageList,

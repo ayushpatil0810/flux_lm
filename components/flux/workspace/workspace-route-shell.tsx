@@ -13,8 +13,8 @@ import { WorkspaceViewSkeleton } from "@/components/flux/workspace/workspace-vie
 import {
   WorkspaceContext,
   useWorkspaceContext,
-} from "@/components/shell/workspace-context";
-import { WorkspacePanelProvider } from "@/components/shell/workspace-panel-context";
+} from "@/components/flux/workspace/workspace-context";
+import { WorkspacePanelProvider } from "@/components/flux/workspace/workspace-panel-context";
 
 function WorkspaceGate({ children }: { children: React.ReactNode }) {
   const { data: workspace, isPending, error, refetch } = useWorkspaceContext();

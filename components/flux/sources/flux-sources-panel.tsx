@@ -50,7 +50,7 @@ import { YouTubePlayerView } from "@/components/flux/sources/youtube-player-view
 import {
   useWorkspacePanel,
   useWorkspacePreview,
-} from "@/components/shell/workspace-panel-context";
+} from "@/components/flux/workspace/workspace-panel-context";
 import { cx } from "@/utils/cx";
 
 export interface FluxSourcesPanelProps {
