@@ -1,3 +1,1 @@
-import { SourceController } from "@/server/modules/source/source.controller";
-
-export const POST = SourceController.importFileSource;
+export { importFileSource as POST } from "@/server/modules/source/source.controller";

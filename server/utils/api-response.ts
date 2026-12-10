@@ -42,7 +42,11 @@ export class ApiResponse {
     log.error({ err: error }, "Unhandled server error");
 
     const message =
-      error instanceof Error ? error.message : "An unexpected error occurred";
+      process.env.NODE_ENV === "production"
+        ? "Internal server error"
+        : error instanceof Error
+          ? error.message
+          : "An unexpected error occurred";
 
     return NextResponse.json(
       {

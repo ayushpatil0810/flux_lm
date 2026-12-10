@@ -1,10 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { GetObjectCommand } from "@aws-sdk/client-s3";
-import { getAuthenticatedUser } from "@/server/utils/auth-utils";
-import { SourceService } from "@/server/modules/source/source.service";
-import { r2Client, getPresignedDownloadUrl } from "@/lib/integrations";
 import { env } from "@/lib/env";
+import { r2Client, getPresignedDownloadUrl } from "@/lib/integrations";
 import { logger } from "@/lib/logger";
+import { SourceService } from "@/server/modules/source/source.service";
+import { ApiError } from "@/server/utils/api-error";
+import { asyncHandler } from "@/server/utils/async-handler";
+import { getAuthenticatedUser } from "@/server/utils/auth-utils";
 
 const log = logger.child({ module: "SourceFileRoute" });
 
@@ -12,11 +14,11 @@ const log = logger.child({ module: "SourceFileRoute" });
  * Handles GET /api/sources/[id]/file
  * Securely streams or redirects to private PDF files stored in Cloudflare R2.
  */
-export async function GET(
-  req: NextRequest,
-  context: { params: Promise<{ id: string }> },
-) {
-  try {
+export const GET = asyncHandler(
+  async (
+    req: NextRequest,
+    context: { params: Promise<{ id: string }> },
+  ) => {
     const user = await getAuthenticatedUser(req);
     const { id } = await context.params;
 
@@ -27,7 +29,7 @@ export async function GET(
       if (source.url && !source.url.includes(".r2.cloudflarestorage.com")) {
         return NextResponse.redirect(source.url);
       }
-      return new NextResponse("File not found", { status: 404 });
+      throw ApiError.notFound("File not found");
     }
 
     try {
@@ -48,8 +50,7 @@ export async function GET(
 
       const stream =
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        (response.Body as any).transformToWebStream?.() ??
-        response.Body;
+        (response.Body as any).transformToWebStream?.() ?? response.Body;
 
       return new Response(stream, {
         headers: {
@@ -70,8 +71,5 @@ export async function GET(
       const presignedUrl = await getPresignedDownloadUrl(storageKey);
       return NextResponse.redirect(presignedUrl);
     }
-  } catch (error) {
-    log.error({ err: error }, "Failed to serve source file");
-    return new NextResponse("Unauthorized or file not found", { status: 404 });
-  }
-}
+  },
+);

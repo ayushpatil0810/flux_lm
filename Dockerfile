@@ -22,11 +22,14 @@ RUN apk add --no-cache libc6-compat
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
-# Compile-time environment variables to satisfy Zod schema validation
+# Compile-time environment variables to satisfy Zod schema and SDK client initialization
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV DATABASE_URL="postgresql://placeholder:placeholder@localhost:5432/placeholder"
 ENV BETTER_AUTH_SECRET="placeholder_secret_at_least_32_chars_long"
+ENV OPENAI_API_KEY="sk-placeholder"
+ENV PINECONE_API_KEY="pcsk-placeholder"
+ENV MEM0_API_KEY="m0-placeholder"
 
 RUN bun run build
 

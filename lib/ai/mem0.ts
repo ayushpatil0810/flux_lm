@@ -1,11 +1,18 @@
-import { MemoryClient } from "mem0ai";
+import { MemoryClient, MemoryNotFoundError } from "mem0ai";
 import { logger } from "@/lib/logger";
 import { env } from "@/lib/env";
 
-// Initialize the Mem0 client using the API key from environment variables.
-const client = new MemoryClient({
-  apiKey: env.MEM0_API_KEY || "",
-});
+// Lazily initialize the Mem0 client so missing optional MEM0_API_KEY does not throw at import time.
+let client: MemoryClient | null = null;
+
+function getMem0Client(): MemoryClient {
+  if (!client) {
+    client = new MemoryClient({
+      apiKey: env.MEM0_API_KEY || "",
+    });
+  }
+  return client;
+}
 
 /**
  * Searches the user's long-term memory for relevant context.
@@ -18,7 +25,7 @@ export async function searchUserMemories(userId: string, query: string) {
   }
 
   try {
-    const response = await client.search(query, {
+    const response = await getMem0Client().search(query, {
       filters: { user_id: userId },
     });
     return response.results.map((result) => ({
@@ -50,7 +57,7 @@ export async function addMemoriesFromMessages(
       content: msg.content,
     }));
 
-    await client.add(formattedMessages, {
+    await getMem0Client().add(formattedMessages, {
       userId,
       metadata,
     });
@@ -71,10 +78,45 @@ export async function getUserMemories(userId: string) {
   }
 
   try {
-    const response = await client.getAll({ filters: { user_id: userId } });
+    const response = await getMem0Client().getAll({ filters: { user_id: userId } });
     return response.results;
   } catch (error) {
     logger.error({ userId, error }, "[Mem0] Failed to get user memories.");
+    throw error;
+  }
+}
+
+/**
+ * Retrieves a specific memory by ID only if it belongs to the given user.
+ */
+export async function getUserMemoryById(memoryId: string, userId: string) {
+  if (!env.MEM0_API_KEY) {
+    logger.warn(
+      { memoryId, userId },
+      "[Mem0] MEM0_API_KEY not set. Skipping lookup.",
+    );
+    return null;
+  }
+
+  try {
+    const memory = await getMem0Client().get(memoryId);
+    const ownerId =
+      memory.userId ?? (memory as { user_id?: string }).user_id;
+
+    if (ownerId !== undefined) {
+      return ownerId === userId ? memory : null;
+    }
+
+    const userMemories = await getUserMemories(userId);
+    return userMemories.find((item) => item.id === memoryId) ?? null;
+  } catch (error) {
+    if (error instanceof MemoryNotFoundError) {
+      return null;
+    }
+    logger.error(
+      { memoryId, userId, error },
+      "[Mem0] Failed to get memory by ID.",
+    );
     throw error;
   }
 }
@@ -89,7 +131,7 @@ export async function addMemory(userId: string, text: string) {
   }
 
   try {
-    const response = await client.add([{ role: "user", content: text }], {
+    const response = await getMem0Client().add([{ role: "user", content: text }], {
       userId,
     });
     return response;
@@ -109,7 +151,7 @@ export async function updateUserMemory(memoryId: string, text: string) {
   }
 
   try {
-    const response = await client.update(memoryId, { text });
+    const response = await getMem0Client().update(memoryId, { text });
     return response;
   } catch (error) {
     logger.error({ memoryId, error }, "[Mem0] Failed to update memory.");
@@ -127,7 +169,7 @@ export async function deleteUserMemory(memoryId: string) {
   }
 
   try {
-    const response = await client.delete(memoryId);
+    const response = await getMem0Client().delete(memoryId);
     return response;
   } catch (error) {
     logger.error({ memoryId, error }, "[Mem0] Failed to delete memory.");
