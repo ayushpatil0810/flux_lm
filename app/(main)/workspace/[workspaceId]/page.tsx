@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { headers } from "next/headers";
 import type { Metadata } from "next";
 import { auth } from "@/server/auth";
-import { WorkspaceService } from "@/server/modules/workspace/workspace.service";
+import { getWorkspaceById } from "@/server/modules/workspace/workspace.service";
 import { WorkspaceView } from "@/components/workspace/workspace-view";
 import { WorkspaceViewSkeleton } from "@/components/workspace/workspace-view-skeleton";
 
@@ -17,7 +17,7 @@ export async function generateMetadata({
     if (!session?.user) {
       return { title: "Workspace" };
     }
-    const workspace = await WorkspaceService.getWorkspaceById(
+    const workspace = await getWorkspaceById(
       workspaceId,
       session.user.id,
     );

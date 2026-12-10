@@ -1,7 +1,7 @@
 import { headers } from "next/headers";
 import type { Metadata } from "next";
 import { auth } from "@/server/auth";
-import { WorkspaceService } from "@/server/modules/workspace/workspace.service";
+import { getUserWorkspaces } from "@/server/modules/workspace/workspace.service";
 import { DashboardClient } from "./dashboard-client";
 import type { Workspace } from "@/lib/api";
 
@@ -16,9 +16,7 @@ export default async function DashboardPage() {
     return null; // Handled by proxy.ts middleware redirect
   }
 
-  const rawWorkspaces = await WorkspaceService.getUserWorkspaces(
-    session.user.id,
-  );
+  const rawWorkspaces = await getUserWorkspaces(session.user.id);
 
   // Serialize dates for Client Component
   const workspaces: Workspace[] = rawWorkspaces.map((ws) => ({

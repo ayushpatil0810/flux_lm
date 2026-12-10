@@ -5,7 +5,7 @@ import {
   AddMessageInput,
   StreamChatInput,
 } from "./conversation.types";
-import { WorkspaceService } from "../workspace/workspace.service";
+import { getWorkspaceById } from "../workspace/workspace.service";
 import {
   streamText,
   convertToModelMessages,
@@ -30,6 +30,9 @@ import { webSearchTool } from "./conversation.tools";
 import { searchUserMemories, addMemoriesFromMessages } from "@/lib/ai";
 import { inngest } from "@/inngest/client";
 import { INNGEST_EVENTS } from "@/inngest/events";
+import { logger } from "@/lib/logger";
+
+const log = logger.child({ module: "ConversationService" });
 
 /**
  * Service class encapsulating business logic and rules for Conversation management.
@@ -44,7 +47,7 @@ export class ConversationService {
    */
   static async getWorkspaceConversations(workspaceId: string, userId: string) {
     // Verify workspace ownership
-    await WorkspaceService.getWorkspaceById(workspaceId, userId);
+    await getWorkspaceById(workspaceId, userId);
 
     return await ConversationRepository.findByWorkspaceId(workspaceId);
   }
@@ -64,7 +67,7 @@ export class ConversationService {
     }
 
     // Verify workspace ownership
-    await WorkspaceService.getWorkspaceById(conversation.workspaceId, userId);
+    await getWorkspaceById(conversation.workspaceId, userId);
 
     return conversation;
   }
@@ -81,7 +84,7 @@ export class ConversationService {
     input: CreateConversationInput,
   ) {
     // Verify workspace ownership
-    await WorkspaceService.getWorkspaceById(input.workspaceId, userId);
+    await getWorkspaceById(input.workspaceId, userId);
 
     return await ConversationRepository.create(input);
   }
@@ -171,7 +174,7 @@ export class ConversationService {
     userId: string,
     input: StreamChatInput,
   ) {
-    const workspace = await WorkspaceService.getWorkspaceById(
+    const workspace = await getWorkspaceById(
       workspaceId,
       userId,
     );
@@ -294,11 +297,22 @@ export class ConversationService {
 
             // Check if we need to summarize
             const messageCount = addedMessage.messageCount;
-            if (messageCount === CONVERSATION_SUMMARY_INTERVAL) {
-              await inngest.send({
-                name: INNGEST_EVENTS.CONVERSATION_SUMMARIZE,
-                data: { conversationId: conversation.id, userId },
-              });
+            if (messageCount >= CONVERSATION_SUMMARY_INTERVAL) {
+              try {
+                await inngest.send({
+                  name: INNGEST_EVENTS.CONVERSATION_SUMMARIZE,
+                  data: { conversationId: conversation.id, userId },
+                });
+              } catch (inngestError) {
+                log.warn(
+                  {
+                    err: inngestError,
+                    conversationId: conversation.id,
+                    userId,
+                  },
+                  "Failed to enqueue conversation summary",
+                );
+              }
             }
           }
 
@@ -346,7 +360,7 @@ export class ConversationService {
     );
 
     // Use the workspace's default model or fallback
-    const workspace = await WorkspaceService.getWorkspaceById(
+    const workspace = await getWorkspaceById(
       conversation.workspaceId,
       userId,
     );

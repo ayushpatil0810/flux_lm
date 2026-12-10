@@ -38,22 +38,23 @@ export interface LearningArtifactMetadata {
 }
 
 export interface LearningArtifactContent {
-  text?: string;
-  items?: string[] | Array<Record<string, unknown>>;
-  summary?: string;
   markdown?: string;
-  takeaways?: string[];
+  sections?: Array<{ title: string; content: string }>;
+  items?: string[];
   cards?: Array<{ front: string; back: string }>;
-  flashcards?: Array<{ question: string; answer: string }>;
   questions?: Array<{
     question: string;
     options: string[];
     correctIndex: number;
     explanation?: string;
   }>;
+  nodes?: Array<{ id: string; label: string }>;
+  edges?: Array<{ id?: string; source: string; target: string }>;
+  // Legacy fallback fields read by artifact-viewers.tsx
+  text?: string;
+  summary?: string;
+  takeaways?: string[];
+  flashcards?: Array<{ question: string; answer: string }>;
   quiz?: Array<{ question: string; options: string[]; answerIndex: number }>;
-  nodes?: Array<{ id: string; label: string; parentId?: string }>;
-  edges?: Array<{ source: string; target: string; label?: string }>;
-  mindmap?: Record<string, unknown>;
   [key: string]: unknown;
 }

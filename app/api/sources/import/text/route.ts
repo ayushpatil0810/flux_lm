@@ -1,6 +1,1 @@
-import { SourceController } from "@/server/modules/source/source.controller";
-import { NextRequest } from "next/server";
-
-export async function POST(req: NextRequest) {
-  return SourceController.importTextSource(req);
-}
+export { importTextSource as POST } from "@/server/modules/source/source.controller";

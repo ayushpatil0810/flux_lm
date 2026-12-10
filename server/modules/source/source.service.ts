@@ -18,9 +18,9 @@ import {
   scrapeUrl,
   uploadToStorage,
 } from "@/lib/integrations";
-import { inngest } from "@/inngest/client";
+import { dispatchInngestWithFallback } from "@/server/utils/inngest-dispatch";
 import { INNGEST_EVENTS } from "@/inngest/events";
-import { WorkspaceService } from "@/server/modules/workspace/workspace.service";
+import { getWorkspaceById } from "@/server/modules/workspace/workspace.service";
 import { ApiError } from "@/server/utils/api-error";
 import { SourceChunkRepository } from "./source-chunk.repository";
 import { SourceRepository } from "./source.repository";
@@ -74,7 +74,7 @@ export class SourceService {
     filters: Partial<Omit<ListSourcesQuery, "workspaceId">> = {},
   ) {
     // Verify workspace access
-    await WorkspaceService.getWorkspaceById(workspaceId, userId);
+    await getWorkspaceById(workspaceId, userId);
 
     return await SourceRepository.findByWorkspaceId(workspaceId, filters);
   }
@@ -94,7 +94,7 @@ export class SourceService {
     }
 
     // Verify workspace access
-    await WorkspaceService.getWorkspaceById(existingSource.workspaceId, userId);
+    await getWorkspaceById(existingSource.workspaceId, userId);
 
     return existingSource;
   }
@@ -108,42 +108,17 @@ export class SourceService {
     sourceId: string;
     workspaceId: string;
   }) {
-    log.info(
-      { sourceId: payload.sourceId },
-      "Dispatching Inngest event 'source/created'",
-    );
-
-    try {
-      await inngest.send({
-        name: INNGEST_EVENTS.SOURCE_CREATED,
-        data: {
-          sourceId: payload.sourceId,
-          workspaceId: payload.workspaceId,
-        },
-      });
-    } catch (inngestError) {
-      log.warn(
-        { err: inngestError, sourceId: payload.sourceId },
-        "Failed to send Inngest event, falling back to local async processing",
-      );
-      // Fallback to local background execution if Inngest is unreachable
-      SourceService.processSourcePipeline(payload.sourceId).catch(
-        async (err) => {
-          log.error(
-            { err, sourceId: payload.sourceId },
-            "Processing pipeline failed in local fallback",
-          );
-          try {
-            await SourceService.markSourceFailed(payload.sourceId, err);
-          } catch (markErr) {
-            log.error(
-              { err: markErr, sourceId: payload.sourceId },
-              "Failed to mark source as FAILED after fallback error",
-            );
-          }
-        },
-      );
-    }
+    await dispatchInngestWithFallback({
+      eventName: INNGEST_EVENTS.SOURCE_CREATED,
+      data: {
+        sourceId: payload.sourceId,
+        workspaceId: payload.workspaceId,
+      },
+      context: { sourceId: payload.sourceId },
+      fallback: () => SourceService.processSourcePipeline(payload.sourceId),
+      onFallbackError: (err) =>
+        SourceService.markSourceFailed(payload.sourceId, err),
+    });
   }
 
   /**
@@ -175,7 +150,7 @@ export class SourceService {
    */
   static async createSource(userId: string, input: CreateSourceInput) {
     // Verify workspace access
-    await WorkspaceService.getWorkspaceById(input.workspaceId, userId);
+    await getWorkspaceById(input.workspaceId, userId);
 
     return await SourceService.createAndProcessSource(input);
   }
@@ -194,7 +169,7 @@ export class SourceService {
     input: ImportWebsiteSourceInput,
   ) {
     // Verify workspace access
-    await WorkspaceService.getWorkspaceById(input.workspaceId, userId);
+    await getWorkspaceById(input.workspaceId, userId);
 
     let scraped;
     try {
@@ -234,7 +209,7 @@ export class SourceService {
    */
   static async importFileSource(userId: string, input: ImportFileSourceInput) {
     // Verify workspace access
-    await WorkspaceService.getWorkspaceById(input.workspaceId, userId);
+    await getWorkspaceById(input.workspaceId, userId);
 
     let parsed;
     try {
@@ -261,25 +236,37 @@ export class SourceService {
 
     const title = input.title?.trim() || input.file.filename;
 
-    return await SourceService.createAndProcessSource({
-      workspaceId: input.workspaceId,
-      type: sourceType,
-      title,
-      content: parsed.text,
-      url: storageResult.url,
-      status: "PENDING",
-      metadata: {
-        storageKey: storageResult.key,
-        bucket: storageResult.bucket,
-        originalFilename: input.file.filename,
-        ...(parsed.sectionCount !== undefined
-          ? { totalPages: parsed.sectionCount }
-          : {}),
-        ...(parsed.sheets ? { sheets: parsed.sheets } : {}),
-        ...(parsed.slides ? { slides: parsed.slides } : {}),
-        ...(parsed.html ? { docxHtml: parsed.html } : {}),
-      },
-    });
+    try {
+      return await SourceService.createAndProcessSource({
+        workspaceId: input.workspaceId,
+        type: sourceType,
+        title,
+        content: parsed.text,
+        url: storageResult.url,
+        status: "PENDING",
+        metadata: {
+          storageKey: storageResult.key,
+          bucket: storageResult.bucket,
+          originalFilename: input.file.filename,
+          ...(parsed.sectionCount !== undefined
+            ? { totalPages: parsed.sectionCount }
+            : {}),
+          ...(parsed.sheets ? { sheets: parsed.sheets } : {}),
+          ...(parsed.slides ? { slides: parsed.slides } : {}),
+          ...(parsed.html ? { docxHtml: parsed.html } : {}),
+        },
+      });
+    } catch (error) {
+      try {
+        await deleteFromStorage(storageResult.key);
+      } catch (cleanupErr) {
+        log.warn(
+          { err: cleanupErr, key: storageResult.key },
+          "Failed to clean up orphaned file from storage",
+        );
+      }
+      throw error;
+    }
   }
 
   /**
@@ -291,7 +278,7 @@ export class SourceService {
    */
   static async importTextSource(userId: string, input: ImportTextSourceInput) {
     // Verify workspace access
-    await WorkspaceService.getWorkspaceById(input.workspaceId, userId);
+    await getWorkspaceById(input.workspaceId, userId);
 
     return await SourceService.createAndProcessSource({
       workspaceId: input.workspaceId,
@@ -316,7 +303,7 @@ export class SourceService {
     input: ImportYoutubeSourceInput,
   ) {
     // Verify workspace access
-    await WorkspaceService.getWorkspaceById(input.workspaceId, userId);
+    await getWorkspaceById(input.workspaceId, userId);
 
     let ytResult;
     try {
@@ -636,7 +623,7 @@ export class SourceService {
     input: BulkDeleteSourcesInput,
   ) {
     // Verify workspace access
-    await WorkspaceService.getWorkspaceById(input.workspaceId, userId);
+    await getWorkspaceById(input.workspaceId, userId);
 
     await SourceService.removeSourcesFromIndex(input.workspaceId, input.ids);
 

@@ -85,7 +85,7 @@ async function enhanceQuery(userQuery: string): Promise<QueryEnhancement> {
  * @param k - RRF smoothing constant (default 60, standard in literature).
  * @returns Map of chunkId → fused score (higher = more relevant).
  */
-function rrfFuse(rankedLists: string[][], k = 60): Map<string, number> {
+export function rrfFuse(rankedLists: string[][], k = 60): Map<string, number> {
   const scores = new Map<string, number>();
 
   for (const list of rankedLists) {
@@ -109,7 +109,7 @@ function rrfFuse(rankedLists: string[][], k = 60): Map<string, number> {
  * Operates on a score-sorted list (descending) and greedily keeps the first
  * representative for each (sourceId, chunkGroup) cell.
  */
-function deduplicateChunks(chunks: RetrievedChunk[]): RetrievedChunk[] {
+export function deduplicateChunks(chunks: RetrievedChunk[]): RetrievedChunk[] {
   // Key: `${sourceId}:${Math.floor(chunkIndex / 2)}` — collapses adjacent pairs
   const seen = new Set<string>();
   const result: RetrievedChunk[] = [];

@@ -1,7 +1,7 @@
 import { ApiError } from "@/server/utils/api-error";
-import { inngest } from "@/inngest/client";
+import { dispatchInngestWithFallback } from "@/server/utils/inngest-dispatch";
 import { INNGEST_EVENTS } from "@/inngest/events";
-import { WorkspaceService } from "@/server/modules/workspace/workspace.service";
+import { getWorkspaceById } from "@/server/modules/workspace/workspace.service";
 import { LearningArtifactRepository } from "./learning-artifact.repository";
 import {
   CreateArtifactInput,
@@ -17,7 +17,7 @@ export class LearningArtifactService {
    * Lists all learning artifacts in a workspace.
    */
   static async listArtifactsForWorkspace(workspaceId: string, userId: string) {
-    await WorkspaceService.getWorkspaceById(workspaceId, userId);
+    await getWorkspaceById(workspaceId, userId);
     return await LearningArtifactRepository.findByWorkspaceId(workspaceId);
   }
 
@@ -29,7 +29,7 @@ export class LearningArtifactService {
     artifactId: string,
     userId: string,
   ) {
-    await WorkspaceService.getWorkspaceById(workspaceId, userId);
+    await getWorkspaceById(workspaceId, userId);
 
     const artifact = await LearningArtifactRepository.findByIdAndWorkspace(
       artifactId,
@@ -51,7 +51,7 @@ export class LearningArtifactService {
     userId: string,
     input: CreateArtifactInput,
   ) {
-    await WorkspaceService.getWorkspaceById(workspaceId, userId);
+    await getWorkspaceById(workspaceId, userId);
 
     // Validate that we have valid context before creating
     const context = await gatherSourceContext(workspaceId, input.sourceIds);
@@ -74,11 +74,21 @@ export class LearningArtifactService {
       status: "PENDING",
     });
 
-    await inngest.send({
-      name: INNGEST_EVENTS.ARTIFACT_GENERATE,
+    await dispatchInngestWithFallback({
+      eventName: INNGEST_EVENTS.ARTIFACT_GENERATE,
       data: {
         artifactId: artifact.id,
         workspaceId,
+      },
+      context: { artifactId: artifact.id, workspaceId },
+      fallback: () => LearningArtifactService.processArtifactById(artifact.id),
+      onFallbackError: async (err) => {
+        const message =
+          err instanceof Error ? err.message : "Artifact generation failed";
+        await LearningArtifactRepository.update(artifact.id, {
+          status: "FAILED",
+          metadata: { processingError: message },
+        });
       },
     });
 
