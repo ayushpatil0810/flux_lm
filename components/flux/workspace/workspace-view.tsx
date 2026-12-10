@@ -1,31 +1,22 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
-import { RiSideBarLine } from "@remixicon/react";
 
-import { useArtifacts } from "@/hooks/use-artifacts";
 import { usePanelResize } from "@/hooks/use-panel-resize";
-import { useSources } from "@/hooks/use-sources";
-import { Button } from "@/components/base/buttons/button";
 import { Drawer, DrawerBody, DrawerHeader } from "@/components/base/drawer/drawer";
-import { Tooltip, TooltipTrigger } from "@/components/base/tooltip/tooltip";
-import { FluxLogo } from "@/components/foundations/logo/flux-logo";
 import { FluxArtifactsPanel } from "@/components/flux/artifacts/flux-artifacts-panel";
 import { FluxArtifactsRail } from "@/components/flux/artifacts/flux-artifacts-rail";
 import { FluxChatView } from "@/components/flux/chat/flux-chat-view";
 import { MemoriesDrawer } from "@/components/flux/memories/memories-drawer";
-import { EditWorkspaceModal } from "@/components/flux/workspaces/edit-workspace-modal";
 import { FluxSourcesPanel } from "@/components/flux/sources/flux-sources-panel";
 import { FluxSourcesRail } from "@/components/flux/sources/flux-sources-rail";
 import { ImportSourceModal } from "@/components/flux/sources/import-source-modal";
-
 import { useWorkspaceContext } from "@/components/flux/workspace/workspace-context";
 import {
   useWorkspacePanel,
   useWorkspacePreview,
 } from "@/components/flux/workspace/workspace-panel-context";
-
+import { EditWorkspaceModal } from "@/components/flux/workspaces/edit-workspace-modal";
 import { cx } from "@/utils/cx";
 
 export interface WorkspaceViewProps {
@@ -50,76 +41,56 @@ export function WorkspaceView({ workspaceId }: WorkspaceViewProps) {
   const [memoriesOpen, setMemoriesOpen] = React.useState(false);
 
   const { data: workspace } = useWorkspaceContext();
-  const { data: sources } = useSources(workspaceId);
-  const { data: artifacts } = useArtifacts(workspaceId);
 
   const leftResize = usePanelResize({
     id: "sidebar-left",
-    initialWidth: 272,
-    minWidth: 240,
-    maxWidth: 520,
+    initialWidth: 260,
+    minWidth: 232,
+    maxWidth: 480,
     side: "left",
   });
 
   const rightResize = usePanelResize({
     id: "sidebar-right",
-    initialWidth: 312,
-    minWidth: 272,
-    maxWidth: 560,
+    initialWidth: 272,
+    minWidth: 240,
+    maxWidth: 520,
     side: "right",
   });
 
   return (
     <div className="relative flex h-dvh w-full overflow-hidden bg-background-full p-2 sm:p-3">
-      {/* Left — Sources Floating Tray (Desktop) */}
+      {/* Left — Sources Sidebar (DashboardSidebar surface + elevation) */}
       {leftOpen ? (
         <aside
           aria-label="Workspace sources"
-          className="hidden h-full shrink-0 flex-col overflow-hidden rounded-3xl bg-background-secondary-default md:flex"
+          className="hidden h-full shrink-0 flex-col overflow-hidden rounded-3xl border border-border-button-white bg-background-secondary-default shadow-sidebar md:flex"
           style={{ width: leftResize.width }}
         >
-          <div className="flex shrink-0 items-center justify-between gap-2 px-3 pt-3 pb-1">
-            <Link
-              href="/dashboard"
-              aria-label="Back to workspaces"
-              className="inline-flex items-center gap-2 rounded-lg px-1.5 py-1 text-body-medium text-text-primary transition-colors hover:bg-background-secondary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring"
-            >
-              <FluxLogo className="size-5 shrink-0" />
-              <span>Flux</span>
-            </Link>
-
-            <TooltipTrigger delay={300}>
-              <Button
-                variant="ghost"
-                size="small"
-                iconOnly
-                leadingIcon={RiSideBarLine}
-                aria-label="Collapse sources panel"
-                onClick={() => setLeftOpen(false)}
-              />
-              <Tooltip placement="right">Collapse sources (⌘B)</Tooltip>
-            </TooltipTrigger>
-          </div>
-
-          <div className="min-h-0 flex-1 overflow-hidden">
-            <FluxSourcesPanel workspaceId={workspaceId} />
-          </div>
+          <FluxSourcesPanel
+            workspaceId={workspaceId}
+            onCollapse={() => setLeftOpen(false)}
+            onOpenSettings={() => setSettingsOpen(true)}
+            onOpenMemories={() => setMemoriesOpen(true)}
+          />
         </aside>
       ) : (
         <aside
           aria-label="Sources rail"
           className="hidden h-full shrink-0 pe-3 md:flex"
         >
-          <div className="flex h-full flex-col overflow-hidden rounded-3xl bg-background-secondary-default">
+          <div className="flex h-full flex-col overflow-hidden rounded-3xl border border-border-button-white bg-background-secondary-default shadow-sidebar">
             <FluxSourcesRail
               workspaceId={workspaceId}
               onExpand={() => setLeftOpen(true)}
+              onOpenSettings={() => setSettingsOpen(true)}
+              onOpenMemories={() => setMemoriesOpen(true)}
             />
           </div>
         </aside>
       )}
 
-      {/* Left Resize Track (acts as the 12px gap between floating panels) */}
+      {/* Left Resize Track */}
       {leftOpen ? (
         <div
           role="separator"
@@ -142,14 +113,12 @@ export function WorkspaceView({ workspaceId }: WorkspaceViewProps) {
         </div>
       ) : null}
 
-      {/* Centre — Primary Chat Stage Floating Card */}
+      {/* Centre — Primary Chat Stage */}
       <main className="relative flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-3xl bg-background-secondary-default">
         <FluxChatView
           workspaceId={workspaceId}
           onOpenSettings={() => setSettingsOpen(true)}
           onOpenMemories={() => setMemoriesOpen(true)}
-          sourcesCount={sources?.length ?? 0}
-          artifactsCount={artifacts?.length ?? 0}
         />
       </main>
 
@@ -176,7 +145,7 @@ export function WorkspaceView({ workspaceId }: WorkspaceViewProps) {
         </div>
       ) : null}
 
-      {/* Right — Artifacts Floating Tray (Desktop) */}
+      {/* Right — Artifacts Rail */}
       {rightOpen ? (
         <aside
           aria-label="Workspace artifacts"
@@ -206,7 +175,7 @@ export function WorkspaceView({ workspaceId }: WorkspaceViewProps) {
         </aside>
       )}
 
-      {/* Mobile Slide-over Drawers (chat-starter mobile pattern) */}
+      {/* Mobile Slide-over Drawers */}
       <Drawer
         placement="start"
         size="sm"
@@ -215,12 +184,19 @@ export function WorkspaceView({ workspaceId }: WorkspaceViewProps) {
           if (!open) setMobileTab("chat");
         }}
       >
-        <DrawerHeader
-          title="Sources"
-          description={workspace?.title}
-        />
+        <DrawerHeader title="Sources" description={workspace?.title} />
         <DrawerBody className="flex min-h-0 flex-1 flex-col overflow-hidden p-0">
-          <FluxSourcesPanel workspaceId={workspaceId} />
+          <FluxSourcesPanel
+            workspaceId={workspaceId}
+            onOpenSettings={() => {
+              setMobileTab("chat");
+              setSettingsOpen(true);
+            }}
+            onOpenMemories={() => {
+              setMobileTab("chat");
+              setMemoriesOpen(true);
+            }}
+          />
         </DrawerBody>
       </Drawer>
 
@@ -232,10 +208,7 @@ export function WorkspaceView({ workspaceId }: WorkspaceViewProps) {
           if (!open) setMobileTab("chat");
         }}
       >
-        <DrawerHeader
-          title="Artifacts"
-          description={workspace?.title}
-        />
+        <DrawerHeader title="Artifacts" description={workspace?.title} />
         <DrawerBody className="flex min-h-0 flex-1 flex-col overflow-hidden p-0">
           <FluxArtifactsPanel workspaceId={workspaceId} />
         </DrawerBody>

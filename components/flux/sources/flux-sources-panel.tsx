@@ -1,20 +1,21 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import {
   RiAddLine,
   RiArrowLeftLine,
   RiDeleteBinLine,
   RiExternalLinkLine,
   RiEyeLine,
-  RiFileUploadLine,
-  RiMoreLine,
+  RiMoreFill,
   RiPencilLine,
+  RiSettings3Line,
+  RiSideBarLine,
 } from "@remixicon/react";
 
 import { getErrorMessage, type Source } from "@/lib/api";
 import { useDeleteSource, useSources } from "@/hooks/use-sources";
-import { Counter } from "@/components/base/badges/counter";
 import { Button } from "@/components/base/buttons/button";
 import {
   Dropdown,
@@ -30,10 +31,14 @@ import {
 } from "@/components/base/segmented-control/segmented-control";
 import { Spinner } from "@/components/base/spinner/spinner";
 import { toast } from "@/components/base/toast/toast";
+import { Tooltip, TooltipTrigger } from "@/components/base/tooltip/tooltip";
+import { ThemeToggle } from "@/components/application/theme/theme-toggle";
+import { FluxLogo } from "@/components/foundations/logo/flux-logo";
 import {
   ScrollFade,
   useScrollFade,
 } from "@/components/foundations/scroll-fade/scroll-fade";
+import { FluxUserMenu } from "@/components/flux/shell/flux-user-menu";
 import { ConfirmDeleteModal } from "@/components/flux/shared/confirm-delete-modal";
 import { FluxMarkdown } from "@/components/flux/shared/flux-markdown";
 import { ErrorState, LoadingState } from "@/components/flux/shared/state-cards";
@@ -55,9 +60,17 @@ import { cx } from "@/utils/cx";
 
 export interface FluxSourcesPanelProps {
   workspaceId: string;
+  onCollapse?: () => void;
+  onOpenSettings?: () => void;
+  onOpenMemories?: () => void;
 }
 
-export function FluxSourcesPanel({ workspaceId }: FluxSourcesPanelProps) {
+export function FluxSourcesPanel({
+  workspaceId,
+  onCollapse,
+  onOpenSettings,
+  onOpenMemories,
+}: FluxSourcesPanelProps) {
   const {
     data: sources,
     isPending,
@@ -149,11 +162,11 @@ export function FluxSourcesPanel({ workspaceId }: FluxSourcesPanelProps) {
   }
 
   return (
-    <div className="flex h-full min-h-0 flex-col">
+    <div className="flex h-full min-h-0 flex-col p-3">
       {activeSource ? (
         <>
           {/* Source Preview Header */}
-          <div className="flex shrink-0 items-center justify-between gap-2 border-b border-separator-border px-3 py-2.5">
+          <div className="flex shrink-0 items-center justify-between gap-2 pb-2.5">
             <div className="flex min-w-0 flex-1 items-center gap-1.5">
               <Button
                 variant="ghost"
@@ -189,7 +202,7 @@ export function FluxSourcesPanel({ workspaceId }: FluxSourcesPanelProps) {
                   rel="noreferrer"
                   aria-label="Open original link"
                   title="Open link"
-                  className="flex size-7 items-center justify-center rounded-lg text-foreground-icon-secondary transition-colors hover:bg-background-secondary-hover hover:text-foreground-icon-primary"
+                  className="flex size-7 items-center justify-center rounded-md text-foreground-icon-secondary transition-colors hover:bg-background-secondary-hover hover:text-foreground-icon-primary"
                 >
                   <RiExternalLinkLine className="size-4" aria-hidden />
                 </a>
@@ -200,7 +213,7 @@ export function FluxSourcesPanel({ workspaceId }: FluxSourcesPanelProps) {
                   rel="noreferrer"
                   aria-label="Open file in new tab"
                   title="Open file"
-                  className="flex size-7 items-center justify-center rounded-lg text-foreground-icon-secondary transition-colors hover:bg-background-secondary-hover hover:text-foreground-icon-primary"
+                  className="flex size-7 items-center justify-center rounded-md text-foreground-icon-secondary transition-colors hover:bg-background-secondary-hover hover:text-foreground-icon-primary"
                 >
                   <RiExternalLinkLine className="size-4" aria-hidden />
                 </a>
@@ -212,9 +225,9 @@ export function FluxSourcesPanel({ workspaceId }: FluxSourcesPanelProps) {
               >
                 <DropdownTrigger
                   aria-label={`Options for ${activeSource.title}`}
-                  className="flex size-7 items-center justify-center rounded-lg text-foreground-icon-secondary transition-colors hover:bg-background-secondary-hover hover:text-foreground-icon-primary"
+                  className="flex size-7 items-center justify-center rounded-md text-foreground-icon-secondary transition-colors hover:bg-background-secondary-hover hover:text-foreground-icon-primary"
                 >
-                  <RiMoreLine className="size-4" aria-hidden />
+                  <RiMoreFill className="size-4" aria-hidden />
                 </DropdownTrigger>
                 <DropdownPopover
                   aria-label="Source actions"
@@ -257,7 +270,7 @@ export function FluxSourcesPanel({ workspaceId }: FluxSourcesPanelProps) {
           </div>
 
           {hasTwoViews && activeSource.content ? (
-            <div className="flex shrink-0 items-center justify-between border-b border-separator-border px-3 py-2">
+            <div className="flex shrink-0 items-center justify-between border-y border-separator-border py-2">
               <span className="text-caption-1-medium text-text-tertiary">
                 View as
               </span>
@@ -281,7 +294,7 @@ export function FluxSourcesPanel({ workspaceId }: FluxSourcesPanelProps) {
 
           <div
             className={cx(
-              "min-h-0 flex-1",
+              "-mx-3 mt-1 min-h-0 flex-1",
               activeSource.type === "YOUTUBE" ||
                 (viewMode === "preview" &&
                   (sourceFormat === "xlsx" || sourceFormat === "pptx"))
@@ -330,7 +343,7 @@ export function FluxSourcesPanel({ workspaceId }: FluxSourcesPanelProps) {
               <div className="relative h-full">
                 <div
                   onScroll={textFade.onScroll}
-                  className="h-full overflow-y-auto p-3.5"
+                  className="h-full overflow-y-auto px-3.5 py-2"
                 >
                   {activeSource.url ? (
                     <a
@@ -360,34 +373,52 @@ export function FluxSourcesPanel({ workspaceId }: FluxSourcesPanelProps) {
         </>
       ) : (
         <>
-          {/* Rail Header */}
-          <div className="flex shrink-0 items-center justify-between gap-2 px-3 pt-2 pb-1">
-            <div className="flex items-center gap-2">
-              <span className="text-body-2-semibold text-text-secondary">
-                Sources
-              </span>
-              {sources && sources.length > 0 ? (
-                <Counter color="neutral">{sources.length}</Counter>
-              ) : null}
-            </div>
-            {sources && sources.length > 0 ? (
-              <Button
-                variant="secondary"
-                size="xs"
-                leadingIcon={RiAddLine}
-                onClick={() => setImportDialogOpen(true)}
+          {/* Single clean header row matching chat-starter */}
+          {onCollapse ? (
+            <div className="flex shrink-0 items-center justify-between px-1 pb-2">
+              <Link
+                href="/dashboard"
+                aria-label="Back to workspaces"
+                className="inline-flex items-center gap-2 rounded-lg px-1.5 py-1 text-body-medium text-text-primary transition-colors hover:bg-background-secondary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring"
               >
-                Add
-              </Button>
-            ) : null}
-          </div>
+                <FluxLogo className="size-5 shrink-0" />
+                <span>Flux</span>
+              </Link>
 
-          {sources && sources.length > 2 ? (
-            <div className="shrink-0 px-3 pt-1.5 pb-1">
+              <TooltipTrigger delay={300}>
+                <Button
+                  variant="ghost"
+                  size="xs"
+                  iconOnly
+                  leadingIcon={RiSideBarLine}
+                  aria-label="Collapse sources panel"
+                  onClick={onCollapse}
+                  className="size-7 rounded-md"
+                />
+                <Tooltip placement="right">Collapse sources (⌘B)</Tooltip>
+              </TooltipTrigger>
+            </div>
+          ) : null}
+
+          {/* Primary action row matching chat-starter "+ New chat" */}
+          <button
+            type="button"
+            onClick={() => setImportDialogOpen(true)}
+            className="flex h-9 w-full shrink-0 cursor-pointer items-center gap-2 rounded-xl px-2 text-body-2-medium text-text-primary transition-colors hover:bg-background-secondary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring"
+          >
+            <RiAddLine
+              className="size-4 shrink-0 text-foreground-icon-secondary"
+              aria-hidden
+            />
+            <span>Add source</span>
+          </button>
+
+          {sources && sources.length > 3 ? (
+            <div className="shrink-0 pt-2">
               <SearchField
                 size="small"
                 aria-label="Filter sources"
-                placeholder="Filter sources..."
+                placeholder="Filter sources"
                 value={searchQuery}
                 onChange={setSearchQuery}
               />
@@ -395,11 +426,22 @@ export function FluxSourcesPanel({ workspaceId }: FluxSourcesPanelProps) {
           ) : null}
 
           {/* Scrollable Sources List */}
-          <div className="relative min-h-0 flex-1">
+          <div className="relative mt-2 min-h-0 flex-1">
             <div
               onScroll={listFade.onScroll}
-              className="h-full overflow-y-auto px-2.5 pt-1.5 pb-3"
+              className="flex h-full flex-col gap-1 overflow-y-auto pb-2"
             >
+              <div className="flex items-center justify-between px-2 py-1">
+                <span className="text-caption-1-medium text-text-tertiary">
+                  Sources
+                </span>
+                {sources && sources.length > 0 ? (
+                  <span className="font-mono text-caption-1-regular text-text-tertiary">
+                    {sources.length}
+                  </span>
+                ) : null}
+              </div>
+
               {isPending ? (
                 <LoadingState label="Loading sources" />
               ) : isError ? (
@@ -411,29 +453,13 @@ export function FluxSourcesPanel({ workspaceId }: FluxSourcesPanelProps) {
                   />
                 </div>
               ) : sources.length === 0 ? (
-                <div className="mx-1 mt-1 flex flex-col items-center rounded-2xl bg-background-primary-default px-4 py-7 text-center shadow-2xs">
-                  <span className="mb-2.5 flex size-9 items-center justify-center rounded-xl bg-background-secondary-default text-foreground-icon-secondary">
-                    <RiFileUploadLine className="size-4.5" aria-hidden />
-                  </span>
-                  <p className="text-body-2-semibold text-text-primary">
-                    No sources yet
-                  </p>
-                  <p className="mt-1 text-caption-1-regular leading-relaxed text-text-secondary">
-                    Import PDFs, Word docs, spreadsheets, websites, or videos.
-                  </p>
-                  <Button
-                    size="small"
-                    leadingIcon={RiAddLine}
-                    className="mt-4"
-                    onClick={() => setImportDialogOpen(true)}
-                  >
-                    Add source
-                  </Button>
-                </div>
+                <p className="px-2 py-2 text-body-2-regular text-text-tertiary">
+                  Sources you add show up here.
+                </p>
               ) : filteredSources.length === 0 ? (
-                <div className="px-3 py-8 text-center">
+                <div className="px-2 py-6 text-center">
                   <p className="text-body-2-regular text-text-tertiary">
-                    No sources match &ldquo;{searchQuery}&rdquo;
+                    No matches for &ldquo;{searchQuery}&rdquo;
                   </p>
                   <Button
                     variant="ghost"
@@ -441,7 +467,7 @@ export function FluxSourcesPanel({ workspaceId }: FluxSourcesPanelProps) {
                     className="mt-1.5"
                     onClick={() => setSearchQuery("")}
                   >
-                    Clear search
+                    Clear filter
                   </Button>
                 </div>
               ) : (
@@ -464,6 +490,30 @@ export function FluxSourcesPanel({ workspaceId }: FluxSourcesPanelProps) {
               progress={listFade.progress}
               surfaceClassName="from-background-secondary-default"
             />
+          </div>
+
+          {/* Pinned Footer matching chat-starter rail */}
+          <div className="mt-auto flex shrink-0 items-center justify-between gap-2 border-t border-separator-border pt-2.5">
+            <div className="min-w-0 flex-1">
+              <FluxUserMenu variant="sidebar" onMemoriesOpen={onOpenMemories} />
+            </div>
+            <div className="flex shrink-0 items-center gap-1">
+              <ThemeToggle />
+              {onOpenSettings ? (
+                <TooltipTrigger delay={300}>
+                  <Button
+                    variant="ghost"
+                    size="xs"
+                    iconOnly
+                    leadingIcon={RiSettings3Line}
+                    aria-label="Workspace settings"
+                    onClick={onOpenSettings}
+                    className="size-7 rounded-md"
+                  />
+                  <Tooltip placement="top">Workspace settings</Tooltip>
+                </TooltipTrigger>
+              ) : null}
+            </div>
           </div>
         </>
       )}
@@ -519,7 +569,7 @@ function SourceRow({
     <li>
       <div
         className={cx(
-          "group flex items-center gap-2 rounded-xl px-2 py-1.5 transition-colors",
+          "group flex h-8.5 items-center gap-2 rounded-xl px-2 transition-colors",
           isSelected
             ? "bg-background-primary-default shadow-2xs"
             : "hover:bg-background-secondary-hover",
@@ -528,10 +578,10 @@ function SourceRow({
         <button
           type="button"
           onClick={onSelect}
-          className="flex min-w-0 flex-1 cursor-pointer items-center gap-2 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring rounded-lg"
+          className="flex min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-lg text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring"
         >
-          <SourceTypeIcon source={source} />
-          <span className="min-w-0 flex-1 truncate text-body-2-medium text-text-primary">
+          <SourceTypeIcon source={source} className="size-4 shrink-0" />
+          <span className="min-w-0 flex-1 truncate text-body-2-regular text-text-primary">
             {source.title}
           </span>
           {isProcessing ? <Spinner size="xs" className="shrink-0" /> : null}
@@ -540,9 +590,9 @@ function SourceRow({
         <Dropdown isOpen={menuOpen} onOpenChange={setMenuOpen}>
           <DropdownTrigger
             aria-label={`Options for ${source.title}`}
-            className="flex size-7 shrink-0 items-center justify-center rounded-lg text-foreground-icon-tertiary opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 hover:bg-background-primary-default hover:text-foreground-icon-primary data-[pressed]:opacity-100"
+            className="flex size-6 shrink-0 items-center justify-center rounded-md text-foreground-icon-tertiary opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 hover:bg-background-primary-default hover:text-foreground-icon-primary data-[pressed]:opacity-100"
           >
-            <RiMoreLine className="size-4" aria-hidden />
+            <RiMoreFill className="size-3.5" aria-hidden />
           </DropdownTrigger>
 
           <DropdownPopover

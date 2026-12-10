@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { RiArrowRightLine, RiFileUploadLine } from "@remixicon/react";
+import { RiAddLine } from "@remixicon/react";
 
 import {
   ApiClientError,
@@ -56,16 +56,12 @@ export interface FluxChatViewProps {
   workspaceId: string;
   onOpenSettings: () => void;
   onOpenMemories: () => void;
-  sourcesCount?: number;
-  artifactsCount?: number;
 }
 
 export function FluxChatView({
   workspaceId,
   onOpenSettings,
   onOpenMemories,
-  sourcesCount = 0,
-  artifactsCount = 0,
 }: FluxChatViewProps) {
   const queryClient = useQueryClient();
   const { setLeftOpen, setImportDialogOpen } = useWorkspacePanel();
@@ -312,7 +308,6 @@ export function FluxChatView({
 
   return (
     <div className="relative flex h-full min-h-0 flex-1 flex-col overflow-hidden">
-      {/* Overlaid Frosted Header (transparent at rest, frosted when messages scroll under) */}
       <WorkspaceCenterHeader
         workspaceId={workspaceId}
         scrolledUnder={scrolledUnder}
@@ -320,8 +315,6 @@ export function FluxChatView({
         onCopyTranscript={copyTranscript}
         onOpenSettings={onOpenSettings}
         onOpenMemories={onOpenMemories}
-        sourcesCount={sourcesCount}
-        artifactsCount={artifactsCount}
       />
 
       {isConversationsPending ? (
@@ -391,15 +384,17 @@ export function FluxChatView({
               }
               className="flex min-h-0 flex-1 overflow-y-auto px-4 sm:px-6"
             >
-              <div className="mx-auto flex min-h-full w-full max-w-2xl flex-col items-center justify-center pt-[68px] pb-6 text-center">
-                <h1 className="text-title-2-medium text-balance text-text-primary sm:text-title-1-medium">
-                  Ask {workspace?.title ?? "this workspace"}
-                </h1>
-                <p className="mt-1.5 text-body-regular text-text-secondary">
-                  {noSources
-                    ? "Connect a document, web page, video, or note to ground every reply."
-                    : "Answers cite your connected workspace sources."}
-                </p>
+              <div className="mx-auto flex min-h-full w-full max-w-xl flex-col items-center justify-center gap-5 pt-[68px] pb-6 text-center">
+                <div className="flex flex-col gap-1.5">
+                  <h1 className="text-title-2-medium text-balance text-text-primary sm:text-title-1-medium">
+                    What can I help with?
+                  </h1>
+                  <p className="text-body-regular text-text-secondary">
+                    {noSources
+                      ? "Add sources on the left, or start asking directly."
+                      : `Answers are grounded in ${sources?.length ?? 0} workspace ${(sources?.length ?? 0) === 1 ? "source" : "sources"}.`}
+                  </p>
+                </div>
 
                 {noSources ? (
                   <button
@@ -408,26 +403,13 @@ export function FluxChatView({
                       setImportDialogOpen(true);
                       setLeftOpen(true);
                     }}
-                    className="group mt-6 flex cursor-pointer items-center gap-3.5 rounded-2xl bg-background-primary-default px-4 py-3 text-start shadow-xs transition-colors hover:bg-background-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring"
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-background-primary-default px-4 py-2 text-body-regular text-text-secondary shadow-xs transition-colors hover:bg-background-primary-hover hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring"
                   >
-                    <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-background-secondary-default text-foreground-icon-secondary transition-colors group-hover:text-foreground-icon-primary">
-                      <RiFileUploadLine className="size-4.5" aria-hidden />
-                    </span>
-                    <div className="min-w-0">
-                      <p className="text-body-medium text-text-primary">
-                        Add your first source
-                      </p>
-                      <p className="text-caption-1-regular text-text-secondary">
-                        PDF, spreadsheet, presentation, URL, or YouTube video
-                      </p>
-                    </div>
-                    <RiArrowRightLine
-                      className="size-4 shrink-0 text-foreground-icon-tertiary transition-transform group-hover:translate-x-0.5 rtl:rotate-180"
-                      aria-hidden
-                    />
+                    <RiAddLine className="size-4" aria-hidden />
+                    <span>Add your first source</span>
                   </button>
                 ) : (
-                  <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
+                  <div className="flex flex-wrap items-center justify-center gap-2">
                     {SUGGESTED_PROMPTS.map((item) => (
                       <button
                         key={item.label}
@@ -444,7 +426,6 @@ export function FluxChatView({
             </div>
           )}
 
-          {/* Bottom Composer Dock */}
           <div className="mx-auto w-full max-w-3xl shrink-0 px-3 pt-1 pb-3 sm:px-5 sm:pb-4">
             <FluxComposer
               isStreaming={stream !== null}

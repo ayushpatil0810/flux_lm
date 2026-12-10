@@ -6,59 +6,66 @@ export function WorkspaceViewSkeleton() {
       aria-busy
       className="flex h-dvh w-full gap-3 overflow-hidden bg-background-full p-2 sm:p-3"
     >
-      {/* Left Sources Tray Skeleton */}
-      <div className="hidden w-[280px] shrink-0 flex-col gap-3 rounded-3xl bg-background-secondary-default p-3 md:flex">
-        <div className="flex items-center justify-between px-1 pt-0.5">
+      {/* Left Sources Rail Skeleton */}
+      <div className="hidden w-[260px] shrink-0 flex-col gap-3 rounded-3xl border border-border-button-white bg-background-secondary-default p-3 shadow-sidebar md:flex">
+        <div className="flex items-center justify-between px-1">
           <div className="flex items-center gap-2">
-            <Skeleton className="size-6 rounded-lg" />
-            <Skeleton shape="text" className="h-4 w-12" />
+            <Skeleton className="size-5 rounded-md" />
+            <Skeleton shape="text" className="h-4 w-10" />
           </div>
-          <Skeleton className="size-7 rounded-lg" />
+          <Skeleton className="size-7 rounded-md" />
         </div>
         <Skeleton className="h-9 w-full rounded-xl" />
-        <Skeleton className="h-10 w-full rounded-xl" />
-        <Skeleton className="h-10 w-full rounded-xl" />
-        <Skeleton className="h-10 w-full rounded-xl" />
+        <Skeleton shape="text" className="mx-2 h-3.5 w-14" />
+        <Skeleton className="h-8.5 w-full rounded-xl" />
+        <Skeleton className="h-8.5 w-full rounded-xl" />
+        <Skeleton className="h-8.5 w-full rounded-xl" />
       </div>
 
       {/* Center Chat Card Skeleton */}
-      <div className="relative flex min-w-0 flex-1 flex-col justify-between rounded-3xl bg-background-secondary-default p-4 sm:p-6">
+      <div className="relative flex min-w-0 flex-1 flex-col justify-between rounded-3xl bg-background-secondary-default p-4 sm:p-5">
         <div className="flex items-center justify-between">
-          <Skeleton shape="text" className="h-5 w-36" />
-          <div className="flex items-center gap-1.5">
-            <Skeleton className="size-7 rounded-lg" />
-            <Skeleton className="size-7 rounded-lg" />
-            <Skeleton shape="circle" className="size-8" />
+          <Skeleton shape="text" className="h-5 w-40" />
+          <div className="flex items-center gap-1">
+            <Skeleton className="size-7 rounded-md" />
+            <Skeleton className="size-7 rounded-md" />
           </div>
         </div>
 
-        <div className="mx-auto flex w-full max-w-2xl flex-col items-center gap-4">
-          <Skeleton shape="text" className="h-7 w-56" />
-          <SkeletonText lines={2} className="max-w-md" />
+        <div className="mx-auto flex w-full max-w-xl flex-col items-center gap-4">
+          <Skeleton shape="text" className="h-7 w-52" />
+          <SkeletonText lines={1} className="max-w-sm" />
           <div className="flex flex-wrap justify-center gap-2">
             <Skeleton className="h-9 w-36 rounded-full" />
-            <Skeleton className="h-9 w-40 rounded-full" />
+            <Skeleton className="h-9 w-36 rounded-full" />
             <Skeleton className="h-9 w-32 rounded-full" />
           </div>
         </div>
 
-        <div className="mx-auto w-full max-w-3xl">
+        <div className="mx-auto flex w-full max-w-3xl flex-col gap-2.5">
           <Skeleton className="h-[52px] w-full rounded-full bg-background-primary-default" />
+          <div className="flex items-center justify-between px-1">
+            <Skeleton shape="text" className="h-4 w-36" />
+            <Skeleton shape="text" className="h-4 w-24" />
+          </div>
         </div>
       </div>
 
-      {/* Right Artifacts Tray Skeleton */}
-      <div className="hidden w-[300px] shrink-0 flex-col gap-3 rounded-3xl bg-background-secondary-default p-3 lg:flex">
-        <div className="flex items-center justify-between px-1 pt-0.5">
-          <Skeleton shape="text" className="h-4 w-16" />
-          <Skeleton className="size-7 rounded-lg" />
+      {/* Right Artifacts Rail Skeleton */}
+      <div className="hidden w-[272px] shrink-0 flex-col gap-3 rounded-3xl bg-background-secondary-default p-3 md:flex">
+        <div className="flex items-center justify-between gap-2">
+          <Skeleton className="h-9 flex-1 rounded-xl" />
+          <Skeleton className="size-7 rounded-md" />
         </div>
-        <div className="grid grid-cols-2 gap-2">
-          <Skeleton className="h-16 rounded-2xl" />
-          <Skeleton className="h-16 rounded-2xl" />
-          <Skeleton className="h-16 rounded-2xl" />
-          <Skeleton className="h-16 rounded-2xl" />
+        <div className="grid grid-cols-2 gap-1">
+          <Skeleton className="h-8 rounded-xl" />
+          <Skeleton className="h-8 rounded-xl" />
+          <Skeleton className="h-8 rounded-xl" />
+          <Skeleton className="h-8 rounded-xl" />
         </div>
+        <Skeleton shape="text" className="mx-2 h-3.5 w-16" />
+        <Skeleton className="h-8.5 w-full rounded-xl" />
+        <Skeleton className="h-8.5 w-full rounded-xl" />
       </div>
     </div>
   );

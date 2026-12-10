@@ -2,11 +2,12 @@
 
 import * as React from "react";
 import {
+  RiAddLine,
   RiArrowLeftLine,
   RiDeleteBinLine,
   RiExpandDiagonalLine,
   RiEyeLine,
-  RiMoreLine,
+  RiMoreFill,
   RiPencilLine,
   RiSideBarLine,
 } from "@remixicon/react";
@@ -21,7 +22,6 @@ import {
   useArtifacts,
   useDeleteArtifact,
 } from "@/hooks/use-artifacts";
-import { Counter } from "@/components/base/badges/counter";
 import { Button } from "@/components/base/buttons/button";
 import {
   Dropdown,
@@ -42,6 +42,7 @@ import { ArtifactDetailModal } from "@/components/flux/artifacts/artifact-detail
 import { ArtifactFullscreenModal } from "@/components/flux/artifacts/artifact-fullscreen-modal";
 import {
   ARTIFACT_TYPE_DESCRIPTIONS,
+  ARTIFACT_TYPE_ICONS,
   ARTIFACT_TYPE_LABELS,
   ARTIFACT_TYPE_ORDER,
   ArtifactTypeIcon,
@@ -82,6 +83,7 @@ export function FluxArtifactsPanel({
   } = useWorkspacePreview();
 
   const [activeType, setActiveType] = React.useState<ArtifactType | null>(null);
+  const [createMenuOpen, setCreateMenuOpen] = React.useState(false);
   const [detailTarget, setDetailTarget] =
     React.useState<LearningArtifact | null>(null);
   const [renameTarget, setRenameTarget] =
@@ -130,11 +132,11 @@ export function FluxArtifactsPanel({
   }
 
   return (
-    <div className="flex h-full min-h-0 flex-col">
+    <div className="flex h-full min-h-0 flex-col p-3">
       {activeArtifact ? (
         <>
           {/* Preview Header */}
-          <div className="flex shrink-0 items-center justify-between gap-2 border-b border-separator-border px-3 py-2.5">
+          <div className="flex shrink-0 items-center justify-between gap-2 pb-2.5">
             <div className="flex min-w-0 flex-1 items-center gap-1.5">
               <Button
                 variant="ghost"
@@ -169,11 +171,12 @@ export function FluxArtifactsPanel({
               <TooltipTrigger delay={300}>
                 <Button
                   variant="ghost"
-                  size="small"
+                  size="xs"
                   iconOnly
                   leadingIcon={RiExpandDiagonalLine}
                   aria-label="View full screen"
                   onClick={() => setPreviewExpanded(true)}
+                  className="size-7 rounded-md"
                 />
                 <Tooltip placement="bottom">View full screen (⌘E)</Tooltip>
               </TooltipTrigger>
@@ -184,9 +187,9 @@ export function FluxArtifactsPanel({
               >
                 <DropdownTrigger
                   aria-label={`Options for ${activeArtifact.title}`}
-                  className="flex size-8 items-center justify-center rounded-lg text-foreground-icon-secondary transition-colors hover:bg-background-secondary-hover hover:text-foreground-icon-primary"
+                  className="flex size-7 items-center justify-center rounded-md text-foreground-icon-secondary transition-colors hover:bg-background-secondary-hover hover:text-foreground-icon-primary"
                 >
-                  <RiMoreLine className="size-4" aria-hidden />
+                  <RiMoreFill className="size-4" aria-hidden />
                 </DropdownTrigger>
                 <DropdownPopover
                   aria-label="Artifact options"
@@ -230,11 +233,12 @@ export function FluxArtifactsPanel({
                 <TooltipTrigger delay={300}>
                   <Button
                     variant="ghost"
-                    size="small"
+                    size="xs"
                     iconOnly
                     leadingIcon={RiSideBarLine}
                     aria-label="Collapse artifacts panel"
                     onClick={onClose}
+                    className="size-7 rounded-md"
                   />
                   <Tooltip placement="left">Collapse panel (⌘J)</Tooltip>
                 </TooltipTrigger>
@@ -242,11 +246,10 @@ export function FluxArtifactsPanel({
             </div>
           </div>
 
-          {/* Preview Body */}
-          <div className="relative min-h-0 flex-1">
+          <div className="relative -mx-3 min-h-0 flex-1 border-t border-separator-border">
             <div
               onScroll={viewerFade.onScroll}
-              className="h-full overflow-y-auto p-3.5 sm:p-4"
+              className="h-full overflow-y-auto p-3.5"
             >
               {activeArtifact.status === "PENDING" ||
               activeArtifact.status === "PROCESSING" ? (
@@ -285,7 +288,7 @@ export function FluxArtifactsPanel({
         </>
       ) : previewArtifactId && isSinglePending ? (
         <>
-          <div className="flex shrink-0 items-center justify-between gap-2 border-b border-separator-border px-3 py-2.5">
+          <div className="flex shrink-0 items-center justify-between gap-2 pb-2.5">
             <Button
               variant="ghost"
               size="xs"
@@ -301,52 +304,87 @@ export function FluxArtifactsPanel({
         </>
       ) : (
         <>
-          {/* Rail Header */}
-          <div className="flex shrink-0 items-center justify-between gap-2 px-3 pt-3 pb-1">
-            <div className="flex items-center gap-2">
-              <span className="text-body-2-semibold text-text-secondary">
-                Artifacts
-              </span>
-              {artifacts && artifacts.length > 0 ? (
-                <Counter color="neutral">{artifacts.length}</Counter>
-              ) : null}
-            </div>
+          {/* Top action bar matching chat-starter right rail ("+ New chat") */}
+          <div className="flex shrink-0 items-center justify-between gap-1">
+            <Dropdown isOpen={createMenuOpen} onOpenChange={setCreateMenuOpen}>
+              <DropdownTrigger
+                aria-label="New artifact"
+                className="flex h-9 min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-xl px-2 text-body-2-medium text-text-primary transition-colors hover:bg-background-secondary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring"
+              >
+                <RiAddLine
+                  className="size-4 shrink-0 text-foreground-icon-secondary"
+                  aria-hidden
+                />
+                <span>New artifact</span>
+              </DropdownTrigger>
+
+              <DropdownPopover
+                aria-label="Create artifact"
+                placement="bottom start"
+                variant="compact"
+                className="w-56"
+              >
+                {ARTIFACT_TYPE_ORDER.map((type) => {
+                  const Icon = ARTIFACT_TYPE_ICONS[type];
+                  return (
+                    <DropdownItem
+                      key={type}
+                      onSelect={() => {
+                        setCreateMenuOpen(false);
+                        setActiveType(type);
+                      }}
+                    >
+                      <Icon
+                        className="size-4 shrink-0 text-foreground-icon-secondary"
+                        aria-hidden
+                      />
+                      <span className="min-w-0 flex-1 truncate">
+                        {ARTIFACT_TYPE_LABELS[type]}
+                      </span>
+                    </DropdownItem>
+                  );
+                })}
+              </DropdownPopover>
+            </Dropdown>
+
             {onClose ? (
               <TooltipTrigger delay={300}>
                 <Button
                   variant="ghost"
-                  size="small"
+                  size="xs"
                   iconOnly
                   leadingIcon={RiSideBarLine}
                   aria-label="Collapse artifacts panel"
                   onClick={onClose}
+                  className="size-7 shrink-0 rounded-md"
                 />
                 <Tooltip placement="left">Collapse panel (⌘J)</Tooltip>
               </TooltipTrigger>
             ) : null}
           </div>
 
-          <div className="relative min-h-0 flex-1">
+          <div className="relative mt-2 min-h-0 flex-1">
             <div
               onScroll={listFade.onScroll}
-              className="h-full space-y-4 overflow-y-auto px-3 pt-2 pb-4"
+              className="flex h-full flex-col gap-3 overflow-y-auto pb-3"
             >
-              {/* Generate Tools Grid */}
-              <div>
-                <p className="mb-2 px-1 text-caption-1-semibold text-text-tertiary">
-                  Tools
-                </p>
-                <div className="grid grid-cols-2 gap-2">
-                  {ARTIFACT_TYPE_ORDER.map((type) => (
-                    <TooltipTrigger key={type} delay={400}>
+              {/* Quiet borderless studio quick-actions (no card boxes or color rainbow) */}
+              <div className="grid grid-cols-2 gap-1">
+                {ARTIFACT_TYPE_ORDER.map((type) => {
+                  const Icon = ARTIFACT_TYPE_ICONS[type];
+                  return (
+                    <TooltipTrigger key={type} delay={450}>
                       <Button
-                        variant="secondary"
+                        variant="ghost"
                         size="small"
                         onClick={() => setActiveType(type)}
-                        className="h-auto justify-start gap-2 rounded-2xl border-transparent bg-background-primary-default px-2.5 py-2.5 text-start shadow-2xs hover:bg-background-primary-hover"
+                        className="group h-8 justify-start gap-2 rounded-xl px-2 text-caption-1-medium text-text-secondary hover:bg-background-secondary-hover hover:text-text-primary"
                       >
-                        <ArtifactTypeIcon type={type} className="size-4.5 shrink-0" />
-                        <span className="min-w-0 flex-1 truncate text-caption-1-medium text-text-primary">
+                        <Icon
+                          className="size-3.5 shrink-0 text-foreground-icon-tertiary transition-colors group-hover:text-foreground-icon-primary"
+                          aria-hidden
+                        />
+                        <span className="truncate">
                           {ARTIFACT_TYPE_LABELS[type]}
                         </span>
                       </Button>
@@ -354,17 +392,22 @@ export function FluxArtifactsPanel({
                         {ARTIFACT_TYPE_DESCRIPTIONS[type]}
                       </Tooltip>
                     </TooltipTrigger>
-                  ))}
-                </div>
+                  );
+                })}
               </div>
 
-              {/* Generated Artifacts */}
-              <div>
-                {artifacts && artifacts.length > 0 ? (
-                  <p className="mb-1.5 px-1 text-caption-1-semibold text-text-tertiary">
-                    Generated
-                  </p>
-                ) : null}
+              {/* Generated Artifacts matching chat-starter "Recent" list */}
+              <div className="flex flex-col gap-1">
+                <div className="flex items-center justify-between px-2 py-1">
+                  <span className="text-caption-1-medium text-text-tertiary">
+                    Artifacts
+                  </span>
+                  {artifacts && artifacts.length > 0 ? (
+                    <span className="font-mono text-caption-1-regular text-text-tertiary">
+                      {artifacts.length}
+                    </span>
+                  ) : null}
+                </div>
 
                 {isPending ? (
                   <LoadingState label="Loading artifacts" />
@@ -390,7 +433,11 @@ export function FluxArtifactsPanel({
                       />
                     ))}
                   </ul>
-                ) : null}
+                ) : (
+                  <p className="px-2 py-1 text-body-2-regular text-text-tertiary">
+                    Artifacts you generate show up here.
+                  </p>
+                )}
               </div>
             </div>
             <ScrollFade
@@ -464,7 +511,7 @@ function ArtifactRow({
     <li>
       <div
         className={cx(
-          "group flex items-center gap-2 rounded-xl px-2 py-1.5 transition-colors",
+          "group flex h-8.5 items-center gap-2 rounded-xl px-2 transition-colors",
           isSelected
             ? "bg-background-primary-default shadow-2xs"
             : "hover:bg-background-secondary-hover",
@@ -475,8 +522,8 @@ function ArtifactRow({
           onClick={onSelect}
           className="flex min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-lg text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring"
         >
-          <ArtifactTypeIcon type={artifact.type} className="size-4.5 shrink-0" />
-          <span className="min-w-0 flex-1 truncate text-body-2-medium text-text-primary">
+          <ArtifactTypeIcon type={artifact.type} className="size-4 shrink-0" />
+          <span className="min-w-0 flex-1 truncate text-body-2-regular text-text-primary">
             {cleanArtifactTitle(artifact.title)}
           </span>
           {isProcessing ? <Spinner size="xs" className="shrink-0" /> : null}
@@ -485,9 +532,9 @@ function ArtifactRow({
         <Dropdown isOpen={menuOpen} onOpenChange={setMenuOpen}>
           <DropdownTrigger
             aria-label={`Options for ${artifact.title}`}
-            className="flex size-7 shrink-0 items-center justify-center rounded-lg text-foreground-icon-tertiary opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 hover:bg-background-primary-default hover:text-foreground-icon-primary data-[pressed]:opacity-100"
+            className="flex size-6 shrink-0 items-center justify-center rounded-md text-foreground-icon-tertiary opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 hover:bg-background-primary-default hover:text-foreground-icon-primary data-[pressed]:opacity-100"
           >
-            <RiMoreLine className="size-4" aria-hidden />
+            <RiMoreFill className="size-3.5" aria-hidden />
           </DropdownTrigger>
 
           <DropdownPopover

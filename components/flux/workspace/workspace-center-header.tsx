@@ -7,24 +7,28 @@ import {
   RiBrainLine,
   RiCheckLine,
   RiFileCopyLine,
+  RiMoreFill,
   RiSettings3Line,
-  RiSideBarFill,
   RiSideBarLine,
   RiSparklingLine,
 } from "@remixicon/react";
 
 import { useUpdateWorkspace } from "@/hooks/use-workspaces";
-import { Counter } from "@/components/base/badges/counter";
 import { Button } from "@/components/base/buttons/button";
+import {
+  Dropdown,
+  DropdownDivider,
+  DropdownItem,
+  DropdownPopover,
+  DropdownTrigger,
+} from "@/components/base/dropdown/dropdown";
 import { Input } from "@/components/base/input/input";
 import { Spinner } from "@/components/base/spinner/spinner";
 import { Tooltip, TooltipTrigger } from "@/components/base/tooltip/tooltip";
-import { ThemeToggle } from "@/components/application/theme/theme-toggle";
 import { FluxLogo } from "@/components/foundations/logo/flux-logo";
-import { FluxUserMenu } from "@/components/flux/shell/flux-user-menu";
-import { WorkspaceSwitcher } from "@/components/flux/workspace/workspace-switcher";
 import { useWorkspaceContext } from "@/components/flux/workspace/workspace-context";
 import { useWorkspacePanel } from "@/components/flux/workspace/workspace-panel-context";
+import { WorkspaceSwitcher } from "@/components/flux/workspace/workspace-switcher";
 import { cx } from "@/utils/cx";
 
 export interface WorkspaceCenterHeaderProps {
@@ -34,8 +38,6 @@ export interface WorkspaceCenterHeaderProps {
   onCopyTranscript?: () => void;
   onOpenSettings: () => void;
   onOpenMemories: () => void;
-  sourcesCount?: number;
-  artifactsCount?: number;
 }
 
 export function WorkspaceCenterHeader({
@@ -45,8 +47,6 @@ export function WorkspaceCenterHeader({
   onCopyTranscript,
   onOpenSettings,
   onOpenMemories,
-  sourcesCount = 0,
-  artifactsCount = 0,
 }: WorkspaceCenterHeaderProps) {
   const { data: workspace } = useWorkspaceContext();
   const {
@@ -61,6 +61,7 @@ export function WorkspaceCenterHeader({
   const [editing, setEditing] = React.useState(false);
   const [draftTitle, setDraftTitle] = React.useState("");
   const [copiedTranscript, setCopiedTranscript] = React.useState(false);
+  const [moreOpen, setMoreOpen] = React.useState(false);
   const inputRef = React.useRef<HTMLInputElement>(null);
 
   function startEditing() {
@@ -96,35 +97,37 @@ export function WorkspaceCenterHeader({
   return (
     <header
       className={cx(
-        "absolute inset-x-0 top-0 z-10 flex h-12 items-center justify-between gap-2 border-b px-3 pt-1 transition-colors duration-150 sm:px-4",
+        "absolute inset-x-0 top-0 z-10 flex h-12 items-center justify-between gap-2 border-b px-4 pt-[5px] transition-colors duration-150",
         scrolledUnder
           ? "border-separator-border bg-background-secondary-default/80 backdrop-blur-xl"
           : "border-transparent bg-transparent",
       )}
     >
-      {/* Start: Mobile sources button / collapsed logo + Inline workspace title & switcher */}
+      {/* Start: Mobile sources trigger (when < md), optional collapsed expand, Workspace Title + Switcher */}
       <div className="flex min-w-0 flex-1 items-center gap-1.5">
         <Button
           variant="ghost"
-          size="small"
+          size="xs"
           iconOnly
           leadingIcon={RiBookOpenLine}
           aria-label="Open sources"
           onClick={() => setMobileTab("sources")}
-          className="relative md:hidden"
+          className="md:hidden"
         />
-        {sourcesCount > 0 ? (
-          <span className="-ms-1 me-0.5 md:hidden">
-            <Counter color="neutral">{sourcesCount}</Counter>
-          </span>
-        ) : null}
 
         {!leftOpen ? (
           <div className="hidden items-center gap-1 md:flex">
+            <Link
+              href="/dashboard"
+              aria-label="Back to workspaces"
+              className="flex size-7 items-center justify-center rounded-lg transition-colors hover:bg-background-secondary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring"
+            >
+              <FluxLogo className="size-4.5" />
+            </Link>
             <TooltipTrigger delay={300}>
               <Button
                 variant="ghost"
-                size="small"
+                size="xs"
                 iconOnly
                 leadingIcon={RiSideBarLine}
                 aria-label="Show sources panel"
@@ -132,13 +135,6 @@ export function WorkspaceCenterHeader({
               />
               <Tooltip placement="bottom">Show sources (⌘B)</Tooltip>
             </TooltipTrigger>
-            <Link
-              href="/dashboard"
-              aria-label="Back to workspaces"
-              className="flex size-8 items-center justify-center rounded-lg transition-colors hover:bg-background-secondary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring"
-            >
-              <FluxLogo className="size-5" />
-            </Link>
           </div>
         ) : null}
 
@@ -164,9 +160,9 @@ export function WorkspaceCenterHeader({
               type="button"
               onClick={startEditing}
               title="Rename workspace"
-              className="flex min-w-0 cursor-pointer items-center rounded-lg px-2 py-1 text-body-medium text-text-primary transition-colors hover:bg-background-secondary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring"
+              className="flex min-w-0 cursor-pointer items-center rounded-lg px-1.5 py-1 text-headline-medium text-text-primary transition-colors hover:bg-background-secondary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring"
             >
-              <span className="max-w-[130px] truncate xs:max-w-[190px] sm:max-w-[260px]">
+              <span className="max-w-[160px] truncate sm:max-w-[280px]">
                 {workspace?.title ?? "Workspace"}
               </span>
             </button>
@@ -179,87 +175,106 @@ export function WorkspaceCenterHeader({
         ) : null}
       </div>
 
-      {/* End: Transcript copy, Memories, Settings, Theme, Account, Artifacts toggle */}
+      {/* End: Quiet chat-starter actions (Copy + More + mobile/collapsed rail trigger) */}
       <div className="flex shrink-0 items-center gap-1">
         {canCopyTranscript && onCopyTranscript ? (
           <TooltipTrigger delay={300}>
             <Button
               variant="ghost"
-              size="small"
+              size="xs"
               iconOnly
               leadingIcon={copiedTranscript ? RiCheckLine : RiFileCopyLine}
               aria-label={
                 copiedTranscript ? "Transcript copied" : "Copy conversation"
               }
               onClick={handleCopyTranscript}
-              className="hidden sm:inline-flex"
+              className="size-7 rounded-md"
             />
             <Tooltip placement="bottom">
-              {copiedTranscript ? "Copied!" : "Copy conversation"}
+              {copiedTranscript ? "Copied" : "Copy conversation"}
             </Tooltip>
           </TooltipTrigger>
         ) : null}
 
-        <TooltipTrigger delay={300}>
-          <Button
-            variant="ghost"
-            size="small"
-            iconOnly
-            leadingIcon={RiBrainLine}
-            aria-label="Memories"
-            onClick={onOpenMemories}
-          />
-          <Tooltip placement="bottom">Memories</Tooltip>
-        </TooltipTrigger>
+        <Dropdown isOpen={moreOpen} onOpenChange={setMoreOpen}>
+          <DropdownTrigger
+            aria-label="Workspace actions"
+            className="flex size-7 items-center justify-center rounded-md text-foreground-icon-secondary transition-colors hover:bg-background-secondary-hover hover:text-foreground-icon-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring"
+          >
+            <RiMoreFill className="size-4" aria-hidden />
+          </DropdownTrigger>
 
-        <TooltipTrigger delay={300}>
-          <Button
-            variant="ghost"
-            size="small"
-            iconOnly
-            leadingIcon={RiSettings3Line}
-            aria-label="Workspace settings"
-            onClick={onOpenSettings}
-          />
-          <Tooltip placement="bottom">Workspace settings</Tooltip>
-        </TooltipTrigger>
-
-        <ThemeToggle className="hidden sm:inline-flex" />
-
-        <FluxUserMenu variant="compact" onMemoriesOpen={onOpenMemories} />
+          <DropdownPopover
+            aria-label="Workspace actions"
+            placement="bottom end"
+            variant="compact"
+            className="w-48"
+          >
+            <DropdownItem
+              onSelect={() => {
+                setMoreOpen(false);
+                onOpenMemories();
+              }}
+            >
+              <RiBrainLine className="size-4 shrink-0" aria-hidden />
+              <span>Memories</span>
+            </DropdownItem>
+            <DropdownItem
+              onSelect={() => {
+                setMoreOpen(false);
+                onOpenSettings();
+              }}
+            >
+              <RiSettings3Line className="size-4 shrink-0" aria-hidden />
+              <span>Workspace settings</span>
+            </DropdownItem>
+            <DropdownDivider />
+            <DropdownItem
+              onSelect={() => {
+                setMoreOpen(false);
+                toggleLeftOpen();
+              }}
+            >
+              <RiBookOpenLine className="size-4 shrink-0" aria-hidden />
+              <span>{leftOpen ? "Hide sources" : "Show sources"}</span>
+            </DropdownItem>
+            <DropdownItem
+              onSelect={() => {
+                setMoreOpen(false);
+                toggleRightOpen();
+              }}
+            >
+              <RiSparklingLine className="size-4 shrink-0" aria-hidden />
+              <span>{rightOpen ? "Hide artifacts" : "Show artifacts"}</span>
+            </DropdownItem>
+          </DropdownPopover>
+        </Dropdown>
 
         {/* Mobile Artifacts Drawer trigger */}
         <Button
           variant="ghost"
-          size="small"
+          size="xs"
           iconOnly
           leadingIcon={RiSparklingLine}
           aria-label="Open artifacts"
           onClick={() => setMobileTab("studio")}
           className="md:hidden"
         />
-        {artifactsCount > 0 ? (
-          <span className="-ms-1 md:hidden">
-            <Counter color="neutral">{artifactsCount}</Counter>
-          </span>
-        ) : null}
 
-        {/* Desktop Right Panel toggle */}
-        <TooltipTrigger delay={300}>
-          <Button
-            variant="ghost"
-            size="small"
-            iconOnly
-            leadingIcon={rightOpen ? RiSideBarFill : RiSideBarLine}
-            aria-label={
-              rightOpen ? "Hide artifacts panel" : "Show artifacts panel"
-            }
-            aria-pressed={rightOpen}
-            onClick={toggleRightOpen}
-            className="hidden md:inline-flex"
-          />
-          <Tooltip placement="bottom">Toggle Artifacts (⌘J)</Tooltip>
-        </TooltipTrigger>
+        {!rightOpen ? (
+          <TooltipTrigger delay={300}>
+            <Button
+              variant="ghost"
+              size="xs"
+              iconOnly
+              leadingIcon={RiSideBarLine}
+              aria-label="Show artifacts panel"
+              onClick={toggleRightOpen}
+              className="hidden md:inline-flex"
+            />
+            <Tooltip placement="bottom">Show artifacts (⌘J)</Tooltip>
+          </TooltipTrigger>
+        ) : null}
       </div>
     </header>
   );
