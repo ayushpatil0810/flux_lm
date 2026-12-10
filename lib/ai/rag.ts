@@ -32,9 +32,18 @@ import {
 import { generateEmbedding } from "./openai";
 import { querySimilarity, type ScoredChunkResult } from "./pinecone";
 import { logger } from "@/lib/logger";
-import type { RetrievedChunk } from "@/server/modules/conversation/conversation.utils";
-
 const log = logger.child({ module: "RAG" });
+
+export type RetrievedChunk = {
+  sourceId: string;
+  sourceTitle: string;
+  sourceType: string;
+  chunkId: string;
+  chunkIndex: number;
+  page?: number;
+  text: string;
+  score: number;
+};
 
 // ---------------------------------------------------------------------------
 // Step 1 — Query Enhancement + HyDE (single LLM call)
@@ -55,11 +64,14 @@ const queryEnhancementSchema = z.object({
 
 type QueryEnhancement = z.infer<typeof queryEnhancementSchema>;
 
-async function enhanceQuery(userQuery: string): Promise<QueryEnhancement> {
+async function enhanceQuery(userQuery: string, signal?: AbortSignal): Promise<QueryEnhancement> {
   const { output } = await generateText({
     model: openai(RAG_HYDE_MODEL),
     output: Output.object({ schema: queryEnhancementSchema }),
-    temperature: 0.2,
+    abortSignal: signal,
+    timeout: 5500,
+    maxRetries: 0,
+    maxOutputTokens: 600,
     system: [
       "You are a retrieval optimization assistant.",
       "Given a user's question, produce two things:",
@@ -70,7 +82,6 @@ async function enhanceQuery(userQuery: string): Promise<QueryEnhancement> {
     prompt: `User question: ${userQuery}`,
   });
 
-  log.debug({ enhancedQuery: output.enhancedQuery }, "[RAG] query enhanced");
   return output;
 }
 
@@ -173,14 +184,16 @@ export async function retrieveWorkspaceContextAdvanced(
   workspaceId: string,
   userQuery: string,
   sourceIds?: string[],
+  signal?: AbortSignal,
 ): Promise<RetrievedChunk[]> {
   // --- Step 1: Enhance query + generate HyDE passage (one LLM call) ---
   let enhancement: QueryEnhancement;
   try {
-    enhancement = await enhanceQuery(userQuery);
+    enhancement = await enhanceQuery(userQuery, signal);
   } catch (err) {
+    signal?.throwIfAborted();
     log.warn(
-      { err },
+      { errorName: err instanceof Error ? err.name : "UnknownError" },
       "[RAG] query enhancement failed, falling back to raw query",
     );
     enhancement = { enhancedQuery: userQuery, hydePassage: userQuery };
@@ -189,42 +202,37 @@ export async function retrieveWorkspaceContextAdvanced(
   const { enhancedQuery, hydePassage } = enhancement;
 
   // --- Step 2: Embed both vectors in parallel ---
-  const [queryVector, hydeVector] = await Promise.all([
-    generateEmbedding(enhancedQuery),
-    generateEmbedding(hydePassage),
-  ]);
+  const queries = [...new Set([enhancedQuery, hydePassage])];
+  const vectors = await Promise.all(queries.map((query) => generateEmbedding(query, signal)));
 
   // --- Step 3: Run both Pinecone searches in parallel ---
   const searchOptions = {
     workspaceId,
     topK: RAG_CANDIDATE_FETCH_K,
     minScore: RAG_MIN_SCORE,
+    signal,
     ...(sourceIds && sourceIds.length > 0 ? { sourceIds } : {}),
   };
 
-  const [queryMatches, hydeMatches] = await Promise.all([
-    querySimilarity({ vector: queryVector, ...searchOptions }),
-    querySimilarity({ vector: hydeVector, ...searchOptions }),
-  ]);
+  const rankedMatches = await Promise.all(vectors.map((vector) =>
+    querySimilarity({ vector, ...searchOptions }),
+  ));
 
   log.debug(
-    { queryMatches: queryMatches.length, hydeMatches: hydeMatches.length },
+    { matchesByQuery: rankedMatches.map((matches) => matches.length) },
     "[RAG] search complete",
   );
 
   // Build a map of chunkId → ScoredChunkResult for merging later
   const chunkById = new Map<string, ScoredChunkResult>();
-  for (const match of [...queryMatches, ...hydeMatches]) {
+  for (const match of rankedMatches.flat()) {
     if (!chunkById.has(match.id)) {
       chunkById.set(match.id, match);
     }
   }
 
   // --- Step 4: RRF Fusion ---
-  const queryRankedIds = queryMatches.map((m) => m.id);
-  const hydeRankedIds = hydeMatches.map((m) => m.id);
-
-  const fusedScores = rrfFuse([queryRankedIds, hydeRankedIds]);
+  const fusedScores = rrfFuse(rankedMatches.map((matches) => matches.map((match) => match.id)));
 
   // Sort all unique chunk IDs by fused score descending
   const sortedIds = [...fusedScores.entries()]

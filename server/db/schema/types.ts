@@ -19,6 +19,8 @@ export interface SourceChunkMetadata {
 }
 
 export interface CitationMetadata {
+  label?: string;
+  url?: string;
   sourceId: string;
   sourceTitle: string;
   sourceType: string;

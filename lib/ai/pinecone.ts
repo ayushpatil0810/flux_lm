@@ -17,9 +17,9 @@ const pinecone = new Pinecone({
  *
  * @returns Pinecone Index object.
  */
-function getPineconeIndex() {
+function getPineconeIndex(client = pinecone) {
   const indexName = env.PINECONE_INDEX || "flux";
-  return pinecone.index(indexName);
+  return client.index(indexName);
 }
 
 export interface PineconeVectorItem {
@@ -75,6 +75,7 @@ export interface VectorQueryOptions {
   topK?: number;
   minScore?: number;
   namespace?: string;
+  signal?: AbortSignal;
 }
 
 export interface ScoredChunkResult {
@@ -106,7 +107,12 @@ export async function querySimilarity(
     return [];
   }
 
-  const index = getPineconeIndex();
+  const signal = options.signal;
+  const index = getPineconeIndex(signal ? new Pinecone({
+    apiKey: env.PINECONE_API_KEY,
+    maxRetries: 0,
+    fetchApi: (input, init) => fetch(input, { ...init, signal }),
+  }) : pinecone);
   const targetIndex = options.namespace
     ? index.namespace(options.namespace)
     : index;
@@ -133,7 +139,9 @@ export async function querySimilarity(
   const matches = queryResponse.matches || [];
 
   return matches
-    .filter((match) => (match.score ?? 0) >= minScore)
+    .filter((match) => (match.score ?? 0) >= minScore &&
+      match.metadata?.workspaceId === options.workspaceId &&
+      (!options.sourceIds?.length || options.sourceIds.includes(String(match.metadata?.sourceId))))
     .map((match) => ({
       id: match.id,
       score: match.score || 0,

@@ -5,6 +5,7 @@ import { File01Icon, BookOpen01Icon } from "@hugeicons/core-free-icons";
 import * as React from "react";
 
 import type { CitationMetadata, Message } from "@/lib/api";
+import { CHAT_PROGRESS, type ChatProgress } from "@/lib/api/chat-events";
 import { AiStatus } from "@/components/ui/ai-status";
 import { Button } from "@/components/ui/button";
 import { MarkdownContent } from "@/components/ui/markdown-content";
@@ -13,19 +14,22 @@ import { StreamingResponse } from "@/components/ui/streaming-response";
 export interface StreamState {
   userText: string;
   assistantText: string;
+  stage?: ChatProgress;
   isStreaming?: boolean;
 }
 
 export interface StreamError {
   userText: string;
   message: string;
+  resume?: { conversationId: string; runId: string };
 }
 
 interface MessageListProps {
   messages: Message[];
   stream: StreamState | null;
   streamError: StreamError | null;
-  onRetry: (text: string) => void;
+  onRetry: () => void;
+  onContinue?: () => void;
   onOpenSource?: (sourceId: string) => void;
 }
 
@@ -39,6 +43,7 @@ export function MessageList({
   stream,
   streamError,
   onRetry,
+  onContinue,
   onOpenSource,
 }: MessageListProps) {
   const scrollRef = React.useRef<HTMLDivElement>(null);
@@ -113,12 +118,15 @@ export function MessageList({
               role="ASSISTANT"
               content={stream.assistantText}
               streaming={stream.isStreaming ?? true}
+              stage={stream.stage}
             />
           </>
         ) : null}
         {streamError ? (
           <>
-            <TranscriptMessage role="USER" content={streamError.userText} />
+            {(!streamError.resume || streamError.resume.runId !== lastMessage?.id) && (
+              <TranscriptMessage role="USER" content={streamError.userText} />
+            )}
             <div
               role="alert"
               className="border-destructive/40 rounded-lg border px-4 py-3"
@@ -131,12 +139,17 @@ export function MessageList({
                 variant="outline"
                 size="sm"
                 className="mt-3"
-                onClick={() => onRetry(streamError.userText)}
+                onClick={onRetry}
               >
                 Try again
               </Button>
             </div>
           </>
+        ) : null}
+        {onContinue ? (
+          <Button variant="outline" size="sm" className="self-start" onClick={onContinue}>
+            Continue reply
+          </Button>
         ) : null}
       </div>
     </div>
@@ -148,6 +161,7 @@ interface TranscriptMessageProps {
   content: string;
   citations?: CitationMetadata[] | null;
   streaming?: boolean;
+  stage?: ChatProgress;
   onOpenSource?: (sourceId: string) => void;
 }
 
@@ -156,6 +170,7 @@ function TranscriptMessage({
   content,
   citations,
   streaming,
+  stage,
   onOpenSource,
 }: TranscriptMessageProps) {
   const isUser = role === "USER";
@@ -172,7 +187,9 @@ function TranscriptMessage({
 
   return (
     <article className="animate-in fade-in w-full duration-200">
-      {streaming && <AiStatus state={content ? "writing" : "thinking"} />}
+      {streaming && (
+        <AiStatus state={content || stage === "writing" ? "writing" : "thinking"} label={stage ? CHAT_PROGRESS[stage] : undefined} />
+      )}
       {streaming !== undefined ? (
         <StreamingResponse text={content} streaming={streaming} />
       ) : content ? (
@@ -196,7 +213,8 @@ function CitationList({
   const unique = React.useMemo(() => {
     const seen = new Set<string>();
     return citations.filter((citation) => {
-      const key = `${citation.sourceId}:${citation.page ?? ""}`;
+      const key =
+        citation.label ?? `${citation.sourceId}:${citation.page ?? ""}`;
       if (seen.has(key)) return false;
       seen.add(key);
       return true;
@@ -205,51 +223,78 @@ function CitationList({
 
   return (
     <div className="mt-3 flex flex-wrap gap-1.5">
-      {unique.map((citation, i) => (
-        <div key={citation.chunkId} className="group relative">
-          <button
-            type="button"
-            onClick={() => onOpenSource?.(citation.sourceId)}
-            className="border-border/70 bg-card hover:border-border hover:bg-muted/40 text-muted-foreground hover:text-foreground flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs transition-all duration-150 cursor-pointer text-left shadow-2xs focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:outline-none"
-            title="Click to preview source"
-          >
+      {unique.map((citation, i) => {
+        const url =
+          citation.url && /^https?:\/\//i.test(citation.url)
+            ? citation.url
+            : undefined;
+        const className =
+          "border-border/70 bg-card hover:border-border hover:bg-muted/40 text-muted-foreground hover:text-foreground flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs transition-all duration-150 cursor-pointer text-left shadow-2xs focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:outline-none";
+        const label = (
+          <>
             <HugeiconsIcon
               icon={BookOpen01Icon}
               strokeWidth={1.5}
-              className="size-3 text-muted-foreground group-hover:text-foreground transition-colors"
+              className="text-muted-foreground group-hover:text-foreground size-3 transition-colors"
               aria-hidden
             />
-            <span className="font-mono text-primary font-semibold">{i + 1}</span>
+            <span className="text-primary font-mono font-semibold">
+              {citation.label ?? i + 1}
+            </span>
             <span className="max-w-[160px] truncate">
               {citation.sourceTitle}
             </span>
-          </button>
-
-          <div className="border-border bg-popover text-popover-foreground animate-in fade-in slide-in-from-bottom-1 pointer-events-none absolute bottom-full left-0 z-50 mb-2 hidden w-72 max-w-[calc(100vw-2rem)] rounded-xl border p-3 shadow-lg md:group-hover:block">
-            <div className="border-border/60 flex items-center gap-2 border-b pb-2">
-              <HugeiconsIcon
-                icon={File01Icon}
-                strokeWidth={1.5}
-                className="text-muted-foreground size-3.5"
-                aria-hidden
-              />
-              <p className="truncate text-xs font-medium">
-                {citation.sourceTitle}
-              </p>
-              {citation.page ? (
-                <span className="bg-muted text-muted-foreground ml-auto rounded px-1.5 py-0.5 text-[10px] font-mono">
-                  pg {citation.page}
-                </span>
-              ) : null}
-            </div>
-            {citation.excerpt && (
-              <p className="text-muted-foreground mt-2 text-xs leading-relaxed font-inter font-normal">
-                &ldquo;{citation.excerpt}&rdquo;
-              </p>
+          </>
+        );
+        return (
+          <div key={citation.chunkId} className="group relative">
+            {url ? (
+              <a
+                href={url}
+                target="_blank"
+                rel="noreferrer"
+                className={className}
+                title="Open web source"
+              >
+                {label}
+              </a>
+            ) : (
+              <button
+                type="button"
+                onClick={() => onOpenSource?.(citation.sourceId)}
+                className={className}
+                title="Preview workspace source"
+              >
+                {label}
+              </button>
             )}
+
+            <div className="border-border bg-popover text-popover-foreground animate-in fade-in slide-in-from-bottom-1 pointer-events-none absolute bottom-full left-0 z-50 mb-2 hidden w-72 max-w-[calc(100vw-2rem)] rounded-xl border p-3 shadow-lg md:group-hover:block">
+              <div className="border-border/60 flex items-center gap-2 border-b pb-2">
+                <HugeiconsIcon
+                  icon={File01Icon}
+                  strokeWidth={1.5}
+                  className="text-muted-foreground size-3.5"
+                  aria-hidden
+                />
+                <p className="truncate text-xs font-medium">
+                  {citation.sourceTitle}
+                </p>
+                {citation.page ? (
+                  <span className="bg-muted text-muted-foreground ml-auto rounded px-1.5 py-0.5 font-mono text-[10px]">
+                    pg {citation.page}
+                  </span>
+                ) : null}
+              </div>
+              {citation.excerpt && (
+                <p className="text-muted-foreground font-inter mt-2 text-xs leading-relaxed font-normal">
+                  &ldquo;{citation.excerpt}&rdquo;
+                </p>
+              )}
+            </div>
           </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 }
