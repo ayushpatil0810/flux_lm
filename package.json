@@ -25,6 +25,7 @@
     "@dagrejs/dagre": "^3.1.1",
     "@hugeicons/core-free-icons": "^4.3.5",
     "@hugeicons/react": "^1.1.10",
+    "@internationalized/date": "^3.12.4",
     "@langchain/core": "1.5.4",
     "@langchain/langgraph": "1.7.8",
     "@langchain/langgraph-checkpoint-postgres": "1.2.0",
