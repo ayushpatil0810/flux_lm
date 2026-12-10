@@ -13,7 +13,7 @@ import {
  * Handles GET /api/workspaces
  * Fetches all workspaces created by the authenticated user.
  */
-export const listWorkspaces = asyncHandler(async (req: NextRequest) => {
+export const listWorkspacesHandler = asyncHandler(async (req: NextRequest) => {
   const user = await getAuthenticatedUser(req);
   const workspaces = await workspaceService.getUserWorkspaces(user.id);
   return ApiResponse.success(workspaces);
@@ -23,7 +23,7 @@ export const listWorkspaces = asyncHandler(async (req: NextRequest) => {
  * Handles GET /api/workspaces/[id]
  * Fetches a single workspace by ID if owned by the authenticated user.
  */
-export const getWorkspace = asyncHandler(
+export const getWorkspaceHandler = asyncHandler(
   async (
     req: NextRequest,
     { params }: { params: Promise<{ id: string }> },
@@ -39,7 +39,7 @@ export const getWorkspace = asyncHandler(
  * Handles POST /api/workspaces
  * Validates body payload and creates a new workspace for the authenticated user.
  */
-export const createWorkspace = asyncHandler(async (req: NextRequest) => {
+export const createWorkspaceHandler = asyncHandler(async (req: NextRequest) => {
   const user = await getAuthenticatedUser(req);
   const input = await parseValidatedBody(req, createWorkspaceSchema);
 
@@ -51,7 +51,7 @@ export const createWorkspace = asyncHandler(async (req: NextRequest) => {
  * Handles PATCH /api/workspaces/[id]
  * Validates body payload and updates an existing workspace.
  */
-export const updateWorkspace = asyncHandler(
+export const updateWorkspaceHandler = asyncHandler(
   async (
     req: NextRequest,
     { params }: { params: Promise<{ id: string }> },
@@ -69,7 +69,7 @@ export const updateWorkspace = asyncHandler(
  * Handles DELETE /api/workspaces/[id]
  * Deletes a workspace owned by the authenticated user.
  */
-export const deleteWorkspace = asyncHandler(
+export const deleteWorkspaceHandler = asyncHandler(
   async (
     req: NextRequest,
     { params }: { params: Promise<{ id: string }> },

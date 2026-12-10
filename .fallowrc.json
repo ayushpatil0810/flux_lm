@@ -2,7 +2,8 @@
   "$schema": "https://fallow.tools/schema/config.json",
   "entry": [
     "components/ui/**",
-    "hooks/use-mobile.ts"
+    "hooks/use-mobile.ts",
+    "tests/**/*.test.ts"
   ],
   "ignoreDependencies": [
     "pino-pretty",

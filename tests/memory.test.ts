@@ -33,7 +33,7 @@ mock.module("@/lib/ai", () => ({
   upsertVectors: mock(async () => {}),
 }));
 
-const { updateMemory, deleteMemory } = await import(
+const { updateMemoryHandler, deleteMemoryHandler } = await import(
   "@/server/modules/memory/memory.controller"
 );
 
@@ -57,7 +57,7 @@ describe("MemoryController ownership enforcement", () => {
       headers: { "Content-Type": "application/json" },
     });
 
-    const res = await updateMemory(req, {
+    const res = await updateMemoryHandler(req, {
       params: Promise.resolve({ id: "mem-1" }),
     });
 
@@ -76,7 +76,7 @@ describe("MemoryController ownership enforcement", () => {
       method: "DELETE",
     });
 
-    const res = await deleteMemory(req, {
+    const res = await deleteMemoryHandler(req, {
       params: Promise.resolve({ id: "mem-1" }),
     });
 
@@ -98,7 +98,7 @@ describe("MemoryController ownership enforcement", () => {
       body: JSON.stringify({ text: "updated text" }),
       headers: { "Content-Type": "application/json" },
     });
-    const patchRes = await updateMemory(patchReq, {
+    const patchRes = await updateMemoryHandler(patchReq, {
       params: Promise.resolve({ id: "mem-1" }),
     });
     expect(patchRes.status).toBe(200);
@@ -107,7 +107,7 @@ describe("MemoryController ownership enforcement", () => {
     const deleteReq = new NextRequest("http://localhost/api/memories/mem-1", {
       method: "DELETE",
     });
-    const deleteRes = await deleteMemory(deleteReq, {
+    const deleteRes = await deleteMemoryHandler(deleteReq, {
       params: Promise.resolve({ id: "mem-1" }),
     });
     expect(deleteRes.status).toBe(200);
@@ -123,7 +123,7 @@ describe("MemoryController ownership enforcement", () => {
       headers: { "Content-Type": "application/json" },
     });
 
-    const res = await updateMemory(req, {
+    const res = await updateMemoryHandler(req, {
       params: Promise.resolve({ id: "mem-1" }),
     });
     expect(res.status).toBe(400);
