@@ -323,8 +323,7 @@ export function ArtifactConfigModal({
             <Button
               type="submit"
               size="small"
-              loading={createArtifact.isPending}
-              isDisabled={selectedSources.length === 0}
+              disabled={createArtifact.isPending || selectedSources.length === 0}
             >
               {createArtifact.isPending ? "Starting…" : "Generate"}
             </Button>

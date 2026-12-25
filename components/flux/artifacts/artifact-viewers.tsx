@@ -574,7 +574,7 @@ function QuizViewer({
           variant="ghost"
           size="xs"
           onClick={handleStartOver}
-          isDisabled={answeredCount === 0}
+          disabled={answeredCount === 0}
         >
           Start over
         </Button>

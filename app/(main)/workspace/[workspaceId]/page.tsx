@@ -1,45 +1,28 @@
 import { Suspense } from "react";
-import { headers } from "next/headers";
 import type { Metadata } from "next";
-import { auth } from "@/server/auth";
-import { getWorkspaceById } from "@/server/modules/workspace/workspace.service";
+import { WorkspaceGate } from "@/components/flux/workspace/workspace-route-shell";
 import { WorkspaceView } from "@/components/flux/workspace/workspace-view";
 import { WorkspaceViewSkeleton } from "@/components/flux/workspace/workspace-view-skeleton";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ workspaceId: string }>;
-}): Promise<Metadata> {
-  const { workspaceId } = await params;
-  try {
-    const session = await auth.api.getSession({ headers: await headers() });
-    if (!session?.user) {
-      return { title: "Workspace" };
-    }
-    const workspace = await getWorkspaceById(
-      workspaceId,
-      session.user.id,
-    );
-    return {
-      title: workspace.title || "Workspace",
-    };
-  } catch {
-    return {
-      title: "Workspace",
-    };
-  }
-}
+export const metadata: Metadata = { title: "Workspace" };
 
-export default async function WorkspaceIndexPage({
-  params,
-}: {
+type WorkspacePageProps = {
   params: Promise<{ workspaceId: string }>;
-}) {
+};
+
+async function WorkspaceContent({ params }: WorkspacePageProps) {
   const { workspaceId } = await params;
   return (
-    <Suspense fallback={<WorkspaceViewSkeleton />}>
+    <WorkspaceGate>
       <WorkspaceView workspaceId={workspaceId} />
+    </WorkspaceGate>
+  );
+}
+
+export default function WorkspaceIndexPage({ params }: WorkspacePageProps) {
+  return (
+    <Suspense fallback={<WorkspaceViewSkeleton />}>
+      <WorkspaceContent params={params} />
     </Suspense>
   );
 }

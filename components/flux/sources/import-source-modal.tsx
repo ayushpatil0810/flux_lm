@@ -425,7 +425,7 @@ export function ImportSourceModal({
               <Button
                 type="submit"
                 size="small"
-                loading={importFile.isPending}
+                disabled={importFile.isPending}
               >
                 Upload {stagedFileInfo.label}
               </Button>
@@ -543,7 +543,7 @@ export function ImportSourceModal({
               type="submit"
               variant="secondary"
               size="medium"
-              isDisabled={!urlClassification}
+              disabled={!urlClassification || importWebsite.isPending || importYoutube.isPending}
             >
               Import
             </Button>
@@ -630,7 +630,7 @@ export function ImportSourceModal({
               <Button
                 type="submit"
                 size="small"
-                isDisabled={!noteTitle.trim() || !noteContent.trim()}
+                disabled={importText.isPending || !noteTitle.trim() || !noteContent.trim()}
               >
                 Save note
               </Button>

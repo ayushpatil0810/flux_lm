@@ -115,8 +115,7 @@ function RenameArtifactForm({
         <Button
           type="submit"
           size="small"
-          loading={rename.isPending}
-          isDisabled={title.trim().length === 0}
+          disabled={rename.isPending || title.trim().length === 0}
         >
           Save
         </Button>

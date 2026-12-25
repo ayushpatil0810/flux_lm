@@ -165,7 +165,7 @@ export function PptSlideView({ source }: { source: Source }) {
                 variant="secondary"
                 size="xs"
                 leadingIcon={RiArrowLeftSLine}
-                isDisabled={currentSlideIdx === 0}
+                disabled={currentSlideIdx === 0}
                 onClick={() => setCurrentSlideIdx((prev) => Math.max(0, prev - 1))}
               >
                 Previous
@@ -177,7 +177,7 @@ export function PptSlideView({ source }: { source: Source }) {
                 variant="secondary"
                 size="xs"
                 trailingIcon={RiArrowRightSLine}
-                isDisabled={currentSlideIdx === slides.length - 1}
+                disabled={currentSlideIdx === slides.length - 1}
                 onClick={() =>
                   setCurrentSlideIdx((prev) =>
                     Math.min(slides.length - 1, prev + 1),

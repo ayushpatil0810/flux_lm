@@ -16,7 +16,7 @@ import {
 } from "@/components/flux/workspace/workspace-context";
 import { WorkspacePanelProvider } from "@/components/flux/workspace/workspace-panel-context";
 
-function WorkspaceGate({ children }: { children: React.ReactNode }) {
+export function WorkspaceGate({ children }: { children: React.ReactNode }) {
   const { data: workspace, isPending, error, refetch } = useWorkspaceContext();
 
   React.useEffect(() => {
@@ -78,7 +78,7 @@ export function WorkspaceRouteShell({
     <WorkspaceContext.Provider value={workspaceQuery}>
       <WorkspacePanelProvider>
         <div className="flex h-dvh w-full flex-col overflow-hidden bg-background-full">
-          <WorkspaceGate>{children}</WorkspaceGate>
+          {children}
         </div>
       </WorkspacePanelProvider>
     </WorkspaceContext.Provider>
