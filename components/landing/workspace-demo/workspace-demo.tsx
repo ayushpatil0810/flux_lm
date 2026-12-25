@@ -138,11 +138,9 @@ export function WorkspaceDemo() {
     setPlaying(false);
   }, []);
 
-  function controlPlayback() {
-    if (!playing) {
-      setRun((previous) => previous + 1);
-    }
-    setPlaying(!playing);
+  function replayDemo() {
+    setRun((previous) => previous + 1);
+    setPlaying(true);
   }
 
   const sourceCount = (
@@ -162,15 +160,17 @@ export function WorkspaceDemo() {
       </figcaption>
       {!reducedMotion && (
         <div className={styles.controls}>
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            className="text-muted-foreground h-8 rounded-md px-2.5 text-xs"
-            onClick={controlPlayback}
-          >
-            {playing ? "Skip animation" : "Replay demo"}
-          </Button>
+          {!playing && (
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              className="text-muted-foreground h-8 rounded-md px-2.5 text-xs"
+              onClick={replayDemo}
+            >
+              Replay demo
+            </Button>
+          )}
         </div>
       )}
       <div className={styles.scene} aria-hidden="true">
