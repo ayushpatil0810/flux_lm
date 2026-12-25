@@ -1,3 +1,4 @@
+import { UPLOAD_PART_BYTES } from "@/lib/constants";
 import {
   keepPreviousData,
   useIsMutating,
@@ -228,15 +229,25 @@ export function useImportFileSource(workspaceId: string) {
   const invalidate = useInvalidateSources(workspaceId);
   const replaceOptimistic = useReplaceOptimisticSource(workspaceId);
   return useMutation({
-    mutationFn: (input: { file: File; title?: string; extension: string }) => {
+    mutationFn: async ({ file, title }: { file: File; title?: string; extension: string }) => {
       const formData = new FormData();
       formData.set("workspaceId", workspaceId);
-      if (input.title) formData.set("title", input.title);
-      formData.set("file", input.file);
-      return apiFetch<Source>(endpoints.sources.importFile(), {
-        method: "POST",
-        formData,
-      });
+      if (title) formData.set("title", title);
+      const endpoint = endpoints.sources.importFile();
+      let offset = 0;
+      if (file.size > UPLOAD_PART_BYTES) {
+        formData.set("uploadId", crypto.randomUUID());
+        formData.set("size", String(file.size));
+        while (offset + UPLOAD_PART_BYTES < file.size) {
+          formData.set("offset", String(offset));
+          formData.set("file", file.slice(offset, offset + UPLOAD_PART_BYTES), file.name);
+          await apiFetch(endpoint, { method: "POST", formData });
+          offset += UPLOAD_PART_BYTES;
+        }
+        formData.set("offset", String(offset));
+      }
+      formData.set("file", file.slice(offset), file.name);
+      return apiFetch<Source>(endpoint, { method: "POST", formData });
     },
     onMutate: async (input) => {
       await queryClient.cancelQueries({
@@ -296,6 +307,7 @@ export function useRenameSource(workspaceId: string) {
 
       return { previous };
     },
+    onSuccess: (source) => queryClient.setQueryData(queryKeys.sources.detail(source.id), source),
     onError: (err, newSource, context) => {
       if (context?.previous) {
         context.previous.forEach(([queryKey, data]) => {

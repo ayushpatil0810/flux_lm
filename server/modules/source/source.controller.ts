@@ -1,11 +1,13 @@
 import { NextRequest } from "next/server";
-import { SUPPORTED_EXTENSIONS, getExtension } from "@/lib/parsers";
+import { SUPPORTED_EXTENSIONS, ACCEPTED_FILE_TYPES, getExtension } from "@/lib/parsers";
 import { ApiError } from "@/server/utils/api-error";
 import { ApiResponse } from "@/server/utils/api-response";
 import { asyncHandler } from "@/server/utils/async-handler";
 import { getAuthenticatedUser } from "@/server/utils/auth-utils";
 import { checkRateLimit } from "@/server/utils/rate-limiter";
 import { parseQuery, parseValidatedBody } from "@/server/utils/request";
+import { MAX_FILE_BYTES } from "@/lib/constants";
+import { receivePart } from "./upload-parts";
 import { SourceService } from "./source.service";
 import {
   bulkDeleteSourcesSchema,
@@ -59,6 +61,7 @@ export const getSource = asyncHandler(
  */
 export const createSource = asyncHandler(async (req: NextRequest) => {
   const user = await getAuthenticatedUser(req);
+  await checkRateLimit("source_import:" + user.id, { maxRequests: 15, windowMs: 60_000 });
   const input = await parseValidatedBody(req, createSourceSchema);
 
   const newSource = await SourceService.createSource(user.id, input);
@@ -91,21 +94,20 @@ export const importWebsiteSource = asyncHandler(async (req: NextRequest) => {
  */
 export const importFileSource = asyncHandler(async (req: NextRequest) => {
   const user = await getAuthenticatedUser(req);
-  await checkRateLimit(`source_import:${user.id}`, {
-    maxRequests: 15,
-    windowMs: 60 * 1000,
-  });
   const formData = await req.formData();
 
   const file = formData.get("file") as File | null;
   const workspaceId = formData.get("workspaceId") as string | null;
-  const title = (formData.get("title") as string | null) || undefined;
+  const title = formData.get("title") || undefined;
+  if (title && (typeof title !== "string" || title.length > 255)) {
+    throw ApiError.badRequest("Invalid title");
+  }
 
-  if (!file) {
+  if (!(file instanceof File) || !file.size) {
     throw ApiError.badRequest("File is required");
   }
 
-  if (!workspaceId) {
+  if (typeof workspaceId !== "string" || !workspaceId) {
     throw ApiError.badRequest("Workspace ID is required");
   }
 
@@ -117,13 +119,21 @@ export const importFileSource = asyncHandler(async (req: NextRequest) => {
     );
   }
 
-  const MAX_FILE_BYTES = 50 * 1024 * 1024; // 50 MB
+  if (file.name.length > 255 || /[\\/]/.test(file.name) || /\p{Cc}/u.test(file.name)) {
+    throw ApiError.badRequest("Invalid filename");
+  }
   if (file.size > MAX_FILE_BYTES) {
     throw ApiError.badRequest("File size must be smaller than 50 MB");
   }
 
-  const arrayBuffer = await file.arrayBuffer();
-  const buffer = Buffer.from(arrayBuffer);
+  const multipart = formData.has("uploadId");
+  await checkRateLimit((multipart ? "source_parts:" : "source_import:") + user.id, {
+    maxRequests: multipart ? 60 : 15, windowMs: 60_000,
+  });
+  const buffer = multipart
+    ? await receivePart(formData, file, workspaceId, user.id)
+    : Buffer.from(await file.arrayBuffer());
+  if (!buffer) return ApiResponse.success(null, "Part received", 202);
 
   const imported = await SourceService.importFileSource(user.id, {
     workspaceId,
@@ -132,11 +142,13 @@ export const importFileSource = asyncHandler(async (req: NextRequest) => {
     file: {
       data: buffer,
       filename: file.name,
-      contentType: file.type || "application/octet-stream",
+      contentType: ACCEPTED_FILE_TYPES[extension as keyof typeof ACCEPTED_FILE_TYPES],
     },
   });
 
-  return ApiResponse.created(imported, "File source imported successfully");
+  const metadata = { ...imported.metadata };
+  for (const key of ["pages", "sheets", "slides", "docxHtml"]) delete metadata[key];
+  return ApiResponse.created({ ...imported, content: null, metadata }, "File source imported successfully");
 });
 
 /**

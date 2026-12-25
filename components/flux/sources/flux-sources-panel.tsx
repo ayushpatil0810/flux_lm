@@ -12,7 +12,8 @@ import {
   RiSideBarLine,
 } from "@remixicon/react";
 
-import { getErrorMessage, type Source } from "@/lib/api";
+import { useQuery } from "@tanstack/react-query";
+import { apiFetch, endpoints, queryKeys, getErrorMessage, type Source } from "@/lib/api";
 import { useDeleteSource, useSources } from "@/hooks/use-sources";
 import { Button } from "@/components/base/buttons/button";
 import {
@@ -70,7 +71,7 @@ export function FluxSourcesPanel({
     refetch,
   } = useSources(workspaceId);
   const deleteSource = useDeleteSource(workspaceId);
-  const { previewSource, setPreviewSource } = useWorkspacePreview();
+  const { previewSource, setPreviewSource, citation } = useWorkspacePreview();
   const { setImportDialogOpen } = useWorkspacePanel();
 
   const [searchQuery, setSearchQuery] = React.useState("");
@@ -79,16 +80,20 @@ export function FluxSourcesPanel({
   const [deleteTarget, setDeleteTarget] = React.useState<Source | null>(null);
   const [previewMenuOpen, setPreviewMenuOpen] = React.useState(false);
 
-  const [viewMode, setViewMode] = React.useState<"preview" | "text">("preview");
-  const [isPdfLoading, setIsPdfLoading] = React.useState(true);
+  const [textView, setTextView] = React.useState<Source | null>(null);
+  const viewMode = previewSource && textView === previewSource ? "text" : "preview";
 
   const listFade = useScrollFade();
   const textFade = useScrollFade();
+  const resetFade = textFade.reset;
 
-  const activeSource = React.useMemo(() => {
-    if (!previewSource) return null;
-    return sources?.find((s) => s.id === previewSource.id) ?? previewSource;
-  }, [previewSource, sources]);
+  const id = previewSource?.id ?? detailSource?.id ?? "";
+  const detail = useQuery({
+    queryKey: queryKeys.sources.detail(id),
+    queryFn: () => apiFetch<Source>(endpoints.sources.detail(id)),
+    enabled: Boolean(id),
+  });
+  const activeSource = previewSource && (detail.data ?? previewSource);
 
   const sourceFormat = React.useMemo(
     () => getSourceFormat(activeSource),
@@ -112,16 +117,7 @@ export function FluxSourcesPanel({
             ? "Document"
             : "Preview";
 
-  React.useEffect(() => {
-    if (activeSource) {
-      setIsPdfLoading(true);
-      const fmt = getSourceFormat(activeSource);
-      setViewMode(
-        ["pdf", "xlsx", "pptx", "docx"].includes(fmt) ? "preview" : "text",
-      );
-      textFade.reset();
-    }
-  }, [activeSource?.id, activeSource?.type, textFade]);
+  React.useEffect(resetFade, [id, viewMode, resetFade]);
 
   const filteredSources = React.useMemo(() => {
     if (!sources) return [];
@@ -260,6 +256,14 @@ export function FluxSourcesPanel({
             </div>
           </div>
 
+          {citation?.excerpt && (
+            <blockquote className="my-2 border-s-2 border-accent-500 ps-3 text-body-2-regular text-text-secondary">
+              {citation.page && <span className="text-caption-1-semibold text-text-primary">Page {citation.page} </span>}
+              {citation.timestamp && <span className="text-caption-1-semibold text-text-primary">{citation.timestamp} </span>}
+              <span className="line-clamp-4" title={citation.excerpt}>{citation.excerpt}</span>
+            </blockquote>
+          )}
+
           {hasTwoViews && activeSource.content ? (
             <div className="flex shrink-0 items-center justify-between border-y border-separator-border py-2">
               <span className="text-caption-1-medium text-text-tertiary">
@@ -271,7 +275,7 @@ export function FluxSourcesPanel({
                 onSelectionChange={(keys) => {
                   const next = [...(keys as Set<string>)][0];
                   if (next === "preview" || next === "text") {
-                    setViewMode(next);
+                    setTextView(next === "text" ? previewSource : null);
                   }
                 }}
               >
@@ -293,26 +297,24 @@ export function FluxSourcesPanel({
                 : "relative overflow-hidden",
             )}
           >
-            {activeSource.type === "YOUTUBE" && activeSource.url ? (
+            {detail.isError ? (
+              <ErrorState title="Could not open source" message={getErrorMessage(detail.error)} onRetry={() => detail.refetch()} />
+            ) : detail.isPending ? (
+              <LoadingState label="Opening source" />
+            ) : activeSource.type === "YOUTUBE" && activeSource.url ? (
               <YouTubePlayerView
+                key={activeSource.id + (citation?.timestamp ?? "")}
+                timestamp={citation?.timestamp}
                 url={activeSource.url}
                 title={activeSource.title}
                 content={activeSource.content}
               />
             ) : viewMode === "preview" && sourceFormat === "pdf" ? (
               <div className="relative h-full w-full bg-background-primary-default">
-                {isPdfLoading ? (
-                  <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-background-secondary-default/90 backdrop-blur-xs">
-                    <Spinner size="md" />
-                    <p className="text-caption-1-medium text-text-secondary">
-                      Loading PDF document…
-                    </p>
-                  </div>
-                ) : null}
                 <iframe
-                  src={`/api/sources/${activeSource.id}/file`}
+                  key={activeSource.id + ":" + citation?.page}
+                  src={"/api/sources/" + activeSource.id + "/file" + (citation?.page ? "#page=" + citation.page : "")}
                   title={activeSource.title}
-                  onLoad={() => setIsPdfLoading(false)}
                   className="h-full w-full border-0"
                 />
               </div>
@@ -476,7 +478,7 @@ export function FluxSourcesPanel({
       )}
 
       <SourceDetailModal
-        source={detailSource}
+        source={detailSource && (detail.data ?? detailSource)}
         onClose={() => setDetailSource(null)}
         onRename={(src) => {
           setDetailSource(null);

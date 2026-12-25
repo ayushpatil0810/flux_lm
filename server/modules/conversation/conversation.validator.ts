@@ -69,4 +69,5 @@ export const streamChatSchema = z.object({
   messages: z.array(uiMessageSchema).min(1, "messages array is required"),
   model: z.enum(CHAT_MODELS).optional(),
   webSearch: z.boolean().optional(),
+  sourceIds: z.array(z.string().min(1).max(128)).min(1).max(100).optional(),
 });

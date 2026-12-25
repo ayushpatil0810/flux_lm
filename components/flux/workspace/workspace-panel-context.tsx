@@ -1,9 +1,8 @@
 "use client";
 
 import * as React from "react";
-import type { Source } from "@/lib/api";
+import type { CitationMetadata, Source } from "@/lib/api";
 
-type WorkspaceViewMode = "chat" | "split" | "studio";
 type MobileTab = "sources" | "chat" | "studio";
 
 interface WorkspacePanelContextType {
@@ -13,21 +12,19 @@ interface WorkspacePanelContextType {
   rightOpen: boolean;
   setRightOpen: (open: boolean) => void;
   toggleRightOpen: () => void;
-  mobileLeftOpen: boolean;
-  setMobileLeftOpen: (open: boolean) => void;
-  mobileRightOpen: boolean;
-  setMobileRightOpen: (open: boolean) => void;
   mobileTab: MobileTab;
   setMobileTab: (tab: MobileTab) => void;
-  viewMode: WorkspaceViewMode;
-  setViewMode: (mode: WorkspaceViewMode) => void;
   importDialogOpen: boolean;
   setImportDialogOpen: (open: boolean) => void;
 }
 
 interface WorkspacePreviewContextType {
   previewSource: Source | null;
-  setPreviewSource: (source: Source | null) => void;
+  citation?: CitationMetadata;
+  setPreviewSource: (
+    source: Source | null,
+    citation?: CitationMetadata,
+  ) => void;
   previewArtifactId: string | null;
   setPreviewArtifactId: (id: string | null) => void;
   previewExpanded: boolean;
@@ -47,7 +44,6 @@ const WorkspacePreviewContext =
 /**
  * Tracks workspace layout state:
  * - Sources (left) and Studio/Artifacts (right) panels
- * - View modes: 'chat' | 'split' | 'studio'
  * - Preview pane (active source or artifact, expanded canvas state)
  * - Mobile drawers and global shortcut orchestration (Cmd+B, Cmd+J, Cmd+E, Esc)
  */
@@ -60,14 +56,11 @@ export function WorkspacePanelProvider({
   const [leftOpen, setLeftOpenInternal] = React.useState(true);
   const [rightOpen, setRightOpenInternal] = React.useState(false);
 
-  // Mobile drawers (closed by default on mobile)
-  const [mobileLeftOpen, setMobileLeftOpenInternal] = React.useState(false);
-  const [mobileRightOpen, setMobileRightOpenInternal] = React.useState(false);
-
   // Mobile active surface tab (sources | chat | studio)
   const [mobileTab, setMobileTab] = React.useState<MobileTab>("chat");
 
   // Active preview
+  const [citation, setCitation] = React.useState<CitationMetadata>();
   const [previewSource, setPreviewSourceInternal] =
     React.useState<Source | null>(null);
   const [previewArtifactId, setPreviewArtifactIdInternal] = React.useState<
@@ -77,10 +70,6 @@ export function WorkspacePanelProvider({
   // Expanded canvas state (when preview fills the central work surface)
   const [previewExpanded, setPreviewExpanded] = React.useState(false);
 
-  // View mode
-  const [viewMode, setViewModeInternal] =
-    React.useState<WorkspaceViewMode>("chat");
-
   // Global import modal state
   const [importDialogOpen, setImportDialogOpen] = React.useState(false);
 
@@ -88,8 +77,7 @@ export function WorkspacePanelProvider({
   React.useEffect(() => {
     function handleResize() {
       if (window.innerWidth >= 768) {
-        setMobileLeftOpenInternal(false);
-        setMobileRightOpenInternal(false);
+        setMobileTab("chat");
       }
     }
     window.addEventListener("resize", handleResize);
@@ -97,95 +85,53 @@ export function WorkspacePanelProvider({
   }, []);
 
   const setLeftOpen = React.useCallback((open: boolean) => {
-    setLeftOpenInternal(open);
-    if (typeof window !== "undefined" && window.innerWidth < 768) {
-      setMobileLeftOpenInternal(open);
-      if (open) {
-        setMobileRightOpenInternal(false);
-        setMobileTab("sources");
-      }
-    }
+    if (window.innerWidth < 768) setMobileTab(open ? "sources" : "chat");
+    else setLeftOpenInternal(open);
   }, []);
 
   const toggleLeftOpen = React.useCallback(() => {
-    if (typeof window !== "undefined" && window.innerWidth < 768) {
-      setMobileLeftOpenInternal((prev) => !prev);
-      setMobileRightOpenInternal(false);
-      setMobileTab((prev) => (prev === "sources" ? "chat" : "sources"));
-    } else {
-      setLeftOpenInternal((prev) => !prev);
-    }
+    if (window.innerWidth < 768)
+      setMobileTab((tab) => (tab === "sources" ? "chat" : "sources"));
+    else setLeftOpenInternal((open) => !open);
   }, []);
 
   const setRightOpen = React.useCallback((open: boolean) => {
-    setRightOpenInternal(open);
-    if (typeof window !== "undefined" && window.innerWidth < 768) {
-      setMobileRightOpenInternal(open);
-      if (open) {
-        setMobileLeftOpenInternal(false);
-        setMobileTab("studio");
-      }
-    }
+    if (window.innerWidth < 768) setMobileTab(open ? "studio" : "chat");
+    else setRightOpenInternal(open);
   }, []);
 
   const toggleRightOpen = React.useCallback(() => {
-    if (typeof window !== "undefined" && window.innerWidth < 768) {
-      setMobileRightOpenInternal((prev) => !prev);
-      setMobileLeftOpenInternal(false);
-      setMobileTab((prev) => (prev === "studio" ? "chat" : "studio"));
-    } else {
-      setRightOpenInternal((prev) => !prev);
-    }
-  }, []);
-
-  const setMobileLeftOpen = React.useCallback((open: boolean) => {
-    setMobileLeftOpenInternal(open);
-    if (open) {
-      setMobileRightOpenInternal(false);
-      setMobileTab("sources");
-    }
-  }, []);
-
-  const setMobileRightOpen = React.useCallback((open: boolean) => {
-    setMobileRightOpenInternal(open);
-    if (open) {
-      setMobileLeftOpenInternal(false);
-      setMobileTab("studio");
-    }
+    if (window.innerWidth < 768)
+      setMobileTab((tab) => (tab === "studio" ? "chat" : "studio"));
+    else setRightOpenInternal((open) => !open);
   }, []);
 
   const closePreview = React.useCallback(() => {
     setPreviewSourceInternal(null);
     setPreviewArtifactIdInternal(null);
     setPreviewExpanded(false);
-    setViewModeInternal("chat");
   }, []);
 
   const togglePreviewExpanded = React.useCallback(() => {
-    setPreviewExpanded((prev) => {
-      const next = !prev;
-      setViewModeInternal(next ? "studio" : "split");
-      return next;
-    });
+    setPreviewExpanded((expanded) => !expanded);
   }, []);
 
   const setPreviewSource = React.useCallback(
-    (source: Source | null) => {
-      setPreviewSourceInternal(source);
+    (source: Source | null, citation?: CitationMetadata) => {
+      setCitation(citation);
+      setPreviewSourceInternal(source ? { ...source } : null);
       if (source) {
         setPreviewArtifactIdInternal(null);
-        setViewModeInternal((curr) => (curr === "studio" ? "studio" : "split"));
-        setMobileTab("sources");
+        setLeftOpen(true);
         // Prevent 4-column squeeze on standard viewports: collapse right rail if open
-        if (typeof window !== "undefined" && window.innerWidth < 1440) {
+        if (window.innerWidth < 1100) {
           setRightOpenInternal(false);
         }
       } else {
-        setViewModeInternal("chat");
         setPreviewExpanded(false);
       }
     },
-    [],
+    [setLeftOpen],
   );
 
   const setPreviewArtifactId = React.useCallback(
@@ -193,37 +139,19 @@ export function WorkspacePanelProvider({
       setPreviewArtifactIdInternal(id);
       if (id) {
         setPreviewSourceInternal(null);
-        setViewModeInternal((curr) => (curr === "studio" ? "studio" : "split"));
-        setMobileTab("studio");
-        // Prevent 4-column squeeze on standard viewports: collapse right rail if open
-        if (typeof window !== "undefined" && window.innerWidth < 1440) {
-          setRightOpenInternal(false);
-        }
+        setRightOpen(true);
+        if (window.innerWidth < 1100) setLeftOpenInternal(false);
       } else {
-        setViewModeInternal("chat");
         setPreviewExpanded(false);
       }
     },
-    [],
-  );
-
-  const setViewMode = React.useCallback(
-    (mode: WorkspaceViewMode) => {
-      setViewModeInternal(mode);
-      if (mode === "studio") {
-        setPreviewExpanded(true);
-      } else if (mode === "split") {
-        setPreviewExpanded(false);
-      } else if (mode === "chat") {
-        setPreviewExpanded(false);
-      }
-    },
-    [],
+    [setRightOpen],
   );
 
   // Global Keyboard Shortcuts (Cmd+B, Cmd+J, Cmd+E, Esc)
   React.useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
+      if (e.defaultPrevented) return;
       const isMac =
         typeof navigator !== "undefined" &&
         navigator.platform.toUpperCase().indexOf("MAC") >= 0;
@@ -251,7 +179,7 @@ export function WorkspacePanelProvider({
 
       // Cmd/Ctrl + E: Toggle Preview Expand / Restore
       if (cmdKey && e.key.toLowerCase() === "e") {
-        if (previewSource || previewArtifactId) {
+        if (previewArtifactId) {
           e.preventDefault();
           togglePreviewExpanded();
           return;
@@ -262,10 +190,8 @@ export function WorkspacePanelProvider({
       if (e.key === "Escape" && !isTyping) {
         if (previewSource || previewArtifactId) {
           closePreview();
-        } else if (mobileLeftOpen) {
-          setMobileLeftOpen(false);
-        } else if (mobileRightOpen) {
-          setMobileRightOpen(false);
+        } else if (mobileTab !== "chat") {
+          setMobileTab("chat");
         }
       }
     }
@@ -279,10 +205,7 @@ export function WorkspacePanelProvider({
     closePreview,
     previewSource,
     previewArtifactId,
-    mobileLeftOpen,
-    mobileRightOpen,
-    setMobileLeftOpen,
-    setMobileRightOpen,
+    mobileTab,
   ]);
 
   const panelValue = React.useMemo(
@@ -293,14 +216,8 @@ export function WorkspacePanelProvider({
       rightOpen,
       setRightOpen,
       toggleRightOpen,
-      mobileLeftOpen,
-      setMobileLeftOpen,
-      mobileRightOpen,
-      setMobileRightOpen,
       mobileTab,
       setMobileTab,
-      viewMode,
-      setViewMode,
       importDialogOpen,
       setImportDialogOpen,
     }),
@@ -311,14 +228,8 @@ export function WorkspacePanelProvider({
       rightOpen,
       setRightOpen,
       toggleRightOpen,
-      mobileLeftOpen,
-      setMobileLeftOpen,
-      mobileRightOpen,
-      setMobileRightOpen,
       mobileTab,
       setMobileTab,
-      viewMode,
-      setViewMode,
       importDialogOpen,
       setImportDialogOpen,
     ],
@@ -327,6 +238,7 @@ export function WorkspacePanelProvider({
   const previewValue = React.useMemo(
     () => ({
       previewSource,
+      citation,
       setPreviewSource,
       previewArtifactId,
       setPreviewArtifactId,
@@ -337,6 +249,7 @@ export function WorkspacePanelProvider({
     }),
     [
       previewSource,
+      citation,
       setPreviewSource,
       previewArtifactId,
       setPreviewArtifactId,
@@ -375,4 +288,3 @@ export function useWorkspacePreview(): WorkspacePreviewContextType {
   }
   return context;
 }
-

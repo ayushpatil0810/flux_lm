@@ -55,6 +55,7 @@ export function createResearchChatResponse(input: {
   turn: { id: string; content: string };
   model: ResearchState["model"];
   webSearch: boolean;
+  sourceIds?: string[];
   resume: boolean;
   events: boolean;
   signal: AbortSignal;
@@ -132,19 +133,33 @@ export function createResearchChatResponse(input: {
           }
         }
 
-        const [history, sources] = await Promise.all([
-          ConversationRepository.findMessages(
+        // Resume with the original selection even if the composer has since changed.
+        const savedIds = input.resume && threadId.startsWith("focus-")
+          ? (await checkpointer.get({ configurable: { thread_id: threadId } }))?.channel_values.sourceIds
+          : undefined;
+        const sourceIds = input.resume ? (Array.isArray(savedIds) ? savedIds : undefined) : input.sourceIds;
+        if (threadId.startsWith("focus-") && !sourceIds?.length) {
+          throw ApiError.badRequest("Select your sources and send the question again.");
+        }
+        const [history, inventory] = await Promise.all([
+          sourceIds ? [] : ConversationRepository.findMessages(
             input.conversationId,
             RECENT_MESSAGE_WINDOW,
             threadId,
           ),
-          isConversational(input.turn.content)
+          !sourceIds && isConversational(input.turn.content)
             ? []
             : SourceRepository.listReadyIdentities(input.workspaceId),
         ]);
         signal.throwIfAborted();
+        const sources = sourceIds ? inventory.filter((source) => sourceIds.includes(source.id)) : inventory;
+        if (sourceIds && sources.length !== sourceIds.length) {
+          throw ApiError.badRequest("A selected source is unavailable. Check your selection and try again.");
+        }
         const deps = researchProviders({
           ...input,
+          sourceIds,
+          summary: sourceIds ? null : input.summary,
           history: fitHistory(history),
           sources,
         });
@@ -178,7 +193,8 @@ export function createResearchChatResponse(input: {
               : {
                   question: input.turn.content,
                   model: saved?.model ?? input.model,
-                  webSearch: saved?.webSearch ?? input.webSearch,
+                  sourceIds,
+                  webSearch: sourceIds ? false : saved?.webSearch ?? input.webSearch,
                 },
             { ...config, streamMode: ["custom", "values"] },
           );
@@ -199,7 +215,7 @@ export function createResearchChatResponse(input: {
         if (!snapshot.answer) throw new Error("Research graph did not finish");
         await input.persist(
           snapshot.answer.text,
-          citationsForAnswer(usableEvidence(snapshot), snapshot.answer.ids),
+          citationsForAnswer(usableEvidence(snapshot), snapshot.answer.ids, snapshot.assessment),
         );
         await clear();
         log.info(

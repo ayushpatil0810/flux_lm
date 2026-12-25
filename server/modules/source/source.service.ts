@@ -22,9 +22,12 @@ import { dispatchInngestWithFallback } from "@/server/utils/inngest-dispatch";
 import { INNGEST_EVENTS } from "@/inngest/events";
 import { getWorkspaceById } from "@/server/modules/workspace/workspace.service";
 import { ApiError } from "@/server/utils/api-error";
-import { SourceChunkRepository } from "./source-chunk.repository";
+import {
+  INDEX_BATCH_SIZE,
+  SourceChunkRepository,
+} from "./source-chunk.repository";
 import { SourceRepository } from "./source.repository";
-import { SourceMetadata, SourceChunkMetadata } from "@/server/db/schema";
+import type { SourceMetadata } from "@/server/db/schema";
 import {
   BulkDeleteSourcesInput,
   CreateSourceInput,
@@ -130,7 +133,7 @@ export class SourceService {
   static async createAndProcessSource(data: CreateSourceInput) {
     const sourceRecord = await SourceRepository.create({
       ...data,
-      status: data.status || "PENDING",
+      status: "PENDING",
     });
 
     await SourceService.enqueueSourceProcessing({
@@ -220,10 +223,12 @@ export class SourceService {
       );
     }
 
+    if (!parsed.text.trim())
+      throw ApiError.badRequest("No readable text was found in this file.");
     const sourceType = extensionToSourceType(input.extension);
 
     // Upload raw file to Cloudflare R2 storage bucket
-    const fileKey = `workspaces/${input.workspaceId}/files/${Date.now()}-${input.file.filename}`;
+    const fileKey = `workspaces/${input.workspaceId}/files/${crypto.randomUUID()}-${input.file.filename}`;
     const storageResult = await uploadToStorage({
       key: fileKey,
       body: input.file.data,
@@ -241,7 +246,7 @@ export class SourceService {
         workspaceId: input.workspaceId,
         type: sourceType,
         title,
-        content: parsed.text,
+        content: parsed.text.trim(),
         url: storageResult.url,
         status: "PENDING",
         metadata: {
@@ -251,6 +256,7 @@ export class SourceService {
           ...(parsed.sectionCount !== undefined
             ? { totalPages: parsed.sectionCount }
             : {}),
+          ...(parsed.pages ? { pages: parsed.pages } : {}),
           ...(parsed.sheets ? { sheets: parsed.sheets } : {}),
           ...(parsed.slides ? { slides: parsed.slides } : {}),
           ...(parsed.html ? { docxHtml: parsed.html } : {}),
@@ -353,10 +359,12 @@ export class SourceService {
     error: unknown,
     existingMetadata?: SourceMetadata | null,
   ) {
-    const message =
-      error instanceof Error ? error.message : "Source processing failed";
+    const message = sanitizeExternalError(error, "Source processing failed");
 
-    const metadata = existingMetadata ?? {};
+    const metadata =
+      existingMetadata ??
+      (await SourceRepository.findById(sourceId))?.metadata ??
+      {};
 
     return await SourceRepository.update(sourceId, {
       status: "FAILED",
@@ -367,179 +375,71 @@ export class SourceService {
     });
   }
 
-  /**
-   * Step 1 of processing pipeline: Extracts raw text content from a source record.
-   *
-   * @param sourceId - Source unique identifier.
-   */
-  static async extractSourceContent(sourceId: string) {
-    const sourceRecord = await SourceRepository.findById(sourceId);
-    if (!sourceRecord) {
-      throw ApiError.notFound("Source not found");
-    }
-
-    const text = sourceRecord.content?.trim();
-    if (!text) {
-      throw ApiError.badRequest(
-        `Source ${sourceId} has no extractable content`,
-      );
-    }
-
-    const metadata = sourceRecord.metadata ?? {};
-
+  static async prepareChunks(sourceId: string) {
+    const source = await SourceRepository.findById(sourceId);
+    if (!source?.content?.trim()) throw new Error("No extractable content");
+    const pages = source.metadata?.pages;
+    const chunks = pages?.length
+      ? chunkPages(pages)
+      : chunkText(source.content);
+    if (!chunks.length) throw new Error("No chunks were generated");
+    await SourceChunkRepository.replace(sourceId, chunks);
     return {
-      sourceId: sourceRecord.id,
-      workspaceId: sourceRecord.workspaceId,
-      text,
-      pages: Array.isArray(metadata.pages)
-        ? (metadata.pages as string[])
-        : undefined,
-      source: sourceRecord,
+      id: sourceId,
+      title: source.title,
+      type: source.type,
+      workspaceId: source.workspaceId,
+      count: chunks.length,
     };
   }
 
-  /**
-   * Step 2 of processing pipeline: Chunks source content into sequential text chunks
-   * and persists them in the database.
-   *
-   * @param sourceId - Source unique identifier.
-   * @param text - Full raw document text.
-   * @param pages - Optional array of page strings (for multi-page documents).
-   */
-  static async chunkSourceContent(
-    sourceId: string,
-    text: string,
-    pages?: string[],
+  static async indexBatch(
+    source: Awaited<ReturnType<typeof SourceService.prepareChunks>>,
+    offset: number,
   ) {
-    await SourceChunkRepository.deleteBySourceId(sourceId);
-
-    const chunks = pages?.length ? chunkPages(pages) : chunkText(text);
-
-    if (chunks.length === 0) {
-      throw ApiError.badRequest("No chunks were generated from source content");
-    }
-
-    return await SourceChunkRepository.createMany(
-      chunks.map((chunk) => ({
-        sourceId,
-        index: chunk.index,
-        content: chunk.content,
-        // NOTE: This is a character-length approximation (~4 chars per GPT token).
-        // It is stored for informational purposes only and is not used in any
-        // context-window or billing logic. For accurate counts, use tiktoken.
-        tokenCount: Math.ceil(chunk.content.length / 4),
-        metadata: chunk.metadata,
+    const chunks = await SourceChunkRepository.batch(source.id, offset);
+    if (!chunks.length) throw new Error("Source chunks are unavailable");
+    const vectors = await generateEmbeddings(
+      chunks.map((chunk) => chunk.content),
+    );
+    await upsertVectors(
+      chunks.map((chunk, index) => ({
+        id: chunk.id,
+        values: vectors[index],
+        metadata: {
+          workspaceId: source.workspaceId,
+          sourceId: source.id,
+          chunkId: chunk.id,
+          chunkIndex: chunk.index,
+          sourceTitle: source.title,
+          sourceType: source.type,
+          text: chunk.content.slice(0, 35000),
+          ...(chunk.metadata?.page ? { page: chunk.metadata.page } : {}),
+        },
       })),
     );
   }
 
-  /**
-   * Step 3 of processing pipeline: Embeds text chunks via OpenAI (in batches of 50),
-   * indexes vector embeddings into Pinecone, and updates source status to READY.
-   *
-   * Storage Architecture Note:
-   * Chunk text content is stored in Pinecone vector metadata (`text: chunk.content.slice(0, 35000)`)
-   * to eliminate database joins during high-throughput RAG search retrieval.
-   * Full source content is retained in PostgreSQL `source.content` for source inspection,
-   * artifact generation (summaries/flashcards), and re-chunking/re-processing operations.
-   *
-   * @param sourceRecord - Parent source record.
-   * @param chunks - Array of chunk records saved in database.
-   */
-  static async embedAndIndexSource(
-    sourceRecord: {
-      id: string;
-      workspaceId: string;
-      title: string;
-      type: "PDF" | "WEBSITE" | "YOUTUBE" | "TEXT" | "MARKDOWN";
-      metadata?: SourceMetadata | null;
-    },
-    chunks: Array<{
-      id: string;
-      index: number;
-      content: string;
-      metadata?: SourceChunkMetadata | null;
-    }>,
-  ) {
-    const batchSize = 50;
-    const pineconeItems = [];
-
-    for (let i = 0; i < chunks.length; i += batchSize) {
-      const batch = chunks.slice(i, i + batchSize);
-      const embeddings = await generateEmbeddings(
-        batch.map((chunk) => chunk.content),
-      );
-
-      for (let j = 0; j < batch.length; j += 1) {
-        const chunk = batch[j]!;
-        const embedding = embeddings[j]!;
-        const chunkMetadata = chunk.metadata ?? {};
-
-        pineconeItems.push({
-          id: chunk.id,
-          values: embedding,
-          metadata: {
-            workspaceId: sourceRecord.workspaceId,
-            sourceId: sourceRecord.id,
-            chunkId: chunk.id,
-            chunkIndex: chunk.index,
-            sourceTitle: sourceRecord.title,
-            sourceType: sourceRecord.type,
-            text: chunk.content.slice(0, 35000),
-            ...(typeof chunkMetadata.page === "number"
-              ? { page: chunkMetadata.page }
-              : {}),
-          },
-        });
-      }
-    }
-
-    await upsertVectors(pineconeItems);
-
-    const metadata = sourceRecord.metadata ?? {};
-
-    return await SourceRepository.update(sourceRecord.id, {
-      status: "READY",
-      metadata: {
-        ...metadata,
-        chunkCount: chunks.length,
-        indexedAt: new Date().toISOString(),
-        processingError: undefined,
-      },
-    });
+  static async markReady(sourceId: string, chunkCount: number) {
+    const source = await SourceRepository.findById(sourceId);
+    if (!source) throw ApiError.notFound("Source not found");
+    const metadata = {
+      ...source.metadata,
+      chunkCount,
+      indexedAt: new Date().toISOString(),
+    };
+    delete metadata.pages;
+    delete metadata.processingError;
+    await SourceRepository.update(sourceId, { status: "READY", metadata });
   }
 
-  /**
-   * Executes complete end-to-end background processing pipeline for a source.
-   *
-   * @param sourceId - Source unique identifier.
-   */
   static async processSourcePipeline(sourceId: string) {
-    let sourceRecord;
-    try {
-      sourceRecord = await SourceRepository.findById(sourceId);
-      if (!sourceRecord) throw ApiError.notFound("Source not found");
-
-      await SourceService.markSourceProcessing(sourceId);
-
-      const extracted = await SourceService.extractSourceContent(sourceId);
-      const chunks = await SourceService.chunkSourceContent(
-        sourceId,
-        extracted.text,
-        extracted.pages,
-      );
-
-      return await SourceService.embedAndIndexSource(sourceRecord, chunks);
-    } catch (error) {
-      if (sourceRecord) {
-        await SourceService.markSourceFailed(
-          sourceId,
-          error,
-          sourceRecord.metadata,
-        );
-      }
-      throw error;
+    await SourceService.markSourceProcessing(sourceId);
+    const source = await SourceService.prepareChunks(sourceId);
+    for (let offset = 0; offset < source.count; offset += INDEX_BATCH_SIZE) {
+      await SourceService.indexBatch(source, offset);
     }
+    await SourceService.markReady(sourceId, source.count);
   }
 
   /**
@@ -625,12 +525,12 @@ export class SourceService {
     // Verify workspace access
     await getWorkspaceById(input.workspaceId, userId);
 
-    await SourceService.removeSourcesFromIndex(input.workspaceId, input.ids);
+    const ids = await SourceRepository.ownedIds(input.workspaceId, input.ids);
+    if (ids.length !== new Set(input.ids).size)
+      throw ApiError.notFound("Source not found");
+    await SourceService.removeSourcesFromIndex(input.workspaceId, ids);
 
-    const deleted = await SourceRepository.deleteMany(
-      input.workspaceId,
-      input.ids,
-    );
+    const deleted = await SourceRepository.deleteMany(input.workspaceId, ids);
 
     for (const item of deleted) {
       if (item.metadata?.storageKey) {

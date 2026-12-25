@@ -58,7 +58,7 @@ export function WorkspaceTopbar({
   }
 
   const centerPill = (
-    <div className="flex h-10 max-w-[200px] items-center gap-1.5 rounded-full border border-border-button-default bg-background-primary-default/85 px-3 py-1 shadow-xs backdrop-blur-md transition-colors xs:max-w-[260px] sm:h-11 sm:max-w-sm sm:gap-2 sm:px-3.5 md:max-w-md">
+    <div className="flex h-10 min-w-0 max-w-full items-center gap-1.5 rounded-full border border-border-button-default bg-background-primary-default/85 px-3 py-1 shadow-xs backdrop-blur-md transition-colors sm:h-11 sm:max-w-sm sm:gap-2 sm:px-3.5 md:max-w-md">
       <RiFolderLine
         className="hidden size-4 shrink-0 text-foreground-icon-secondary xs:block"
         aria-hidden
@@ -112,7 +112,7 @@ export function WorkspaceTopbar({
           leadingIcon={RiBrainLine}
           aria-label="Memories"
           onClick={onOpenMemories}
-          className="rounded-full"
+          className="hidden rounded-full sm:inline-flex"
         />
         <Tooltip placement="bottom">Memories</Tooltip>
       </TooltipTrigger>

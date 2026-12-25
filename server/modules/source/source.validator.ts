@@ -15,13 +15,6 @@ const sourceStatusSchema = z.enum([
   "FAILED",
 ]);
 
-const sourceSharedFields = {
-  content: z.string().optional(),
-  url: z.string().url("Invalid URL format").optional().or(z.literal("")),
-  status: sourceStatusSchema.optional(),
-  metadata: z.record(z.string(), z.unknown()).optional(),
-};
-
 /**
  * Zod validation schema for querying sources.
  */
@@ -47,12 +40,13 @@ export const createSourceSchema = z.object({
     .min(1, "Title is required")
     .max(200, "Title cannot exceed 200 characters")
     .trim(),
-  ...sourceSharedFields,
+  content: z.string().trim().min(1),
+  url: z.url({ protocol: /^https?$/ }).optional(),
 });
 
 export const importWebsiteSourceSchema = z.object({
   workspaceId: z.string().min(1, "Workspace ID is required"),
-  url: z.string().url("Invalid URL format"),
+  url: z.url({ protocol: /^https?$/ }),
   title: z
     .string()
     .max(200, "Title cannot exceed 200 characters")
@@ -84,15 +78,7 @@ export const importYoutubeSourceSchema = z.object({
 /**
  * Zod validation schema for updating a Source.
  */
-export const updateSourceSchema = z.object({
-  title: z
-    .string()
-    .min(1, "Title cannot be empty")
-    .max(200, "Title cannot exceed 200 characters")
-    .trim()
-    .optional(),
-  ...sourceSharedFields,
-});
+export const updateSourceSchema = createSourceSchema.pick({ title: true });
 
 /**
  * Zod validation schema for bulk deleting Sources.
@@ -105,7 +91,12 @@ export const bulkDeleteSourcesSchema = z.object({
 });
 
 export type ListSourcesQuery = z.infer<typeof listSourcesQuerySchema>;
-export type CreateSourceInput = z.infer<typeof createSourceSchema>;
+type ProcessingFields = {
+  status?: z.infer<typeof sourceStatusSchema>;
+  metadata?: Record<string, unknown>;
+};
+
+export type CreateSourceInput = z.infer<typeof createSourceSchema> & ProcessingFields;
 export type ImportWebsiteSourceInput = z.infer<
   typeof importWebsiteSourceSchema
 >;
@@ -123,5 +114,5 @@ export type ImportTextSourceInput = z.infer<typeof importTextSourceSchema>;
 export type ImportYoutubeSourceInput = z.infer<
   typeof importYoutubeSourceSchema
 >;
-export type UpdateSourceInput = z.infer<typeof updateSourceSchema>;
+export type UpdateSourceInput = Partial<z.infer<typeof updateSourceSchema>> & ProcessingFields;
 export type BulkDeleteSourcesInput = z.infer<typeof bulkDeleteSourcesSchema>;

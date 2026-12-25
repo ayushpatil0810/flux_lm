@@ -34,7 +34,7 @@ export async function dispatchInngestWithFallback({
       "Failed to send Inngest event, falling back to local async processing",
     );
 
-    fallback().catch(async (err) => {
+    await fallback().catch(async (err) => {
       log.error(
         { err, ...context },
         "Processing pipeline failed in local fallback",

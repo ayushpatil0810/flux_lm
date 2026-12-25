@@ -13,7 +13,7 @@
  *    - Searches with the enhanced-query vector.
  *    - Searches with the HyDE vector.
  *
- * 4. **RRF Fusion** — Reciprocal Rank Fusion merges the two ranked lists.
+ * 4. **RRF Fusion** — Combine the vector rankings with PostgreSQL keyword hits.
  *
  * 5. **Deduplication** — Drops near-duplicate chunks (same source, adjacent indices).
  *
@@ -31,6 +31,7 @@ import {
 } from "@/lib/constants";
 import { generateEmbedding } from "./openai";
 import { querySimilarity, type ScoredChunkResult } from "./pinecone";
+import { SourceChunkRepository } from "@/server/modules/source/source-chunk.repository";
 import { logger } from "@/lib/logger";
 const log = logger.child({ module: "RAG" });
 
@@ -186,7 +187,15 @@ export async function retrieveWorkspaceContextAdvanced(
   sourceIds?: string[],
   signal?: AbortSignal,
 ): Promise<RetrievedChunk[]> {
-  // --- Step 1: Enhance query + generate HyDE passage (one LLM call) ---
+  const keywords = SourceChunkRepository.keywords(workspaceId, userQuery, sourceIds)
+    .then((rows) => rows.map(({ id, score, page, ...metadata }) => ({
+      id, score, metadata: { ...metadata, chunkId: id, page: page ?? undefined },
+    })))
+    .catch(() => {
+      log.warn("Keyword search unavailable, using vector results");
+      return [];
+    });
+
   let enhancement: QueryEnhancement;
   try {
     enhancement = await enhanceQuery(userQuery, signal);
@@ -203,7 +212,6 @@ export async function retrieveWorkspaceContextAdvanced(
 
   // --- Step 2: Embed both vectors in parallel ---
   const queries = [...new Set([enhancedQuery, hydePassage])];
-  const vectors = await Promise.all(queries.map((query) => generateEmbedding(query, signal)));
 
   // --- Step 3: Run both Pinecone searches in parallel ---
   const searchOptions = {
@@ -214,9 +222,17 @@ export async function retrieveWorkspaceContextAdvanced(
     ...(sourceIds && sourceIds.length > 0 ? { sourceIds } : {}),
   };
 
-  const rankedMatches = await Promise.all(vectors.map((vector) =>
-    querySimilarity({ vector, ...searchOptions }),
+  const results = await Promise.allSettled(queries.map(async (query) =>
+    querySimilarity({ vector: await generateEmbedding(query, signal), ...searchOptions }),
   ));
+  const rankedMatches: ScoredChunkResult[][] = [await keywords];
+  signal?.throwIfAborted();
+  for (const result of results) {
+    if (result.status === "fulfilled") rankedMatches.push(result.value);
+  }
+  if (rankedMatches.length === 1 && !rankedMatches[0].length && results[0]?.status === "rejected") {
+    throw results[0].reason;
+  }
 
   log.debug(
     { matchesByQuery: rankedMatches.map((matches) => matches.length) },

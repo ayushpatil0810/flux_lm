@@ -3,6 +3,7 @@
 import * as React from "react";
 import {
   RiBookOpenLine,
+  RiBookmarkLine,
   RiCheckLine,
   RiErrorWarningLine,
   RiExternalLinkLine,
@@ -14,13 +15,13 @@ import {
 } from "@remixicon/react";
 import { motion, useReducedMotion } from "motion/react";
 
+import { useImportTextSource } from "@/hooks/use-sources";
+import { useWorkspaceContext } from "@/components/flux/workspace/workspace-context";
+import { toast } from "@/components/base/toast/toast";
 import type { CitationMetadata, Message } from "@/lib/api";
 import { CHAT_PROGRESS, type ChatProgress } from "@/lib/api/chat-events";
 import { Button } from "@/components/base/buttons/button";
-import {
-  Popover,
-  PopoverTrigger,
-} from "@/components/base/popover/popover";
+import { Popover, PopoverTrigger } from "@/components/base/popover/popover";
 import { AgentThinking } from "@/components/application/agent-thinking/agent-thinking";
 import { FluxMarkdown } from "@/components/flux/shared/flux-markdown";
 import { cx } from "@/utils/cx";
@@ -44,7 +45,7 @@ export interface FluxMessageListProps {
   streamError: StreamError | null;
   onRetry: () => void;
   onContinue?: () => void;
-  onOpenSource?: (sourceId: string) => void;
+  onOpenSource?: (citation: CitationMetadata) => void;
   onScrolledUnderChange?: (scrolledUnder: boolean) => void;
 }
 
@@ -96,10 +97,10 @@ export function FluxMessageList({
 
   const isUserAlreadyInMessages = Boolean(
     stream?.userText &&
-      ((lastMessage?.role === "USER" &&
-        lastMessage.content === stream.userText) ||
-        (secondLastMessage?.role === "USER" &&
-          secondLastMessage.content === stream.userText)),
+    ((lastMessage?.role === "USER" &&
+      lastMessage.content === stream.userText) ||
+      (secondLastMessage?.role === "USER" &&
+        secondLastMessage.content === stream.userText)),
   );
 
   return (
@@ -145,18 +146,18 @@ export function FluxMessageList({
             ) : null}
             <div
               role="alert"
-              className="rounded-2xl border border-border-error-default bg-background-primary-default p-4 shadow-xs"
+              className="border-border-error-default bg-background-primary-default rounded-2xl border p-4 shadow-xs"
             >
               <div className="flex items-start gap-2.5">
                 <RiErrorWarningLine
-                  className="mt-0.5 size-4 shrink-0 text-text-error-primary"
+                  className="text-text-error-primary mt-0.5 size-4 shrink-0"
                   aria-hidden
                 />
                 <div className="min-w-0 flex-1">
                   <p className="text-body-medium text-text-primary">
                     The reply failed
                   </p>
-                  <p className="mt-1 text-body-2-regular text-text-secondary">
+                  <p className="text-body-2-regular text-text-secondary mt-1">
                     {streamError.message}
                   </p>
                   <Button
@@ -198,7 +199,7 @@ interface TranscriptMessageProps {
   streaming?: boolean;
   stage?: ChatProgress;
   createdAt?: string;
-  onOpenSource?: (sourceId: string) => void;
+  onOpenSource?: (citation: CitationMetadata) => void;
 }
 
 function TranscriptMessage({
@@ -220,7 +221,7 @@ function TranscriptMessage({
         transition={{ duration: reduceMotion ? 0 : 0.18 }}
         className="flex w-full justify-end"
       >
-        <p className="ms-auto flex w-fit max-w-[82%] flex-col rounded-2xl bg-background-primary-default px-3.5 py-2.5 text-start text-body-regular break-words whitespace-pre-wrap text-text-primary shadow-card sm:max-w-[75%]">
+        <p className="bg-background-primary-default text-body-regular text-text-primary shadow-card ms-auto flex w-fit max-w-[82%] flex-col rounded-2xl px-3.5 py-2.5 text-start break-words whitespace-pre-wrap sm:max-w-[75%]">
           {content}
         </p>
       </motion.article>
@@ -239,16 +240,38 @@ function TranscriptMessage({
       ) : null}
 
       {content ? (
-        <FluxMarkdown content={content} streaming={streaming} />
+        <FluxMarkdown
+          content={content}
+          streaming={streaming}
+          renderCitation={
+            citations?.length
+              ? (label) => {
+                  const citation = citations.find(
+                    (item) => item.label === label,
+                  );
+                  return (
+                    citation && (
+                      <CitationChip
+                        citation={citation}
+                        inline
+                        onOpenSource={onOpenSource}
+                      />
+                    )
+                  );
+                }
+              : undefined
+          }
+        />
       ) : null}
 
-      {citations && citations.length > 0 ? (
+      {citations?.some((item) => !item.label) ? (
         <CitationList citations={citations} onOpenSource={onOpenSource} />
       ) : null}
 
       {content ? (
         <MessageActions
           text={content}
+          citations={citations}
           createdAt={createdAt}
           hidden={streaming}
         />
@@ -262,7 +285,7 @@ function CitationList({
   onOpenSource,
 }: {
   citations: CitationMetadata[];
-  onOpenSource?: (sourceId: string) => void;
+  onOpenSource?: (citation: CitationMetadata) => void;
 }) {
   const unique = React.useMemo(() => {
     const seen = new Set<string>();
@@ -292,11 +315,13 @@ function CitationList({
 function CitationChip({
   citation,
   fallbackNumber,
+  inline,
   onOpenSource,
 }: {
   citation: CitationMetadata;
-  fallbackNumber: number;
-  onOpenSource?: (sourceId: string) => void;
+  inline?: boolean;
+  fallbackNumber?: number;
+  onOpenSource?: (citation: CitationMetadata) => void;
 }) {
   const [open, setOpen] = React.useState(false);
   const url =
@@ -310,36 +335,58 @@ function CitationChip({
         variant="secondary"
         size="xs"
         onClick={() => setOpen(true)}
-        className="h-7 rounded-full border-transparent bg-background-primary-default px-2.5 text-caption-1-medium text-text-secondary shadow-2xs hover:bg-background-primary-hover hover:text-text-primary"
+        aria-label={
+          "Source " +
+          (citation.label ?? fallbackNumber) +
+          ", " +
+          citation.sourceTitle
+        }
+        className={
+          inline
+            ? "bg-accent-100 text-caption-1-semibold text-accent-700 hover:bg-accent-200 inline-flex h-5 min-w-5 rounded-md border-transparent px-1 align-baseline shadow-none"
+            : "bg-background-primary-default text-caption-1-medium text-text-secondary hover:bg-background-primary-hover hover:text-text-primary h-7 rounded-full border-transparent px-2.5 shadow-2xs"
+        }
       >
-        <RiBookOpenLine
-          className="size-3.5 shrink-0 text-foreground-icon-secondary"
-          aria-hidden
-        />
-        <span className="font-mono text-caption-1-semibold text-accent-600">
-          {citation.label ?? fallbackNumber}
-        </span>
-        <span className="max-w-[150px] truncate">{citation.sourceTitle}</span>
+        {inline ? (
+          citation.label
+        ) : (
+          <>
+            <RiBookOpenLine
+              className="text-foreground-icon-secondary size-3.5 shrink-0"
+              aria-hidden
+            />
+            <span className="text-caption-1-semibold text-accent-600 font-mono">
+              {citation.label ?? fallbackNumber}
+            </span>
+            <span className="max-w-[150px] truncate">
+              {citation.sourceTitle}
+            </span>
+          </>
+        )}
       </Button>
 
-      <Popover placement="top start" className="w-72 max-w-[calc(100vw-2rem)] p-3">
-        <div className="flex items-center gap-2 border-b border-separator-border pb-2">
+      <Popover
+        aria-label="Source excerpt"
+        placement="top start"
+        className="w-72 max-w-[calc(100vw-2rem)] p-3"
+      >
+        <div className="border-separator-border flex items-center gap-2 border-b pb-2">
           <RiFileTextLine
-            className="size-4 shrink-0 text-foreground-icon-secondary"
+            className="text-foreground-icon-secondary size-4 shrink-0"
             aria-hidden
           />
-          <p className="min-w-0 flex-1 truncate text-caption-1-semibold text-text-primary">
+          <p className="text-caption-1-semibold text-text-primary min-w-0 flex-1 truncate">
             {citation.sourceTitle}
           </p>
           {citation.page ? (
-            <span className="shrink-0 rounded-md bg-background-secondary-default px-1.5 py-0.5 font-mono text-caption-1-medium text-text-tertiary">
+            <span className="bg-background-secondary-default text-caption-1-medium text-text-tertiary shrink-0 rounded-md px-1.5 py-0.5 font-mono">
               pg {citation.page}
             </span>
           ) : null}
         </div>
 
         {citation.excerpt ? (
-          <p className="mt-2 line-clamp-4 text-body-2-regular leading-relaxed text-text-secondary">
+          <p className="text-body-2-regular text-text-secondary mt-2 line-clamp-4 leading-relaxed">
             &ldquo;{citation.excerpt}&rdquo;
           </p>
         ) : null}
@@ -351,7 +398,7 @@ function CitationChip({
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setOpen(false)}
-              className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-caption-1-semibold text-accent-600 transition-colors hover:bg-background-secondary-hover"
+              className="text-caption-1-semibold text-accent-600 hover:bg-background-secondary-hover inline-flex items-center gap-1 rounded-lg px-2 py-1 transition-colors"
             >
               <span>Open link</span>
               <RiExternalLinkLine className="size-3.5" aria-hidden />
@@ -362,10 +409,14 @@ function CitationChip({
               size="xs"
               onClick={() => {
                 setOpen(false);
-                onOpenSource(citation.sourceId);
+                onOpenSource(citation);
               }}
             >
-              Open source
+              {citation.page
+                ? "Open page " + citation.page
+                : citation.timestamp
+                  ? "Go to " + citation.timestamp
+                  : "Open source"}
             </Button>
           ) : null}
         </div>
@@ -376,21 +427,28 @@ function CitationChip({
 
 function MessageActions({
   text,
+  citations,
   createdAt,
   hidden,
 }: {
   text: string;
+  citations?: CitationMetadata[] | null;
   createdAt?: string;
   hidden: boolean;
 }) {
+  const { data: workspace } = useWorkspaceContext();
+  const note = useImportTextSource(workspace?.id ?? "");
   const [copied, setCopied] = React.useState(false);
   const [speaking, setSpeaking] = React.useState(false);
-  const canSpeak =
-    typeof window !== "undefined" && "speechSynthesis" in window;
+  const canSpeak = typeof window !== "undefined" && "speechSynthesis" in window;
 
   React.useEffect(() => {
     return () => {
-      if (speaking && typeof window !== "undefined" && "speechSynthesis" in window) {
+      if (
+        speaking &&
+        typeof window !== "undefined" &&
+        "speechSynthesis" in window
+      ) {
         window.speechSynthesis.cancel();
       }
     };
@@ -400,6 +458,33 @@ function MessageActions({
     navigator.clipboard?.writeText(text).catch(() => undefined);
     setCopied(true);
     setTimeout(() => setCopied(false), 1800);
+  }
+
+  function saveAnswer() {
+    const references = citations?.map(
+      (item, i) =>
+        "[" +
+        (item.label ?? i + 1) +
+        "] " +
+        item.sourceTitle +
+        (item.page ? ", p. " + item.page : "") +
+        (item.url ? " " + item.url : ""),
+    );
+    note.mutate(
+      {
+        type: "MARKDOWN",
+        title:
+          "Flux note · " +
+          text.replace(/[#*_]/g, "").trim().split("\n")[0].slice(0, 70),
+        content: [text, references?.join("\n\n")]
+          .filter(Boolean)
+          .join("\n\n---\n\n"),
+      },
+      {
+        onSuccess: () => toast.success("Answer added to sources"),
+        onError: () => toast.error("Could not save this answer"),
+      },
+    );
   }
 
   function toggleSpeak() {
@@ -430,10 +515,10 @@ function MessageActions({
   return (
     <div
       className={cx(
-        "flex items-center gap-0.5 text-foreground-icon-secondary transition-opacity duration-150",
+        "text-foreground-icon-secondary flex items-center gap-0.5 transition-opacity duration-150",
         hidden
           ? "pointer-events-none opacity-0"
-          : "opacity-0 group-hover/message:opacity-100 group-focus-within/message:opacity-100",
+          : "group-focus-within/message:opacity-100 group-hover/message:opacity-100 sm:opacity-0",
         speaking && "opacity-100",
       )}
     >
@@ -446,6 +531,19 @@ function MessageActions({
         onClick={handleCopy}
         className="size-7 rounded-md"
       />
+      {!hidden && workspace && (
+        <Button
+          variant="ghost"
+          size="xs"
+          iconOnly
+          leadingIcon={note.isSuccess ? RiCheckLine : RiBookmarkLine}
+          aria-label="Save answer as source"
+          title="Save answer as source"
+          disabled={note.isPending || note.isSuccess}
+          onClick={saveAnswer}
+          className="size-7 rounded-md"
+        />
+      )}
       {canSpeak ? (
         <Button
           variant="ghost"
@@ -459,7 +557,7 @@ function MessageActions({
         />
       ) : null}
       {formattedTime ? (
-        <span className="ps-1.5 text-caption-1-regular text-text-tertiary">
+        <span className="text-caption-1-regular text-text-tertiary ps-1.5">
           {formattedTime}
         </span>
       ) : null}

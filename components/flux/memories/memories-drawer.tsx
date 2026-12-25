@@ -76,13 +76,6 @@ function MemoryFormModal({
   const isEdit = memory !== undefined;
   const isPending = createMemory.isPending || updateMemory.isPending;
 
-  React.useEffect(() => {
-    if (isOpen) {
-      setText(memory?.memory ?? "");
-      setFieldError(null);
-    }
-  }, [isOpen, memory]);
-
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setFieldError(null);
@@ -237,7 +230,7 @@ export interface MemoriesDrawerProps {
 }
 
 export function MemoriesDrawer({ isOpen, onOpenChange }: MemoriesDrawerProps) {
-  const { data: memories, isPending, isError, error, refetch } = useMemories();
+  const { data: memories, isPending, isError, error, refetch } = useMemories(isOpen);
   const deleteMemory = useDeleteMemory();
 
   const [addOpen, setAddOpen] = React.useState(false);
@@ -325,7 +318,7 @@ export function MemoriesDrawer({ isOpen, onOpenChange }: MemoriesDrawerProps) {
         )}
       </Drawer>
 
-      <MemoryFormModal isOpen={addOpen} onOpenChange={setAddOpen} />
+      {addOpen && <MemoryFormModal isOpen onOpenChange={setAddOpen} />}
       <MemoryFormModal
         key={editTarget?.id ?? "edit-closed"}
         isOpen={editTarget !== null}

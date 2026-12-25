@@ -1,5 +1,6 @@
 "use client";
 
+import { MAX_FILE_BYTES } from "@/lib/constants";
 import * as React from "react";
 import {
   RiCloseLine,
@@ -38,7 +39,7 @@ import { Textarea } from "@/components/base/textarea/textarea";
 import { toast } from "@/components/base/toast/toast";
 import { cx } from "@/utils/cx";
 
-const MAX_FILE_BYTES = 50 * 1024 * 1024;
+
 type FileExtension = "pdf" | "txt" | "md" | "docx" | "pptx" | "xlsx";
 
 interface FileTypeInfo {

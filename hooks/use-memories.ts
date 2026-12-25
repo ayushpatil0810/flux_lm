@@ -13,8 +13,9 @@ import {
  * the endpoint returns an empty list, so "no memories" can also mean
  * "memory is not enabled"; mutations surface that honestly as errors.
  */
-export function useMemories() {
+export function useMemories(enabled = true) {
   return useQuery({
+    enabled,
     queryKey: queryKeys.memories.all,
     queryFn: () => apiFetch<MemoryItem[]>(endpoints.memories.list()),
     staleTime: 2 * 60 * 1000, // 2 minutes

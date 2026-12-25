@@ -188,7 +188,9 @@ export function YouTubePlayerView({
   url,
   title,
   content,
+  timestamp,
 }: {
+  timestamp?: string;
   url: string;
   title: string;
   content?: string | null;
@@ -208,7 +210,8 @@ export function YouTubePlayerView({
   const fade = useScrollFade();
 
   const [isPlaying, setIsPlaying] = React.useState(false);
-  const [currentTime, setCurrentTime] = React.useState(0);
+  const start = timestamp ? parseTimeStringToSeconds(timestamp) : 0;
+  const [currentTime, setCurrentTime] = React.useState(start);
   const [apiReady, setApiReady] = React.useState(false);
   const [fallbackSeekSeconds, setFallbackSeekSeconds] = React.useState<
     number | null
@@ -248,6 +251,7 @@ export function YouTubePlayerView({
       new window.YT!.Player(elementId, {
         videoId,
         playerVars: {
+          start,
           autoplay: 0,
           rel: 0,
           modestbranding: 1,
@@ -283,7 +287,7 @@ export function YouTubePlayerView({
         playerRef.current = null;
       }
     };
-  }, [apiReady, videoId, containerId]);
+  }, [apiReady, videoId, containerId, start]);
 
   React.useEffect(() => {
     if (isPlaying && playerRef.current) {
@@ -362,7 +366,7 @@ export function YouTubePlayerView({
                 ? `https://www.youtube.com/embed/${videoId}${
                     fallbackSeekSeconds !== null
                       ? `?start=${Math.floor(fallbackSeekSeconds)}&autoplay=1`
-                      : ""
+                      : "?start=" + start
                   }`
                 : url
             }

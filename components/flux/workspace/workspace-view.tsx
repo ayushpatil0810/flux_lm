@@ -120,6 +120,7 @@ export function WorkspaceView({ workspaceId }: WorkspaceViewProps) {
         {/* Centre — Primary Chat Stage */}
         <main className="relative flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-3xl bg-background-secondary-default">
           <FluxChatView
+            key={workspaceId}
             workspaceId={workspaceId}
             onOpenSettings={() => setSettingsOpen(true)}
             onOpenMemories={() => setMemoriesOpen(true)}
@@ -171,7 +172,6 @@ export function WorkspaceView({ workspaceId }: WorkspaceViewProps) {
                 workspaceId={workspaceId}
                 onExpand={() => setRightOpen(true)}
                 onPreviewArtifact={(id) => {
-                  setRightOpen(true);
                   setPreviewArtifactId(id);
                 }}
               />

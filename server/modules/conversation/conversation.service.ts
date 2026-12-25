@@ -1,3 +1,4 @@
+import { createId } from "@paralleldrive/cuid2";
 import { ApiError } from "@/server/utils/api-error";
 import { ConversationRepository } from "./conversation.repository";
 import {
@@ -108,27 +109,9 @@ export class ConversationService {
     // Verify existence & ownership
     await ConversationService.getConversationById(conversationId, userId);
 
-    const result = await ConversationService._insertMessage(
-      conversationId,
-      input,
-    );
-    const { messageCount: _, ...message } = result;
-    return message;
-  }
-
-  /**
-   * Internal helper to insert a message without redundant workspace checks.
-   */
-  private static async _insertMessage(
-    conversationId: string,
-    input: AddMessageInput,
-  ) {
-    return await ConversationRepository.addMessage({
-      conversationId,
-      role: input.role,
-      content: input.content,
-      citations: input.citations,
-    });
+    const { id, role, content, citations, createdAt } =
+      await ConversationRepository.addMessage({ ...input, conversationId });
+    return { id, conversationId, role, content, citations, createdAt };
   }
 
   /**
@@ -179,7 +162,9 @@ export class ConversationService {
 
     const turn = input.resumeRunId
       ? await ConversationRepository.findMessage(conversation.id, input.resumeRunId, "USER")
-      : await ConversationService._insertMessage(conversation.id, {
+      : await ConversationRepository.addMessage({
+          conversationId: conversation.id,
+          id: input.sourceIds ? "focus-" + createId() : undefined,
           role: "USER",
           content: userText!,
         });
@@ -199,6 +184,7 @@ export class ConversationService {
       summary: conversation.summary,
       model,
       webSearch: input.webSearch === true,
+      sourceIds: input.sourceIds,
       resume,
       signal,
       events,

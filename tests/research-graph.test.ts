@@ -425,3 +425,36 @@ describe("research graph", () => {
     await expect(timed).rejects.toThrow();
   });
 });
+
+describe("focused research", () => {
+  test("forces retrieval and rejects unrelated results even for a direct plan", async () => {
+    const graph = createResearchGraph(deps({
+      readySourceIds: new Set(["baseline"]),
+      webAvailable: false,
+      plan: async () => ({ route: "direct", objective: "Explain", tasks: [] }),
+      retrieve: async () => [chunk("final", secondText), chunk("baseline", firstText)],
+    }));
+    const result = await graph.invoke({ ...initial, sourceIds: ["baseline"] });
+    expect(result.evidence.map((item) => item.sourceId)).toEqual(["baseline"]);
+    expect(result.answer?.ids).toEqual(["1"]);
+  });
+
+  test("withholds an answer when all citation labels are fabricated", async () => {
+    const graph = createResearchGraph(deps({
+      async *answer() { yield "Unsupported claim [99]."; },
+    }));
+    const result = await graph.invoke({ ...initial, sourceIds: ["baseline"] });
+    expect(result.answer?.text).toContain("couldn't verify");
+    expect(result.answer?.ids).toEqual([]);
+  });
+
+  test("opens the transcript near the evidence and prefers the verified quote", () => {
+    const evidence = { ...chunk("video", "[01:12:18] " + firstText), sourceType: "YOUTUBE", id: "1" };
+    const citations = citationsForAnswer([evidence], ["1", "99"], {
+      ...emptyAssessment,
+      findings: [{ claim: "20 tonnes", support: [{ id: "1", quote: firstText }] }],
+    });
+    expect(citations).toHaveLength(1);
+    expect(citations[0]).toMatchObject({ timestamp: "01:12:18", excerpt: firstText });
+  });
+});

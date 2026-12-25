@@ -11,7 +11,14 @@ import {
   RiStopFill,
 } from "@remixicon/react";
 
-import type { ChatModel } from "@/lib/api";
+import { Button } from "@/components/base/buttons/button";
+import { Checkbox } from "@/components/base/checkbox/checkbox";
+import { Popover, PopoverTrigger } from "@/components/base/popover/popover";
+import {
+  ScrollFade,
+  useScrollFade,
+} from "@/components/foundations/scroll-fade/scroll-fade";
+import type { ChatModel, Source } from "@/lib/api";
 import { CHAT_MODELS } from "@/lib/constants";
 import {
   Dropdown,
@@ -37,8 +44,9 @@ export interface FluxComposerProps {
   onModelChange: (model: ChatModel) => void;
   webSearch: boolean;
   onWebSearchChange: (enabled: boolean) => void;
-  sourceCount: number;
-  messageCount: number;
+  sources: Source[];
+  sourceIds?: string[];
+  onSelectSources: (ids?: string[]) => void;
   className?: string;
 }
 
@@ -51,10 +59,12 @@ export function FluxComposer({
   onModelChange,
   webSearch,
   onWebSearchChange,
-  sourceCount,
-  messageCount,
+  sources,
+  sourceIds,
+  onSelectSources,
   className,
 }: FluxComposerProps) {
+  const fade = useScrollFade();
   const [value, setValue] = React.useState("");
   const [multiline, setMultiline] = React.useState(false);
   const [modelOpen, setModelOpen] = React.useState(false);
@@ -100,13 +110,14 @@ export function FluxComposer({
 
   return (
     <div className={cx("flex w-full flex-col gap-2.5", className)}>
-      {/* Pure 3-control chat-starter pill: [+] [Input] [Send/Stop] */}
       <ComposerLoader active={isStreaming} radius={multiline ? 26 : undefined}>
         <form
           onSubmit={handleSubmit}
           className={cx(
             "flex min-h-[52px] w-full gap-2.5 p-2 transition-[border-radius] duration-150",
-            multiline ? "items-end rounded-[26px]" : "items-center rounded-full",
+            multiline
+              ? "items-end rounded-[26px]"
+              : "items-center rounded-full",
             isStreaming
               ? "bg-transparent"
               : "bg-background-primary-default shadow-xs",
@@ -117,7 +128,7 @@ export function FluxComposer({
             onClick={onOpenImportSource}
             aria-label="Add source"
             title="Add source"
-            className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-ai-chat-composer-add-background text-foreground-icon-primary transition-colors duration-150 ease hover:bg-ai-chat-composer-add-hover-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring"
+            className="bg-ai-chat-composer-add-background text-foreground-icon-primary ease hover:bg-ai-chat-composer-add-hover-background focus-visible:ring-border-focus-ring flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors duration-150 focus-visible:ring-2 focus-visible:outline-none"
           >
             <RiAddLine className="size-5" aria-hidden />
           </button>
@@ -133,11 +144,11 @@ export function FluxComposer({
             onChange={(event) => setValue(event.target.value)}
             onKeyDown={handleKeyDown}
             placeholder={
-              sourceCount === 0
+              sources.length === 0
                 ? "Add a source or ask anything"
-                : "Ask anything about your sources"
+                : "Ask about your sources"
             }
-            className="max-h-[120px] min-h-5 min-w-0 flex-1 resize-none bg-transparent py-1.5 text-body-regular leading-5 text-text-primary caret-text-primary outline-none placeholder:text-text-tertiary"
+            className="text-body-regular text-text-primary caret-text-primary placeholder:text-text-tertiary max-h-[120px] min-h-5 min-w-0 flex-1 resize-none bg-transparent py-1.5 leading-5 outline-none"
           />
 
           <div className="flex shrink-0 items-center ps-1">
@@ -146,7 +157,7 @@ export function FluxComposer({
                 type="button"
                 onClick={onStop}
                 aria-label="Stop generating"
-                className="flex size-9 cursor-pointer items-center justify-center rounded-full bg-background-secondary-default text-foreground-icon-secondary transition-colors hover:bg-background-secondary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring"
+                className="bg-background-secondary-default text-foreground-icon-secondary hover:bg-background-secondary-hover focus-visible:ring-border-focus-ring flex size-9 cursor-pointer items-center justify-center rounded-full transition-colors focus-visible:ring-2 focus-visible:outline-none"
               >
                 <RiStopFill className="size-5" aria-hidden />
               </button>
@@ -155,7 +166,7 @@ export function FluxComposer({
                 type="submit"
                 aria-label="Send message"
                 disabled={!canSend}
-                className="flex size-9 cursor-pointer items-center justify-center rounded-full bg-button-primary text-white transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring disabled:cursor-not-allowed disabled:opacity-40"
+                className="bg-button-primary focus-visible:ring-border-focus-ring flex size-9 cursor-pointer items-center justify-center rounded-full text-white transition-opacity focus-visible:ring-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <RiArrowUpLine className="size-5" aria-hidden />
               </button>
@@ -164,21 +175,20 @@ export function FluxComposer({
         </form>
       </ComposerLoader>
 
-      {/* Quiet 26px Status + Mode Row beneath pill */}
       <div className="flex h-[26px] w-full items-center justify-between px-1">
         <div className="flex min-w-0 items-center gap-3">
           <Dropdown isOpen={modelOpen} onOpenChange={setModelOpen}>
             <DropdownTrigger
               aria-label={`Model: ${MODEL_LABELS[model]}`}
-              className="flex h-6 cursor-pointer items-center gap-1 rounded-md px-1 text-body-2-medium text-text-secondary transition-colors hover:bg-background-secondary-hover hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring"
+              className="text-body-2-medium text-text-secondary hover:bg-background-secondary-hover hover:text-text-primary focus-visible:ring-border-focus-ring flex h-6 cursor-pointer items-center gap-1 rounded-md px-1 transition-colors focus-visible:ring-2 focus-visible:outline-none"
             >
               <RiSparklingLine
-                className="size-3.5 shrink-0 text-foreground-icon-secondary"
+                className="text-foreground-icon-secondary size-3.5 shrink-0"
                 aria-hidden
               />
               <span className="truncate">{MODEL_LABELS[model]}</span>
               <ChevronDownSmall
-                className="size-3.5 shrink-0 text-foreground-icon-tertiary"
+                className="text-foreground-icon-tertiary size-3.5 shrink-0"
                 aria-hidden
               />
             </DropdownTrigger>
@@ -201,7 +211,7 @@ export function FluxComposer({
                     }}
                   >
                     <RiSparklingLine
-                      className="size-4 shrink-0 text-foreground-icon-secondary"
+                      className="text-foreground-icon-secondary size-4 shrink-0"
                       aria-hidden
                     />
                     <span className="min-w-0 flex-1 truncate">
@@ -209,7 +219,7 @@ export function FluxComposer({
                     </span>
                     {selected ? (
                       <RiCheckLine
-                        className="size-4 shrink-0 text-accent-600"
+                        className="text-accent-600 size-4 shrink-0"
                         aria-hidden
                       />
                     ) : null}
@@ -219,44 +229,98 @@ export function FluxComposer({
             </DropdownPopover>
           </Dropdown>
 
-          <button
-            type="button"
-            onClick={() => onWebSearchChange(!webSearch)}
-            aria-pressed={webSearch}
-            className={cx(
-              "flex h-6 cursor-pointer items-center gap-1 rounded-md px-1.5 text-body-2-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring",
-              webSearch
-                ? "text-accent-600"
-                : "text-text-secondary hover:bg-background-secondary-hover hover:text-text-primary",
-            )}
-          >
-            <RiGlobalLine
+          {!sourceIds && (
+            <button
+              type="button"
+              aria-label="Web search"
+              onClick={() => onWebSearchChange(!webSearch)}
+              aria-pressed={webSearch}
               className={cx(
-                "size-3.5 shrink-0",
-                webSearch ? "text-accent-600" : "text-foreground-icon-secondary",
+                "text-body-2-medium focus-visible:ring-border-focus-ring flex h-6 cursor-pointer items-center gap-1 rounded-md px-1.5 transition-colors focus-visible:ring-2 focus-visible:outline-none",
+                webSearch
+                  ? "text-accent-600"
+                  : "text-text-secondary hover:bg-background-secondary-hover hover:text-text-primary",
               )}
-              aria-hidden
-            />
-            <span>{webSearch ? "Web search on" : "Web search"}</span>
-          </button>
+            >
+              <RiGlobalLine
+                className={cx(
+                  "size-3.5 shrink-0",
+                  webSearch
+                    ? "text-accent-600"
+                    : "text-foreground-icon-secondary",
+                )}
+                aria-hidden
+              />
+              <span className="hidden sm:inline">Web search</span>
+            </button>
+          )}
         </div>
 
-        <div className="flex shrink-0 items-center gap-3 text-body-2-medium text-text-secondary">
-          <span className="hidden items-center gap-1 sm:flex">
-            <RiBookOpenLine
-              className="size-3.5 shrink-0 text-foreground-icon-secondary"
-              aria-hidden
-            />
-            <span>
-              {sourceCount === 0
-                ? "No sources"
-                : `${sourceCount} ${sourceCount === 1 ? "source" : "sources"}`}
-            </span>
-          </span>
-          <span className="whitespace-nowrap text-text-tertiary">
-            {messageCount === 0 ? "New chat" : `${messageCount} messages`}
-          </span>
-        </div>
+        {(sources.length > 0 || sourceIds) && (
+          <PopoverTrigger onOpenChange={() => fade.reset()}>
+            <Button
+              variant="ghost"
+              size="xs"
+              leadingIcon={RiBookOpenLine}
+              aria-label="Choose chat sources"
+              className={cx(
+                "shrink-0",
+                sourceIds ? "text-accent-600" : "text-text-secondary",
+              )}
+            >
+              {sourceIds ? sourceIds.length + " selected" : "All sources"}
+              <ChevronDownSmall className="size-3.5" aria-hidden />
+            </Button>
+            <Popover
+              placement="top end"
+              aria-label="Chat sources"
+              className="w-72 max-w-[90vw]"
+            >
+              <div className="flex items-center justify-between gap-2 pb-1">
+                <span className="text-body-medium text-text-primary">
+                  Focus on sources
+                </span>
+                <Button
+                  size="xs"
+                  variant="ghost"
+                  onClick={() => onSelectSources()}
+                >
+                  Reset
+                </Button>
+              </div>
+              <p className="text-caption-1-regular text-text-secondary pb-2">
+                Choose what to cite. While focused, Flux skips web search and
+                memory.
+              </p>
+              <div className="border-separator-border relative border-t">
+                <div
+                  className="flex max-h-56 flex-col gap-1 overflow-y-auto pt-1"
+                  onScroll={fade.onScroll}
+                >
+                  {sources.map(({ id, title }) => (
+                    <Checkbox
+                      key={id}
+                      size="sm"
+                      className="hover:bg-background-secondary-hover rounded-md p-1"
+                      isSelected={sourceIds?.includes(id) ?? false}
+                      onChange={(checked) => {
+                        const next = checked
+                          ? [...(sourceIds ?? []), id]
+                          : sourceIds?.filter((key) => key !== id);
+                        onSelectSources(next?.length ? next : undefined);
+                      }}
+                    >
+                      <span className="block max-w-52 truncate" title={title}>
+                        {title}
+                      </span>
+                    </Checkbox>
+                  ))}
+                </div>
+                <ScrollFade progress={fade.progress} />
+              </div>
+            </Popover>
+          </PopoverTrigger>
+        )}
       </div>
     </div>
   );

@@ -145,7 +145,10 @@ export function publicSourceUrl(value: string | undefined) {
 export function citationsForAnswer(
   evidence: Evidence[],
   ids: string[],
+  assessment?: Assessment | null,
 ): CitationMetadata[] {
+  const quotes = [...(assessment?.findings ?? []), ...(assessment?.conflicts ?? [])]
+    .flatMap((finding) => finding.support);
   const byId = new Map(evidence.map((item) => [item.id, item]));
   return [...new Set(ids)].flatMap((id) => {
     const item = byId.get(id);
@@ -161,8 +164,13 @@ export function citationsForAnswer(
       url,
       text,
     } = item;
+    const quote = quotes.find((support) => support.id === id)?.quote;
+    const timestamp = sourceType === "YOUTUBE"
+      ? text.match(/\[(\d{1,2}:\d{2}(?::\d{2})?)\]/)?.[1]
+      : undefined;
     return [
       {
+        timestamp,
         label: id,
         sourceId,
         sourceTitle,
@@ -172,7 +180,7 @@ export function citationsForAnswer(
         page,
         score,
         url,
-        excerpt: text.slice(0, 280),
+        excerpt: quote ?? text.slice(0, 280),
       },
     ];
   });

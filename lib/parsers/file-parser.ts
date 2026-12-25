@@ -27,6 +27,7 @@ export interface ParsedFileResult {
   text: string;
   /** Number of pages/sheets extracted, if known. */
   sectionCount?: number;
+  pages?: string[];
   /** Structured sheets for Excel files */
   sheets?: ExcelSheetData[];
   /** Structured slide data for PPTX files */
@@ -57,7 +58,7 @@ export function extensionToSourceType(
 /**
  * MIME types accepted for file uploads (used by the API controller validation).
  */
-const ACCEPTED_FILE_TYPES: Record<SupportedFileExtension, string> = {
+export const ACCEPTED_FILE_TYPES: Record<SupportedFileExtension, string> = {
   pdf: "application/pdf",
   txt: "text/plain",
   md: "text/markdown",
@@ -278,11 +279,21 @@ export async function parseFile(
   buffer: Buffer,
   extension: string,
 ): Promise<ParsedFileResult> {
+  if (extension === "pdf" && !buffer.subarray(0, 5).equals(Buffer.from("%PDF-"))) {
+    throw new Error("Invalid PDF header");
+  }
+  if (["docx", "pptx", "xlsx"].includes(extension) && buffer.readUInt32LE(0) !== 0x04034b50) {
+    throw new Error("Invalid Office document");
+  }
+  if (["txt", "md"].includes(extension) && buffer.includes(0)) {
+    throw new Error("Expected a text file");
+  }
   switch (extension) {
     case "pdf": {
       const pdfResult = await parsePdf(buffer);
       return {
         text: pdfResult.text,
+        pages: pdfResult.pages,
         sectionCount: pdfResult.totalPages,
       };
     }

@@ -68,6 +68,7 @@ export const ResearchState = new StateSchema({
   question: z.string().min(1).max(8000),
   model: z.enum(CHAT_MODELS),
   webSearch: z.boolean(),
+  sourceIds: z.array(z.string()).optional(),
   plan: planSchema.nullable().default(null),
   pending: z.array(taskSchema).default(() => []),
   attempted: z.array(z.string()).default(() => []),

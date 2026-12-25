@@ -1,6 +1,6 @@
 import { db } from "@/server/db";
 import { source } from "@/server/db/schema";
-import { and, desc, eq, ilike, inArray } from "drizzle-orm";
+import { and, desc, eq, ilike, inArray, sql } from "drizzle-orm";
 import {
   CreateSourceInput,
   ListSourcesQuery,
@@ -46,10 +46,10 @@ export class SourceRepository {
         workspaceId: source.workspaceId,
         type: source.type,
         title: source.title,
-        content: source.content,
+        content: sql<null>`null`,
         url: source.url,
         status: source.status,
-        metadata: source.metadata,
+        metadata: sql`${source.metadata} - ARRAY['pages','slides','sheets','docxHtml']`,
         createdAt: source.createdAt,
         updatedAt: source.updatedAt,
       })
@@ -81,7 +81,14 @@ export class SourceRepository {
     return db
       .select()
       .from(source)
-      .where(and(...conditions));
+      .where(and(...conditions))
+      .orderBy(source.id);
+  }
+
+  static async ownedIds(workspaceId: string, ids: string[]) {
+    const rows = await db.select({ id: source.id }).from(source)
+      .where(and(eq(source.workspaceId, workspaceId), inArray(source.id, ids)));
+    return rows.map((row) => row.id);
   }
 
   static async listReadyIdentities(workspaceId: string) {

@@ -28,13 +28,14 @@ const providerOptions = {
 export function researchProviders(input: {
   workspaceId: string;
   userId: string;
+  sourceIds?: string[];
   sources: { id: string; title: string }[];
   history: ModelMessage[];
   summary: string | null;
 }): ResearchDependencies {
   const sources = env.PINECONE_API_KEY ? input.sources : [];
   const readySourceIds = new Set(sources.map((source) => source.id));
-  const webAvailable = Boolean(env.FIRECRAWL_API_KEY);
+  const webAvailable = !input.sourceIds && Boolean(env.FIRECRAWL_API_KEY);
   const summary = input.summary?.slice(0, 2500);
   const sourceInventory = sources
     .slice(0, 80)
@@ -85,7 +86,7 @@ export function researchProviders(input: {
         const chunks = await retrieveWorkspaceContextAdvanced(
           input.workspaceId,
           task.query,
-          task.sourceIds.length ? task.sourceIds : undefined,
+          task.sourceIds.length ? task.sourceIds : input.sourceIds,
           signal,
         );
         return chunks.map((chunk) => ({ ...chunk, kind: "workspace" }));
@@ -153,7 +154,7 @@ export function researchProviders(input: {
     async *answer(state, evidence, signal) {
       const conversational = isConversational(state.question);
       const memories =
-        conversational || !env.MEM0_API_KEY
+        input.sourceIds || conversational || !env.MEM0_API_KEY
           ? []
           : await withinBudget(signal, 1800, () =>
               searchUserMemories(
@@ -186,7 +187,9 @@ export function researchProviders(input: {
           dataPolicy,
           "For workspace and web claims, use only the supplied evidence and verified findings. Cite the matching labels inline, for example [1] or [W1]. Cite only supporting excerpts. Do not invent links or citation labels.",
           "Clearly state gaps, conflicts, and search limitations when they affect the answer. Mark any interpretations as such. If the question needs workspace or current information and evidence is insufficient, say what could not be verified.",
-          "For ordinary conversation or general knowledge that requires no research, answer normally and omit citations.",
+          input.sourceIds
+            ? "Use only the selected evidence. Every factual claim needs an inline citation. If the evidence is insufficient, say so."
+            : "For ordinary conversation or general knowledge that requires no research, answer normally and omit citations.",
         ].join("\n"),
         prompt: JSON.stringify({
           question: state.question,

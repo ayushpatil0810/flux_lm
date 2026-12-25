@@ -10,7 +10,7 @@ export const createArtifactSchema = z.object({
     "REPORT",
   ]),
   title: z.string().optional(),
-  sourceIds: z.array(z.string()).optional(),
+  sourceIds: z.array(z.string().min(1)).min(1).max(100).optional(),
 });
 
 export type CreateArtifactInput = z.infer<typeof createArtifactSchema>;

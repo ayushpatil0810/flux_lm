@@ -1,3 +1,7 @@
+// Leave room for multipart headers under the Vercel request limit.
+export const UPLOAD_PART_BYTES = 4 * 1024 * 1024;
+export const MAX_FILE_BYTES = 50 * 1024 * 1024;
+
 /** Default chat model when the client or workspace does not specify one. */
 export const CHAT_MODEL = "gpt-5.4-mini";
 

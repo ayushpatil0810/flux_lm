@@ -1,7 +1,7 @@
 import { logger } from "@/lib/logger";
-import { SourceRepository } from "@/server/modules/source/source.repository";
+import { removeParts } from "@/server/modules/source/upload-parts";
+import { INDEX_BATCH_SIZE } from "@/server/modules/source/source-chunk.repository";
 import { SourceService } from "@/server/modules/source/source.service";
-import { ApiError } from "@/server/utils/api-error";
 import { ConversationService } from "@/server/modules/conversation/conversation.service";
 import { inngest } from "./client";
 import { INNGEST_EVENTS } from "./events";
@@ -16,6 +16,10 @@ const processSourceFunction = inngest.createFunction(
   {
     id: "process-source",
     retries: 3,
+    idempotency: "event.data.sourceId",
+    onFailure: async ({ event, error }) => {
+      await SourceService.markSourceFailed(event.data.event.data.sourceId, error);
+    },
     triggers: [{ event: INNGEST_EVENTS.SOURCE_CREATED }],
   },
   async ({ event, step }) => {
@@ -24,43 +28,16 @@ const processSourceFunction = inngest.createFunction(
       workspaceId?: string;
     };
 
-    await step.run("mark-processing", () =>
-      SourceService.markSourceProcessing(sourceId),
-    );
-
-    try {
-      const extracted = await step.run("extract-content", () =>
-        SourceService.extractSourceContent(sourceId),
-      );
-
-      const chunks = await step.run("chunk-content", () =>
-        SourceService.chunkSourceContent(
-          sourceId,
-          extracted.text,
-          extracted.pages,
-        ),
-      );
-
-      const result = await step.run("embed-and-index", async () => {
-        await SourceService.embedAndIndexSource(extracted.source, chunks);
-
-        return { chunkCount: chunks.length };
-      });
-
-      return { sourceId, status: "READY", ...result };
-    } catch (error) {
-      await step.run("mark-failed", async () => {
-        const source = await SourceRepository.findById(sourceId);
-        if (source) {
-          await SourceService.markSourceFailed(
-            sourceId,
-            error,
-            source.metadata,
-          );
-        }
-      });
-      throw error;
+    // Keep document text and embeddings out of durable step results.
+    const source = await step.run("prepare", async () => {
+      await SourceService.markSourceProcessing(sourceId);
+      return SourceService.prepareChunks(sourceId);
+    });
+    for (let offset = 0; offset < source.count; offset += INDEX_BATCH_SIZE) {
+      await step.run("index-" + offset, () => SourceService.indexBatch(source, offset));
     }
+    await step.run("finish", () => SourceService.markReady(sourceId, source.count));
+    return { sourceId, chunkCount: source.count };
   },
 );
 
@@ -113,9 +90,19 @@ const summarizeConversationFunction = inngest.createFunction(
   },
 );
 
+// A delayed sweep also covers closed tabs and interrupted uploads.
+const expireUpload = inngest.createFunction(
+  { id: "expire-upload", triggers: [{ event: INNGEST_EVENTS.UPLOAD_STARTED }] },
+  async ({ event, step }) => {
+    await step.sleep("retention", "1h");
+    await step.run("remove-parts", () => removeParts(event.data.prefix));
+  },
+);
+
 /** Array of all Inngest functions registered with the serve endpoint. */
 export const functions = [
   processSourceFunction,
+  expireUpload,
   generateArtifactFunction,
   summarizeConversationFunction,
 ];

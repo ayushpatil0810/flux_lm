@@ -34,23 +34,10 @@ import {
 } from "@/components/flux/chat/flux-message-list";
 
 const SUGGESTED_PROMPTS = [
-  {
-    label: "Summarize key takeaways",
-    prompt: "Summarize the key takeaways from the connected sources.",
-  },
-  {
-    label: "Extract main insights",
-    prompt: "What are the main insights across all documents?",
-  },
-  {
-    label: "Find user feedback",
-    prompt: "Find mentions of user feedback and requests.",
-  },
-  {
-    label: "List action items",
-    prompt: "Extract key action items and next steps.",
-  },
-] as const;
+  "Summarize the main findings.",
+  "Where do the sources disagree?",
+  "Which claims need more evidence?",
+];
 
 export interface FluxChatViewProps {
   workspaceId: string;
@@ -72,7 +59,9 @@ export function FluxChatView({
     useConversations(workspaceId);
   const { data: sources } = useSources(workspaceId);
 
-  const noSources = sources !== undefined && sources.length === 0;
+  const ready = sources?.filter((source) => source.status === "READY") ?? [];
+  const [sourceIds, setSourceIds] = React.useState<string[]>();
+  const noSources = ready.length === 0;
 
   const [selectedConversationId, setSelectedConversationId] = React.useState<
     string | undefined
@@ -94,20 +83,8 @@ export function FluxChatView({
   const abortRef = React.useRef<AbortController | null>(null);
   const [openedAt] = React.useState(Date.now);
 
-  const hasEverStreamedRef = React.useRef(false);
-  const lastStreamRef = React.useRef<StreamState | null>(null);
-
   const effectiveModel: ChatModel =
     model ?? (CHAT_MODELS.find((m) => m === workspace?.defaultModel) ?? CHAT_MODEL);
-
-  React.useEffect(() => {
-    setSelectedConversationId(undefined);
-    setStream(null);
-    setStreamError(null);
-    setScrolledUnder(false);
-    lastStreamRef.current = null;
-    hasEverStreamedRef.current = false;
-  }, [workspaceId]);
 
   React.useEffect(() => {
     return () => {
@@ -123,15 +100,13 @@ export function FluxChatView({
     const content = text.trim();
     if (!content || stream || abortRef.current) return;
 
-    hasEverStreamedRef.current = true;
     setStreamError(null);
-    const newStream: StreamState = {
+    let current: StreamState = {
       userText: content,
       assistantText: "",
       isStreaming: true,
     };
-    setStream(newStream);
-    lastStreamRef.current = newStream;
+    setStream(current);
 
     const controller = new AbortController();
     abortRef.current = controller;
@@ -145,26 +120,20 @@ export function FluxChatView({
             resumeRunId: resume?.runId,
             messages: [{ role: "user", parts: [{ type: "text", text: content }] }],
             model: effectiveModel,
-            webSearch,
+            webSearch: !sourceIds && webSearch,
+            sourceIds,
           },
           {
             signal: controller.signal,
             onProgress(stage) {
-              const current = lastStreamRef.current;
-              if (!current || abortRef.current !== controller) return;
-              const updated = { ...current, stage };
-              lastStreamRef.current = updated;
-              setStream(updated);
+              if (abortRef.current !== controller) return;
+              current = { ...current, stage };
+              setStream(current);
             },
             onChunk(chunk) {
-              const current = lastStreamRef.current;
-              if (!current || abortRef.current !== controller) return;
-              const updated = {
-                ...current,
-                assistantText: current.assistantText + chunk,
-              };
-              lastStreamRef.current = updated;
-              setStream(updated);
+              if (abortRef.current !== controller) return;
+              current = { ...current, assistantText: current.assistantText + chunk };
+              setStream(current);
             },
           },
         );
@@ -172,7 +141,7 @@ export function FluxChatView({
       if (abortRef.current !== controller) return;
       const targetId =
         returnedId ?? resume?.conversationId ?? activeConversationId;
-      const assistantText = lastStreamRef.current?.assistantText ?? "";
+      const { assistantText } = current;
       if (targetId) {
         setSelectedConversationId(targetId);
       }
@@ -229,7 +198,6 @@ export function FluxChatView({
 
       if (abortRef.current === controller) {
         setStream(null);
-        lastStreamRef.current = null;
       }
     } catch (error) {
       if (abortRef.current !== controller) return;
@@ -255,12 +223,10 @@ export function FluxChatView({
             queryKey: queryKeys.conversations.messages(returnedId),
           });
         }
-        lastStreamRef.current = null;
         setStream(null);
         return;
       }
 
-      lastStreamRef.current = null;
       setStream(null);
       const message = getErrorMessage(error);
       setStreamError({
@@ -289,13 +255,7 @@ export function FluxChatView({
       ? lastMessage
       : null;
 
-  const showConversation = Boolean(
-    hasEverStreamedRef.current ||
-      activeConversationId ||
-      stream ||
-      streamError ||
-      lastStreamRef.current,
-  );
+  const showConversation = Boolean(activeConversationId || stream || streamError);
 
   function copyTranscript() {
     if (messages.length === 0) return;
@@ -335,8 +295,7 @@ export function FluxChatView({
           {showConversation ? (
             activeConversationId &&
             messagesQuery.isPending &&
-            !stream &&
-            !lastStreamRef.current ? (
+            !stream ? (
               <div className="flex min-h-0 flex-1 items-center justify-center pt-12">
                 <LoadingState label="Loading conversation" />
               </div>
@@ -351,10 +310,7 @@ export function FluxChatView({
             ) : (
               <FluxMessageList
                 messages={messages}
-                stream={
-                  stream ??
-                  (messagesQuery.isPending ? lastStreamRef.current : null)
-                }
+                stream={stream}
                 streamError={streamError}
                 onRetry={() => {
                   if (streamError) {
@@ -370,9 +326,10 @@ export function FluxChatView({
                         })
                     : undefined
                 }
-                onOpenSource={(sourceId) => {
-                  const src = sources?.find((s) => s.id === sourceId);
-                  if (src) setPreviewSource(src);
+                onOpenSource={(citation) => {
+                  const src = sources?.find((s) => s.id === citation.sourceId);
+                  if (!src) return toast.error("This source is no longer available");
+                  setPreviewSource(src, citation);
                 }}
                 onScrolledUnderChange={setScrolledUnder}
               />
@@ -387,12 +344,12 @@ export function FluxChatView({
               <div className="mx-auto flex min-h-full w-full max-w-xl flex-col items-center justify-center gap-5 pt-[68px] pb-6 text-center">
                 <div className="flex flex-col gap-1.5">
                   <h1 className="text-title-2-medium text-balance text-text-primary sm:text-title-1-medium">
-                    What can I help with?
+                    What do you want to find out?
                   </h1>
                   <p className="text-body-regular text-text-secondary">
                     {noSources
-                      ? "Add sources on the left, or start asking directly."
-                      : `Answers are grounded in ${sources?.length ?? 0} workspace ${(sources?.length ?? 0) === 1 ? "source" : "sources"}.`}
+                      ? "Ask a question or add material to research."
+                      : sourceIds ? "Answers will use only the sources you selected." : "Ask about your sources or start with a question below."}
                   </p>
                 </div>
 
@@ -406,18 +363,18 @@ export function FluxChatView({
                     className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-background-primary-default px-4 py-2 text-body-regular text-text-secondary shadow-xs transition-colors hover:bg-background-primary-hover hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring"
                   >
                     <RiAddLine className="size-4" aria-hidden />
-                    <span>Add your first source</span>
+                    <span>Add a source</span>
                   </button>
                 ) : (
                   <div className="flex flex-wrap items-center justify-center gap-2">
                     {SUGGESTED_PROMPTS.map((item) => (
                       <button
-                        key={item.label}
+                        key={item}
                         type="button"
-                        onClick={() => void send(item.prompt)}
+                        onClick={() => void send(item)}
                         className="cursor-pointer rounded-full bg-background-primary-default px-3.5 py-2 text-body-regular text-text-secondary shadow-xs transition-colors hover:bg-background-primary-hover hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring"
                       >
-                        {item.label}
+                        {item}
                       </button>
                     ))}
                   </div>
@@ -439,8 +396,9 @@ export function FluxChatView({
               onModelChange={setModel}
               webSearch={webSearch}
               onWebSearchChange={setWebSearch}
-              sourceCount={sources?.length ?? 0}
-              messageCount={messages.length}
+              sources={ready}
+              sourceIds={sourceIds}
+              onSelectSources={setSourceIds}
             />
           </div>
         </section>

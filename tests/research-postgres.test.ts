@@ -121,6 +121,17 @@ if (testUrl) {
         "INSERT INTO source (id, workspace_id, title, type, status) VALUES ($1, $2, 'Test report', 'PDF', 'READY')",
         [sourceId, workspaceId],
       );
+      const { SourceChunkRepository } = await import("@/server/modules/source/source-chunk.repository");
+      await SourceChunkRepository.replace(sourceId, [
+        { index: 0, content: "Estuary specimen FX-120", metadata: { page: 3 } },
+        { index: 1, content: "Snow measurements" },
+      ]);
+      const hits = await SourceChunkRepository.keywords(workspaceId, "estuary", [sourceId]);
+      expect(hits).toHaveLength(1);
+      expect(hits[0]).toMatchObject({ sourceId, page: 3 });
+      expect(await SourceChunkRepository.keywords(otherWorkspaceId, "estuary")).toHaveLength(0);
+      expect(await SourceChunkRepository.keywords(workspaceId, "estuary", [])).toHaveLength(0);
+
       const { ConversationService } =
         await import("@/server/modules/conversation/conversation.service");
       const signal = new AbortController().signal;
@@ -135,13 +146,14 @@ if (testUrl) {
       const first = await ConversationService.streamWorkspaceChat(
         workspaceId,
         userId,
-        payload,
+        { ...payload, sourceIds: [sourceId] },
         signal,
         true,
       );
       const conversationId = first.headers.get("X-Conversation-Id")!;
       const turnId = first.headers.get("X-Research-Run-Id")!;
-      const retry = { ...payload, conversationId, resumeRunId: turnId };
+      expect(turnId.startsWith("focus-")).toBe(true);
+      const retry = { ...payload, conversationId, resumeRunId: turnId, sourceIds: ["different"] };
 
       expect(await first.text()).toContain("The reply could not finish");
       const checkpointCount = async (id: string) =>

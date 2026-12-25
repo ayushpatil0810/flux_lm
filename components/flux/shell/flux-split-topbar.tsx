@@ -51,7 +51,7 @@ export function FluxSplitTopbar({
       {/* Left Pill: Flush to start edge */}
       <div className="pointer-events-auto shrink-0">
         {backHref ? (
-          <div className="flex h-11 items-center gap-1.5 rounded-e-full border border-s-0 border-border-button-default bg-background-primary-default/85 py-1.5 ps-2.5 pe-4 shadow-xs backdrop-blur-md sm:h-12 sm:gap-2 sm:ps-3 sm:pe-5">
+          <div className="flex h-11 items-center gap-1.5 rounded-e-full border border-s-0 border-border-button-default bg-background-primary-default/85 py-1.5 ps-2 pe-2 shadow-xs backdrop-blur-md sm:h-12 sm:gap-2 sm:ps-3 sm:pe-5">
             {backTooltip ? (
               <TooltipTrigger delay={300}>
                 <Button
@@ -80,7 +80,7 @@ export function FluxSplitTopbar({
             <Link
               href={homeHref}
               aria-label={homeAriaLabel}
-              className="flex items-center gap-2 ps-0.5 text-text-primary transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring rounded-lg"
+              className="hidden items-center gap-2 ps-0.5 sm:flex text-text-primary transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring rounded-lg"
             >
               <FluxLogo className="size-6 shrink-0" />
               <span className="font-mono text-body-medium tracking-tight text-text-primary">
@@ -109,7 +109,7 @@ export function FluxSplitTopbar({
 
       {/* Right Pill: Flush to end edge */}
       <div className="pointer-events-auto shrink-0">
-        <div className="flex h-11 items-center gap-1.5 rounded-s-full border border-e-0 border-border-button-default bg-background-primary-default/85 py-1.5 ps-3.5 pe-4 shadow-xs backdrop-blur-md sm:h-12 sm:gap-2 sm:ps-4 sm:pe-5">
+        <div className="flex h-11 items-center gap-1.5 rounded-s-full border border-e-0 border-border-button-default bg-background-primary-default/85 py-1.5 ps-2 pe-2 shadow-xs backdrop-blur-md sm:h-12 sm:gap-2 sm:ps-4 sm:pe-5">
           {rightActions}
 
           {rightActions && (showThemeToggle || showUserMenu) ? (

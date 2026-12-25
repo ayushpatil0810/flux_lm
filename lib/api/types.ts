@@ -124,6 +124,7 @@ export interface StreamChatRequest {
   messages: ChatRequestMessage[];
   model?: ChatModel;
   webSearch?: boolean;
+  sourceIds?: string[];
 }
 
 /** Payload for POST /api/workspaces. Matches createWorkspaceSchema. */

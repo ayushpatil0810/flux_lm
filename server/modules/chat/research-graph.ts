@@ -94,7 +94,7 @@ export function createResearchGraph(
       } satisfies Plan;
       const canWeb = state.webSearch && deps.webAvailable;
       if (
-        isConversational(state.question) ||
+        (!state.sourceIds && isConversational(state.question)) ||
         (!deps.readySourceIds.size && !canWeb)
       ) {
         return { plan: direct };
@@ -139,6 +139,9 @@ export function createResearchGraph(
         };
       }
 
+      if (state.sourceIds && (plan.route === "direct" || plan.route === "web")) {
+        plan = { ...plan, route: "workspace", tasks: [workspaceTask] };
+      }
       if (plan.route === "direct") return { plan };
       const proposed = plan.tasks.filter(
         (task) => plan.route === "research" || task.kind === plan.route,
@@ -251,12 +254,21 @@ export function createResearchGraph(
         : available;
       const filter = createCitationFilter(evidence);
       const research = state.plan?.route !== "direct";
+      const insufficient = "I couldn't verify an answer in the selected sources.";
+      // Hold focused replies until at least one verified citation survives filtering.
       let text = "";
       const emit = (fragment: string) => {
         if (!fragment) return;
         text += fragment;
-        config.writer?.({ type: "text", text: fragment } satisfies ChatEvent);
+        if (!state.sourceIds) config.writer?.({ type: "text", text: fragment } satisfies ChatEvent);
       };
+      if (state.sourceIds && (!assessment || !evidence.length)) {
+        const message = state.failures.length || !assessment
+          ? "I couldn't check the selected sources. Please try again."
+          : insufficient;
+        config.writer?.({ type: "text", text: message } satisfies ChatEvent);
+        return { answer: { text: message, ids: [] } };
+      }
       for await (const chunk of deps.answer(
         { ...state, assessment },
         evidence,
@@ -266,6 +278,10 @@ export function createResearchGraph(
         emit(research ? filter.write(chunk) : chunk);
       }
       if (research) emit(filter.write("", true));
+      if (state.sourceIds) {
+        if (!filter.ids.size) text = insufficient;
+        config.writer?.({ type: "text", text } satisfies ChatEvent);
+      }
       if (!text.trim()) throw new Error("The model returned no answer");
       return { answer: { text: text.trim(), ids: [...filter.ids] } };
     })

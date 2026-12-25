@@ -28,6 +28,7 @@ export interface CitationMetadata {
   chunkIndex: number;
   page?: number;
   excerpt?: string;
+  timestamp?: string;
   score?: number;
   [key: string]: unknown;
 }
