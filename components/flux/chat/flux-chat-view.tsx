@@ -390,7 +390,7 @@ export function FluxChatView({
             </div>
           )}
 
-          <div className="mx-auto w-full max-w-3xl shrink-0 px-3 pt-1 sm:px-5">
+          <div className="mx-auto w-full max-w-3xl shrink-0 px-3 pt-1 pb-2 sm:px-5">
             <FluxComposer
               isStreaming={stream !== null}
               onSend={(text) => void send(text)}
