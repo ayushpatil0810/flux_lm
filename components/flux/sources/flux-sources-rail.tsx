@@ -38,7 +38,7 @@ export function FluxSourcesRail({
 
       <TooltipTrigger delay={300}>
         <Button
-          variant="secondary"
+          variant="primary"
           size="small"
           iconOnly
           leadingIcon={RiAddLine}

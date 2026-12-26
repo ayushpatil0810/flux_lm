@@ -104,8 +104,9 @@ body {
   color: var(--color-text-primary);
 }
 
-/* Workspace controls share neutral surfaces across light and dark themes. */
-.flux-workspace {
+/* React Aria portals workspace dialogs outside the panel tree. */
+.flux-workspace,
+body:has(.flux-workspace) :is([role="dialog"], [role="alertdialog"]) {
   --color-text-secondary: color-mix(in srgb, var(--color-text-primary) 68%, var(--color-background-secondary-default));
   --color-text-tertiary: color-mix(in srgb, var(--color-text-primary) 57%, var(--color-background-secondary-default));
   --color-foreground-icon-secondary: var(--color-text-secondary);
@@ -115,6 +116,14 @@ body {
   --color-button-ghost-hover: color-mix(in srgb, var(--color-text-primary) 7%, transparent);
   --color-button-ghost-active: color-mix(in srgb, var(--color-text-primary) 12%, transparent);
   --color-button-ghost-disabled: transparent;
+}
+
+.flux-map-controls {
+  --xy-controls-button-background-color: var(--color-background-secondary-default);
+  --xy-controls-button-background-color-hover: var(--color-background-secondary-hover);
+  --xy-controls-button-color: var(--color-text-secondary);
+  --xy-controls-button-color-hover: var(--color-text-primary);
+  --xy-controls-button-border-color: var(--color-separator-border);
 }
 
 @utility hide-scrollbar {

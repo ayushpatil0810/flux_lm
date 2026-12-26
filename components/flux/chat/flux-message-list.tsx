@@ -239,7 +239,7 @@ const TranscriptMessage = React.memo(function TranscriptMessage({
         transition={{ duration: reduceMotion ? 0 : 0.18 }}
         className="flex w-full justify-end"
       >
-        <p className="bg-background-primary-default text-body-regular text-text-primary shadow-card ms-auto flex w-fit max-w-[82%] flex-col rounded-2xl px-3.5 py-2.5 text-start break-words whitespace-pre-wrap sm:max-w-[75%]">
+        <p className="bg-accent-600 text-body-regular text-text-white shadow-card ms-auto flex w-fit max-w-[82%] flex-col rounded-2xl px-3.5 py-2.5 text-start break-words whitespace-pre-wrap sm:max-w-[75%]">
           {content}
         </p>
       </motion.article>

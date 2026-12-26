@@ -8,6 +8,11 @@ export const CHAT_MODEL = "gpt-5.4-mini";
 /** Allowed chat models exposed to the client and workspace settings. */
 export const CHAT_MODELS = ["gpt-5.4-mini", "gpt-5.4-nano"] as const;
 
+export const MODEL_LABELS: Record<(typeof CHAT_MODELS)[number], string> = {
+  "gpt-5.4-mini": "GPT-5.4 mini",
+  "gpt-5.4-nano": "GPT-5.4 nano",
+};
+
 /** OpenAI embedding model used for RAG vector indexing and query embedding. */
 export const EMBEDDING_MODEL = "text-embedding-3-small";
 

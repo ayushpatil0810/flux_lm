@@ -61,16 +61,16 @@ function MindmapNode({
           !isDimmed &&
           "ring-2 ring-border-focus-ring ring-offset-2 ring-offset-background-primary-default",
         isRoot
-          ? "rounded-2xl bg-button-primary px-4 py-2 text-body-2-semibold text-white shadow-sm"
+          ? "rounded-2xl bg-text-primary px-4 py-2 text-body-2-semibold text-background-full shadow-sm"
           : isLevel1
-            ? "rounded-xl border border-border-button-default border-s-2 border-s-accent-500 bg-background-primary-default px-3.5 py-2 text-caption-1-semibold text-text-primary hover:border-border-button-hover"
+            ? "rounded-xl border border-border-button-default border-s-2 border-s-chart-1-active bg-background-primary-default px-3.5 py-2 text-caption-1-semibold text-text-primary hover:border-border-button-hover"
             : "rounded-lg border border-border-button-default bg-background-primary-default px-3 py-1.5 text-caption-1-medium text-text-secondary hover:border-border-button-hover",
       )}
     >
       <Handle
         type="target"
         position={Position.Left}
-        className="!size-2 !border-2 !border-background-primary-default !bg-accent-500 opacity-0 transition-opacity group-hover:opacity-100"
+        className="!size-2 !border-2 !border-background-primary-default !bg-chart-1-active opacity-0 transition-opacity group-hover:opacity-100"
       />
       <span className="max-w-[220px] truncate leading-snug">{data.label}</span>
       {data.childCount && data.childCount > 0 ? (
@@ -78,7 +78,7 @@ function MindmapNode({
           className={cx(
             "flex size-5 shrink-0 items-center justify-center rounded-full font-mono text-caption-1-semibold",
             isRoot
-              ? "bg-background-primary-default/20 text-white"
+              ? "bg-background-full/20 text-background-full"
               : "bg-background-secondary-default text-text-tertiary",
           )}
         >
@@ -88,7 +88,7 @@ function MindmapNode({
       <Handle
         type="source"
         position={Position.Right}
-        className="!size-2 !border-2 !border-background-primary-default !bg-accent-500 opacity-0 transition-opacity group-hover:opacity-100"
+        className="!size-2 !border-2 !border-background-primary-default !bg-chart-1-active opacity-0 transition-opacity group-hover:opacity-100"
       />
     </div>
   );
@@ -195,7 +195,7 @@ function getLayoutedElements(rawNodes: RawNode[], rawEdges: RawEdge[]) {
       animated: false,
       style: {
         stroke: isRootEdge
-          ? "var(--color-accent-500)"
+          ? "var(--color-chart-1-active)"
           : "var(--color-border-button-hover)",
         strokeWidth: isRootEdge ? 2 : 1.5,
         opacity: isRootEdge ? 0.6 : 0.75,
@@ -205,7 +205,7 @@ function getLayoutedElements(rawNodes: RawNode[], rawEdges: RawEdge[]) {
             type: MarkerType.ArrowClosed,
             width: 14,
             height: 14,
-            color: "var(--color-accent-500)",
+            color: "var(--color-chart-1-active)",
           }
         : undefined,
     };
@@ -219,6 +219,7 @@ export function MindmapFlow({
   edges: rawEdges,
   className,
 }: MindmapFlowProps) {
+  const backgroundId = React.useId();
   const layout = React.useMemo(
     () => getLayoutedElements(rawNodes, rawEdges),
     [rawNodes, rawEdges],
@@ -314,14 +315,16 @@ export function MindmapFlow({
         proOptions={{ hideAttribution: true }}
       >
         <Background
-          variant={BackgroundVariant.Lines}
-          gap={32}
-          size={0.5}
-          className="opacity-20"
+          id={backgroundId}
+          variant={BackgroundVariant.Dots}
+          gap={20}
+          size={1}
+          color="var(--color-foreground-icon-tertiary)"
+          className="opacity-30"
         />
         <Controls
           showInteractive={false}
-          className="!rounded-xl !border-border-button-default !bg-background-primary-default !shadow-sm"
+          className="flux-map-controls overflow-hidden rounded-lg border border-border-button-default shadow-sm"
         />
       </ReactFlow>
     </div>

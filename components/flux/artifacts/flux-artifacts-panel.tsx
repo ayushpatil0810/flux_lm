@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import {
-  RiAddLine,
   RiArrowLeftLine,
   RiDeleteBinLine,
   RiExpandDiagonalLine,
@@ -23,6 +22,7 @@ import {
   useDeleteArtifact,
 } from "@/hooks/use-artifacts";
 import { Button } from "@/components/base/buttons/button";
+import { AddArtifactMenu } from "@/components/flux/artifacts/add-artifact-menu";
 import {
   Dropdown,
   DropdownDivider,
@@ -42,6 +42,7 @@ import { ArtifactDetailModal } from "@/components/flux/artifacts/artifact-detail
 import { ArtifactFullscreenModal } from "@/components/flux/artifacts/artifact-fullscreen-modal";
 import {
   ARTIFACT_TYPE_DESCRIPTIONS,
+  ARTIFACT_TYPE_COLOR_CLASSES,
   ARTIFACT_TYPE_ICONS,
   ARTIFACT_TYPE_LABELS,
   ARTIFACT_TYPE_ORDER,
@@ -83,7 +84,6 @@ export function FluxArtifactsPanel({
   } = useWorkspacePreview();
 
   const [activeType, setActiveType] = React.useState<ArtifactType | null>(null);
-  const [createMenuOpen, setCreateMenuOpen] = React.useState(false);
   const [detailTarget, setDetailTarget] =
     React.useState<LearningArtifact | null>(null);
   const [renameTarget, setRenameTarget] =
@@ -310,48 +310,8 @@ export function FluxArtifactsPanel({
         </>
       ) : (
         <>
-          {/* Top action bar matching chat-starter right rail ("+ New chat") */}
           <div className="flex shrink-0 items-center justify-between gap-1">
-            <Dropdown isOpen={createMenuOpen} onOpenChange={setCreateMenuOpen}>
-              <DropdownTrigger
-                aria-label="New artifact"
-                className="flex h-9 min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-xl px-2 text-body-2-medium text-text-primary transition-colors hover:bg-background-secondary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring"
-              >
-                <RiAddLine
-                  className="size-4 shrink-0 text-foreground-icon-secondary"
-                  aria-hidden
-                />
-                <span>New artifact</span>
-              </DropdownTrigger>
-
-              <DropdownPopover
-                aria-label="Create artifact"
-                placement="bottom start"
-                variant="compact"
-                className="w-56"
-              >
-                {ARTIFACT_TYPE_ORDER.map((type) => {
-                  const Icon = ARTIFACT_TYPE_ICONS[type];
-                  return (
-                    <DropdownItem
-                      key={type}
-                      onSelect={() => {
-                        setCreateMenuOpen(false);
-                        setActiveType(type);
-                      }}
-                    >
-                      <Icon
-                        className="size-4 shrink-0 text-foreground-icon-secondary"
-                        aria-hidden
-                      />
-                      <span className="min-w-0 flex-1 truncate">
-                        {ARTIFACT_TYPE_LABELS[type]}
-                      </span>
-                    </DropdownItem>
-                  );
-                })}
-              </DropdownPopover>
-            </Dropdown>
+            <AddArtifactMenu onSelect={setActiveType} />
 
             {onClose ? (
               <TooltipTrigger delay={300}>
@@ -384,9 +344,14 @@ export function FluxArtifactsPanel({
                         size="xs"
                         leadingIcon={Icon}
                         onClick={() => setActiveType(type)}
-                        className="h-9 justify-start gap-1.5 rounded-lg border border-border-button-default px-2 text-caption-1-medium text-text-primary hover:border-border-button-hover"
+                        className={cx(
+                          "h-9 justify-start gap-1.5 rounded-lg border border-border-button-default px-2 text-caption-1-medium hover:border-border-button-hover",
+                          ARTIFACT_TYPE_COLOR_CLASSES[type],
+                        )}
                       >
-                        {type === "TAKEAWAYS" ? "Takeaways" : ARTIFACT_TYPE_LABELS[type]}
+                        <span className="text-text-primary">
+                          {type === "TAKEAWAYS" ? "Takeaways" : ARTIFACT_TYPE_LABELS[type]}
+                        </span>
                       </Button>
                       <Tooltip placement="top">
                         {ARTIFACT_TYPE_DESCRIPTIONS[type]}

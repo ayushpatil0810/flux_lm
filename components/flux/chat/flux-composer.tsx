@@ -19,7 +19,7 @@ import {
   useScrollFade,
 } from "@/components/foundations/scroll-fade/scroll-fade";
 import type { ChatModel, Source } from "@/lib/api";
-import { CHAT_MODELS } from "@/lib/constants";
+import { CHAT_MODELS, MODEL_LABELS } from "@/lib/constants";
 import {
   Dropdown,
   DropdownItem,
@@ -29,11 +29,6 @@ import {
 import { ComposerLoader } from "@/components/application/composer-loader/composer-loader";
 import { ChevronDownSmall } from "@/components/foundations/icons/chevrons";
 import { cx } from "@/utils/cx";
-
-const MODEL_LABELS: Record<ChatModel, string> = {
-  "gpt-5.4-mini": "GPT-5.4 mini",
-  "gpt-5.4-nano": "GPT-5.4 nano",
-};
 
 export interface FluxComposerProps {
   isStreaming: boolean;

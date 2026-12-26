@@ -9,6 +9,7 @@ import {
 } from "@remixicon/react";
 
 import type { ArtifactType } from "@/lib/api";
+import { cx } from "@/utils/cx";
 
 export const ARTIFACT_TYPE_ICONS: Record<
   ArtifactType,
@@ -50,12 +51,12 @@ export const ARTIFACT_TYPE_ORDER: ArtifactType[] = [
 ];
 
 export const ARTIFACT_TYPE_COLOR_CLASSES: Record<ArtifactType, string> = {
-  SUMMARY: "text-accent-600",
-  TAKEAWAYS: "text-chart-4",
-  FLASHCARDS: "text-chart-5",
-  QUIZ: "text-state-success-text",
-  MINDMAP: "text-chart-2",
-  REPORT: "text-chart-1",
+  SUMMARY: "text-chart-4-active",
+  TAKEAWAYS: "text-chart-7-active",
+  FLASHCARDS: "text-chart-5-active",
+  QUIZ: "text-chart-3-active",
+  MINDMAP: "text-chart-1-active",
+  REPORT: "text-chart-8-active",
 };
 
 export function cleanArtifactTitle(title: string): string {
@@ -79,10 +80,7 @@ export function ArtifactTypeIcon({
   const Icon = ARTIFACT_TYPE_ICONS[type];
   return (
     <Icon
-      className={
-        className ??
-        `size-4.5 shrink-0 ${ARTIFACT_TYPE_COLOR_CLASSES[type]}`
-      }
+      className={cx("size-4.5 shrink-0", ARTIFACT_TYPE_COLOR_CLASSES[type], className)}
       aria-hidden
     />
   );

@@ -370,17 +370,13 @@ export function FluxSourcesPanel({
         <>
           {/* Top action bar matching right rail ("+ Add source" + Collapse) */}
           <div className="flex shrink-0 items-center justify-between gap-1">
-            <button
-              type="button"
+            <Button
+              size="small"
+              leadingIcon={RiAddLine}
               onClick={() => setImportDialogOpen(true)}
-              className="flex h-9 min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-xl px-2 text-body-2-medium text-text-primary transition-colors hover:bg-background-secondary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring"
             >
-              <RiAddLine
-                className="size-4 shrink-0 text-foreground-icon-secondary"
-                aria-hidden
-              />
-              <span>Add source</span>
-            </button>
+              Add source
+            </Button>
 
             {onCollapse ? (
               <TooltipTrigger delay={300}>

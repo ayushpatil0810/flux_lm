@@ -1,14 +1,16 @@
 "use client";
 
 import * as React from "react";
-import { RiAddLine, RiSideBarLine, RiSparklingLine } from "@remixicon/react";
+import { RiSideBarLine, RiSparklingLine } from "@remixicon/react";
 
 import type { ArtifactType } from "@/lib/api";
 import { useArtifacts } from "@/hooks/use-artifacts";
 import { Button } from "@/components/base/buttons/button";
 import { Tooltip, TooltipTrigger } from "@/components/base/tooltip/tooltip";
+import { AddArtifactMenu } from "@/components/flux/artifacts/add-artifact-menu";
 import { ArtifactConfigModal } from "@/components/flux/artifacts/artifact-config-modal";
 import {
+  ARTIFACT_TYPE_COLOR_CLASSES,
   ARTIFACT_TYPE_ICONS,
   ARTIFACT_TYPE_LABELS,
   ARTIFACT_TYPE_ORDER,
@@ -44,17 +46,7 @@ export function FluxArtifactsRail({
           <Tooltip placement="left">Expand artifacts (⌘J)</Tooltip>
         </TooltipTrigger>
 
-        <TooltipTrigger delay={300}>
-          <Button
-            variant="secondary"
-            size="small"
-            iconOnly
-            leadingIcon={RiAddLine}
-            aria-label="Create summary"
-            onClick={() => setActiveType("SUMMARY")}
-          />
-          <Tooltip placement="left">Create artifact</Tooltip>
-        </TooltipTrigger>
+        <AddArtifactMenu iconOnly onSelect={setActiveType} />
 
         <div className="my-1 h-px w-6 bg-separator-border" />
 
@@ -70,7 +62,7 @@ export function FluxArtifactsRail({
                   leadingIcon={Icon}
                   aria-label={`Create ${ARTIFACT_TYPE_LABELS[type]}`}
                   onClick={() => setActiveType(type)}
-                  className="text-foreground-icon-secondary hover:text-foreground-icon-primary"
+                  className={ARTIFACT_TYPE_COLOR_CLASSES[type]}
                 />
                 <Tooltip placement="left">
                   Create {ARTIFACT_TYPE_LABELS[type]}

@@ -469,7 +469,7 @@ export function ImportSourceModal({
               className={cx(
                 "group flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed px-4 py-7 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring",
                 isDragOver
-                  ? "border-accent-500 bg-accent-50/40"
+                  ? "border-foreground-icon-secondary bg-background-secondary-hover"
                   : "border-border-button-default bg-background-secondary-default hover:border-border-button-hover hover:bg-background-secondary-hover",
               )}
             >
@@ -478,7 +478,7 @@ export function ImportSourceModal({
               </span>
               <p className="text-body-2-medium text-text-primary">
                 Drop file to upload, or{" "}
-                <span className="text-accent-600">browse</span>
+                <span className="underline underline-offset-2">browse</span>
               </p>
               <p className="mt-0.5 text-caption-1-regular text-text-tertiary">
                 PDF, Word, Excel, PowerPoint, Markdown, or text up to 50 MB
@@ -571,7 +571,7 @@ export function ImportSourceModal({
               leadingIcon={RiStickyNoteLine}
               onClick={() => setNoteOpen(true)}
             >
-              Or paste raw text or Markdown
+              Paste text or Markdown
             </Button>
           </div>
         ) : (
