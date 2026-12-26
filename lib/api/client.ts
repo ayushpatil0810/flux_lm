@@ -46,7 +46,7 @@ interface ApiFailure {
 
 type ApiEnvelope<T> = ApiSuccess<T> | ApiFailure;
 
-export type ApiFetchOptions = Omit<RequestInit, "body"> & {
+type ApiFetchOptions = Omit<RequestInit, "body"> & {
   /** JSON-serializable request body. Sets Content-Type automatically. */
   json?: unknown;
   /** Multipart body (e.g. PDF import). The browser sets the boundary. */

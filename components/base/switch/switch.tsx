@@ -33,10 +33,10 @@ import { cx, sortCx } from "@/utils/cx";
  * ring, optional label via `children`.
  */
 
-export type SwitchSize = "sm" | "md" | "lg";
-export type SwitchShape = "pill" | "rectangle";
+type SwitchSize = "sm" | "md" | "lg";
+type SwitchShape = "pill" | "rectangle";
 
-export const switchSizes = sortCx({
+const switchSizes = sortCx({
   sm: {
     track: "h-4 w-7",
     trackRadius: { pill: "rounded-full", rectangle: "rounded-[3px]" },
@@ -72,7 +72,7 @@ export const switchSizes = sortCx({
   },
 });
 
-export interface SwitchVisualState {
+interface SwitchVisualState {
   isSelected: boolean;
   isDisabled: boolean;
   isFocusVisible: boolean;
@@ -104,7 +104,7 @@ export function SwitchTrack({
           ? cx("bg-linear-to-b from-accent-500 to-accent-600", s.onShadow)
           : "bg-background-tertiary-default",
         state.isDisabled && "opacity-50",
-        state.isFocusVisible && "ring-2 ring-border-focus-ring ring-offset-2",
+        state.isFocusVisible && "ring-2 ring-border-focus-ring ring-offset-2 ring-offset-background-full",
       )}
     >
       {/* Thumb */}
@@ -139,14 +139,14 @@ export function SwitchTrack({
   );
 }
 
-export interface SwitchProps extends Omit<AriaSwitchProps, "children"> {
+interface SwitchProps extends Omit<AriaSwitchProps, "children"> {
   children?: ReactNode;
   size?: SwitchSize;
   shape?: SwitchShape;
   ref?: Ref<HTMLLabelElement>;
 }
 
-export function Switch({ className, children, size = "md", shape = "pill", ref, ...props }: SwitchProps) {
+function Switch({ className, children, size = "md", shape = "pill", ref, ...props }: SwitchProps) {
   return (
     <AriaSwitch
       ref={ref}

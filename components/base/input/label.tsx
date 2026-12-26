@@ -21,7 +21,7 @@ import { cx } from "@/utils/cx";
  * wire up here).
  */
 
-export interface LabelProps extends AriaLabelProps {
+interface LabelProps extends AriaLabelProps {
   children: ReactNode;
   isRequired?: boolean;
   /** Reserved for invalid-aware styling (asterisk color, etc.) once we need it. */

@@ -44,13 +44,13 @@ import { cx, sortCx } from "@/utils/cx";
 
 type TextareaSize = InputSize;
 
-export type TextareaResize = "none" | "vertical";
+type TextareaResize = "none" | "vertical";
 
 /* -------------------------------------------------------------------------- */
 /*  TextareaBase                                                               */
 /* -------------------------------------------------------------------------- */
 
-export interface TextareaBaseProps
+interface TextareaBaseProps
   extends Omit<AriaTextAreaProps, "size" | "className" | "rows"> {
   size?: TextareaSize;
   className?: string;
@@ -108,7 +108,7 @@ const textareaStyles = sortCx({
 /** Fallback line box for `text-body-regular` (14/20) before styles resolve. */
 const FALLBACK_LINE_HEIGHT = 20;
 
-export function TextareaBase({
+function TextareaBase({
   size: sizeProp,
   rows = 3,
   autoResize = false,
@@ -211,7 +211,7 @@ TextareaBase.displayName = "TextareaBase";
 /*  Textarea (composed)                                                        */
 /* -------------------------------------------------------------------------- */
 
-export interface TextareaProps
+interface TextareaProps
   extends Omit<TextFieldProps, "children">,
     Pick<
       TextareaBaseProps,

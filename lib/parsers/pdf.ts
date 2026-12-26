@@ -1,6 +1,6 @@
 import { extractText, getDocumentProxy } from "unpdf";
 
-export interface ParsedPdfResult {
+interface ParsedPdfResult {
   text: string;
   totalPages: number;
   pages: string[];

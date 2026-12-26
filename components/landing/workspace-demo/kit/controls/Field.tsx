@@ -3,7 +3,7 @@ import { Cancel01Icon } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
 import './Field.css'
 
-export interface FieldProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
+interface FieldProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
   label?: ReactNode
   /** The typed value. Drive it with act.type(). */
   value: string

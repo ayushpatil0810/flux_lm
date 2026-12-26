@@ -32,17 +32,17 @@
    * primitives above. Content/data blues (charts, status chips, calendar
    * events, info notifications) deliberately keep referencing blue-*.
    * --------------------------------------------------------------------------*/
-  --color-accent-50:  var(--color-blue-50);
-  --color-accent-100: var(--color-blue-100);
-  --color-accent-200: var(--color-blue-200);
-  --color-accent-300: var(--color-blue-300);
-  --color-accent-400: var(--color-blue-400);
-  --color-accent-500: var(--color-blue-500);
-  --color-accent-600: var(--color-blue-600);
-  --color-accent-700: var(--color-blue-700);
-  --color-accent-800: var(--color-blue-800);
-  --color-accent-900: var(--color-blue-900);
-  --color-accent-950: var(--color-blue-950);
+  --color-accent-50:  oklch(96.8% 0.016 263.31);
+  --color-accent-100: oklch(93.0% 0.036 263.31);
+  --color-accent-200: oklch(86.8% 0.072 263.31);
+  --color-accent-300: oklch(78.8% 0.118 263.31);
+  --color-accent-400: oklch(70.5% 0.165 263.31);
+  --color-accent-500: oklch(63.2% 0.205 263.31);
+  --color-accent-600: #2667ff;
+  --color-accent-700: oklch(48.5% 0.215 263.31);
+  --color-accent-800: oklch(41.5% 0.180 263.31);
+  --color-accent-900: oklch(35.5% 0.138 263.31);
+  --color-accent-950: oklch(26.5% 0.095 263.31);
 
   /* ----- Typography ----------------------------------------------------------
    * Font sizes, weights, line-heights, and tracking all match Tailwind v4
@@ -163,8 +163,8 @@
   --color-foreground-full:               var(--color-white);
   --color-foreground-icon-primary:       var(--color-neutral-950);
   --color-foreground-icon-hover:         var(--color-black);
-  --color-foreground-icon-secondary:     var(--color-neutral-500);
-  --color-foreground-icon-tertiary:      var(--color-neutral-400);
+  --color-foreground-icon-secondary:     var(--color-neutral-600);
+  --color-foreground-icon-tertiary:      var(--color-neutral-500);
   /* The open sidebar tab's icon, on the tab row's raised thumb. One grey for
      both themes: tertiary's dark value (neutral-600) sinks into the dark
      thumb (neutral-700). */
@@ -180,11 +180,13 @@
 
   /* Text */
   --color-text-primary:         var(--color-neutral-950);
-  --color-text-secondary:       var(--color-neutral-500);
-  --color-text-tertiary:        var(--color-neutral-400);
+  --color-text-secondary:       var(--color-neutral-600);
+  --color-text-tertiary:        var(--color-neutral-500);
   --color-text-disabled:        var(--color-neutral-300);
   --color-text-disabled-danger: var(--color-red-300);
   --color-text-placeholder:     var(--color-neutral-400);
+  --color-text-accent:          var(--color-accent-600);
+  --color-text-accent-active:   var(--color-accent-800);
   --color-text-error-primary:   var(--color-red-500);
   --color-text-destructive: color-mix(in srgb, var(--color-red-700) 80%, var(--color-neutral-600));
   --color-input-disabled-text:  var(--color-neutral-300);
@@ -250,7 +252,9 @@
   --color-border-sidebar-profile-hover: var(--color-neutral-300);
   --color-separator-border:        var(--color-neutral-200);
   --color-separator-border-strong: var(--color-neutral-200);
-  --color-border-focus-ring:       var(--color-accent-500);
+  --color-border-focus-ring:       var(--color-accent-600);
+  --color-border-accent-subtle:    var(--color-accent-300);
+  --color-button-primary-ring:     var(--color-accent-700);
 
   /* State */
   --color-state-success-text: var(--color-lime-800);
@@ -359,6 +363,7 @@
   --color-status-dot-green-halo:    var(--color-green-100);
   --color-status-dot-yellow-halo:   var(--color-yellow-200);
   --color-status-dot-indigo-halo:   var(--color-indigo-100);
+  --color-status-dot-red-halo:      var(--color-red-100);
 
   /* Date range selection: the connecting band and its start/end caps. */
   --color-date-range-background:      var(--color-accent-100);
@@ -416,11 +421,30 @@
   --color-chart-agents-bar:        var(--color-purple-300);
   --color-chart-agents-bar-active: var(--color-purple-400);
 
-  /* Button gradients */
-  --gradient-button-primary-default:  linear-gradient(180deg, var(--color-accent-500)    0%, var(--color-accent-600)    100%);
-  --gradient-button-primary-hover:    linear-gradient(180deg, var(--color-accent-400)    0%, var(--color-accent-500)    100%);
-  --gradient-button-primary-active:   linear-gradient(180deg, var(--color-accent-600)    0%, var(--color-accent-700)    100%);
+  /* Button gradients & elevation (glossy cobalt CTA with AA white-on-blue contrast) */
+  --gradient-button-primary-default:
+    linear-gradient(180deg, rgb(255 255 255 / 0.14) 0%, transparent 45%, color-mix(in srgb, var(--color-accent-950) 18%, transparent) 100%),
+    linear-gradient(180deg, var(--color-accent-600) 0%, var(--color-accent-600) 100%);
+  --gradient-button-primary-hover:
+    linear-gradient(180deg, rgb(255 255 255 / 0.18) 0%, transparent 45%, color-mix(in srgb, var(--color-accent-950) 14%, transparent) 100%),
+    linear-gradient(180deg, var(--color-accent-500) 0%, var(--color-accent-600) 100%);
+  --gradient-button-primary-active:
+    linear-gradient(180deg, rgb(255 255 255 / 0.06) 0%, transparent 45%, color-mix(in srgb, var(--color-accent-950) 24%, transparent) 100%),
+    linear-gradient(180deg, var(--color-accent-700) 0%, var(--color-accent-700) 100%);
   --gradient-button-primary-disabled: linear-gradient(180deg, var(--color-neutral-200) 0%, var(--color-neutral-300) 100%);
+  --shadow-button-primary:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.35),
+    inset 0 -1px 0 0 color-mix(in srgb, var(--color-accent-950) 35%, transparent),
+    0 6px 16px -6px color-mix(in srgb, var(--color-accent-600) 55%, transparent),
+    0 1px 2px color-mix(in srgb, var(--color-accent-900) 30%, transparent);
+  --shadow-button-primary-hover:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.4),
+    inset 0 -1px 0 0 color-mix(in srgb, var(--color-accent-950) 35%, transparent),
+    0 8px 18px -6px color-mix(in srgb, var(--color-accent-600) 60%, transparent),
+    0 1px 3px color-mix(in srgb, var(--color-accent-900) 32%, transparent);
+  --shadow-button-primary-active:
+    inset 0 1px 2px 0 color-mix(in srgb, var(--color-accent-950) 38%, transparent),
+    0 1px 2px color-mix(in srgb, var(--color-accent-900) 24%, transparent);
 
   --gradient-button-danger-default:   linear-gradient(180deg, var(--color-red-500) 0%, var(--color-red-600) 100%);
   --gradient-button-danger-hover:     linear-gradient(180deg, var(--color-red-400) 0%, var(--color-red-500) 100%);
@@ -470,7 +494,8 @@
   --color-foreground-icon-primary:    var(--color-neutral-50);
   --color-foreground-icon-hover:      var(--color-white);
   --color-foreground-icon-error:      var(--color-red-400);
-  --color-foreground-icon-tertiary:   var(--color-neutral-600);
+  --color-foreground-icon-secondary:  var(--color-neutral-400);
+  --color-foreground-icon-tertiary:   var(--color-neutral-500);
   --color-foreground-icon-quaternary: var(--color-neutral-700);
   --color-foreground-icon-disabled:   var(--color-neutral-800);
   --color-foreground-disabled:        var(--color-neutral-700);
@@ -480,8 +505,12 @@
   --color-button-primary-disabled-foreground: var(--color-neutral-500);
 
   /* Text */
-  --color-text-primary:  var(--color-neutral-50);
-  --color-text-tertiary: var(--color-neutral-600);
+  --color-text-primary:     var(--color-neutral-50);
+  --color-text-secondary:   var(--color-neutral-400);
+  --color-text-tertiary:    color-mix(in srgb, var(--color-neutral-400) 60%, var(--color-neutral-500));
+  --color-text-placeholder: var(--color-neutral-500);
+  --color-text-accent:        var(--color-accent-400);
+  --color-text-accent-active: var(--color-accent-300);
   --color-text-disabled: var(--color-neutral-800);
   --color-text-error-primary: var(--color-red-400);
   --color-text-destructive: color-mix(in srgb, var(--color-red-500) 80%, var(--color-neutral-500));
@@ -603,6 +632,12 @@
   --color-border-button-active:    var(--color-neutral-600);
   --color-border-button-white:     var(--color-zinc-800);
   --color-border-error-default:    var(--color-red-400);
+  --color-border-focus-ring:       var(--color-accent-500);
+  --color-border-accent-subtle:    color-mix(in srgb, var(--color-accent-500) 45%, transparent);
+  --color-button-primary-ring:     color-mix(in srgb, var(--color-accent-400) 45%, var(--color-accent-700));
+  /* State */
+  --color-state-success-text: var(--color-lime-400);
+  --color-state-success-base: var(--color-lime-700);
   --color-border-checkbox-default: var(--color-neutral-700);
   --color-border-checkbox-hover:   var(--color-neutral-500);
   --color-border-checkbox-active:  var(--color-neutral-500);
@@ -632,6 +667,7 @@
   --color-status-dot-green-halo:    color-mix(in srgb, var(--color-green-800) 40%, transparent);
   --color-status-dot-yellow-halo:   color-mix(in srgb, var(--color-yellow-800) 40%, transparent);
   --color-status-dot-indigo-halo:   color-mix(in srgb, var(--color-indigo-800) 40%, transparent);
+  --color-status-dot-red-halo:      color-mix(in srgb, var(--color-red-800) 45%, transparent);
 
   --color-date-range-background:      var(--color-accent-950);
   --color-date-range-edge-background: var(--color-accent-800);
@@ -662,6 +698,19 @@
     var(--color-neutral-700) 0%,
     var(--color-neutral-800) 100%
   );
+  --shadow-button-primary:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.3),
+    inset 0 -1px 0 0 color-mix(in srgb, var(--color-accent-950) 45%, transparent),
+    0 6px 16px -6px color-mix(in srgb, var(--color-accent-600) 42%, transparent),
+    0 1px 2px rgb(0 0 0 / 0.35);
+  --shadow-button-primary-hover:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.36),
+    inset 0 -1px 0 0 color-mix(in srgb, var(--color-accent-950) 45%, transparent),
+    0 8px 18px -6px color-mix(in srgb, var(--color-accent-500) 48%, transparent),
+    0 1px 3px rgb(0 0 0 / 0.4);
+  --shadow-button-primary-active:
+    inset 0 1px 2px 0 color-mix(in srgb, var(--color-accent-950) 48%, transparent),
+    0 1px 2px rgb(0 0 0 / 0.3);
   --gradient-button-danger-disabled: linear-gradient(
     180deg,
     var(--color-red-900) 0%,
@@ -739,6 +788,8 @@
   --color-text-disabled:        var(--color-text-disabled);
   --color-text-disabled-danger: var(--color-text-disabled-danger);
   --color-text-placeholder:     var(--color-text-placeholder);
+  --color-text-accent:          var(--color-text-accent);
+  --color-text-accent-active:   var(--color-text-accent-active);
   --color-text-error-primary:   var(--color-text-error-primary);
   --color-text-destructive: var(--color-text-destructive);
   --color-input-disabled-text:  var(--color-input-disabled-text);
@@ -792,6 +843,8 @@
   --color-separator-border:        var(--color-separator-border);
   --color-separator-border-strong: var(--color-separator-border-strong);
   --color-border-focus-ring:       var(--color-border-focus-ring);
+  --color-border-accent-subtle:    var(--color-border-accent-subtle);
+  --color-button-primary-ring:     var(--color-button-primary-ring);
 
   --color-state-success-text: var(--color-state-success-text);
   --color-state-success-base: var(--color-state-success-base);
@@ -864,6 +917,7 @@
   --color-status-dot-green-halo:    var(--color-status-dot-green-halo);
   --color-status-dot-yellow-halo:   var(--color-status-dot-yellow-halo);
   --color-status-dot-indigo-halo:   var(--color-status-dot-indigo-halo);
+  --color-status-dot-red-halo:      var(--color-status-dot-red-halo);
   --color-date-range-background:      var(--color-date-range-background);
   --color-date-range-edge-background: var(--color-date-range-edge-background);
   --color-calendar-event-blue-background:    var(--color-calendar-event-blue-background);
@@ -993,6 +1047,8 @@
   position: relative;
   isolation: isolate;
   background-image: var(--gradient-button-primary-default);
+  box-shadow: var(--shadow-button-primary);
+  text-shadow: 0 1px 1px color-mix(in srgb, var(--color-accent-950) 35%, transparent);
 
   &::before {
     content: "";
@@ -1005,11 +1061,15 @@
     opacity: 0;
     transition: opacity var(--button-transition-ms) ease;
   }
+  &:hover:not(:disabled):not([aria-disabled="true"]) {
+    box-shadow: var(--shadow-button-primary-hover);
+  }
   &:hover:not(:disabled):not([aria-disabled="true"])::before {
     opacity: 1;
   }
   &:active:not(:disabled):not([aria-disabled="true"]) {
     background-image: var(--gradient-button-primary-active);
+    box-shadow: var(--shadow-button-primary-active);
   }
   &:active:not(:disabled):not([aria-disabled="true"])::before {
     opacity: 0;
@@ -1017,6 +1077,8 @@
   &:disabled,
   &[aria-disabled="true"] {
     background-image: var(--gradient-button-primary-disabled);
+    box-shadow: none;
+    text-shadow: none;
   }
   &:disabled::before,
   &[aria-disabled="true"]::before {

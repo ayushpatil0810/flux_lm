@@ -40,7 +40,7 @@ const SUGGESTED_PROMPTS = [
   "Which claims need more evidence?",
 ];
 
-export interface FluxChatViewProps {
+interface FluxChatViewProps {
   workspaceId: string;
   onOpenSettings: () => void;
   onOpenMemories: () => void;

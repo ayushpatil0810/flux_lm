@@ -39,14 +39,14 @@ function SourceStatusDisplay({ status }: { status: SourceStatus }) {
     case "FAILED":
       return (
         <span className="inline-flex items-center gap-1.5 text-body-2-medium text-text-error-primary">
-          <StatusDot color="yellow" />
+          <StatusDot color="red" />
           <span>Failed</span>
         </span>
       );
   }
 }
 
-export interface SourceDetailModalProps {
+interface SourceDetailModalProps {
   source: Source | null;
   onClose: () => void;
   onRename: (source: Source) => void;
@@ -98,7 +98,7 @@ export function SourceDetailModal({
                       href={source.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 break-all text-accent-600 hover:underline"
+                      className="inline-flex items-center gap-1 break-all text-text-accent hover:underline"
                     >
                       <span>{displayUrl(source.url)}</span>
                       <ArrowUpRight01Icon className="size-3.5 shrink-0" aria-hidden />

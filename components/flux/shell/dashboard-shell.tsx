@@ -55,7 +55,7 @@ function DashboardShellInner({ children }: { children: React.ReactNode }) {
   const searchPill = (
     <div className="group relative flex h-10 w-full max-w-[210px] items-center rounded-full border border-border-button-default bg-background-primary-default/85 px-3 shadow-xs backdrop-blur-md transition-colors focus-within:border-border-focus-ring focus-within:ring-2 focus-within:ring-border-focus-ring/25 xs:max-w-[260px] sm:h-11 sm:max-w-sm md:max-w-md">
       <Search01Icon
-        className="size-4 shrink-0 text-foreground-icon-tertiary transition-colors group-focus-within:text-accent-600"
+        className="size-4 shrink-0 text-foreground-icon-tertiary transition-colors group-focus-within:text-text-accent"
         aria-hidden
       />
       <label className="sr-only" htmlFor="dashboard-workspace-search">

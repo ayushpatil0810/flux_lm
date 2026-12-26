@@ -27,7 +27,7 @@ const codeTheme: PrismTheme = {
     },
     {
       types: ["keyword", "tag", "selector", "boolean", "number"],
-      style: { color: "var(--color-accent-600)" },
+      style: { color: "var(--color-text-accent)" },
     },
     {
       types: ["string", "char", "attr-value", "inserted"],
@@ -271,7 +271,7 @@ const completedComponents: Components = {
   pre: codeBlockRenderer,
 };
 
-export interface FluxMarkdownProps {
+interface FluxMarkdownProps {
   content: string;
   className?: string;
   streaming?: boolean;
@@ -304,7 +304,7 @@ export function FluxMarkdown({
                 href={href}
                 target={externalLinks ? "_blank" : undefined}
                 rel="noopener noreferrer"
-                className="text-accent-600 decoration-accent-300 hover:decoration-accent-600 underline underline-offset-2"
+                className="text-text-accent decoration-border-accent-subtle hover:decoration-text-accent underline underline-offset-2"
               >
                 {children}
               </a>

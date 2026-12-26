@@ -47,7 +47,7 @@ import { ErrorState } from "@/components/flux/shared/state-cards";
 import { useWorkspacePreview } from "@/components/flux/workspace/workspace-panel-context";
 import { cx } from "@/utils/cx";
 
-export interface ArtifactFullscreenModalProps {
+interface ArtifactFullscreenModalProps {
   workspaceId: string;
   artifactId: string | null;
   isOpen: boolean;
@@ -205,7 +205,7 @@ export function ArtifactFullscreenModal({
                     aria-label="Artifact options"
                     placement="bottom end"
                     variant="compact"
-                    className="w-36 rounded-xl"
+                    className="w-36"
                   >
                     <DropdownItem
                       onSelect={() => {

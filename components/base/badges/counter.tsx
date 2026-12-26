@@ -14,9 +14,9 @@ import { cx, sortCx } from "@/utils/cx";
  *   - neutral → bg color/neutral/200, text/secondary
  */
 
-export type CounterColor = "primary" | "neutral";
+type CounterColor = "primary" | "neutral";
 
-export interface CounterProps extends HTMLAttributes<HTMLSpanElement> {
+interface CounterProps extends HTMLAttributes<HTMLSpanElement> {
   color?: CounterColor;
   ref?: Ref<HTMLSpanElement>;
 }
@@ -24,7 +24,7 @@ export interface CounterProps extends HTMLAttributes<HTMLSpanElement> {
 const styles = sortCx({
   base: "inline-flex items-center justify-center rounded-sm px-1 py-px text-caption-1-semibold tracking-normal whitespace-nowrap",
   color: {
-    primary: "bg-accent-400 text-white",
+    primary: "bg-accent-600 text-text-white",
     neutral: "bg-badge-neutral-background text-text-secondary",
   },
 });

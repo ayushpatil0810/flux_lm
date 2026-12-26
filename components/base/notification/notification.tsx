@@ -57,7 +57,7 @@ export type NotificationAction = {
   variant?: ButtonProps["variant"];
 };
 
-export interface NotificationProps
+interface NotificationProps
   extends Omit<
     HTMLAttributes<HTMLDivElement>,
     | "title"
@@ -98,7 +98,7 @@ export interface NotificationProps
   ref?: Ref<HTMLDivElement>;
 }
 
-export interface NotificationViewportProps
+interface NotificationViewportProps
   extends Omit<
     HTMLAttributes<HTMLDivElement>,
     | "children"

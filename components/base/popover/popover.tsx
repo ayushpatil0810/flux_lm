@@ -48,7 +48,7 @@ interface PopoverContextValue {
 
 const PopoverContext = createContext<PopoverContextValue | null>(null);
 
-export interface PopoverTriggerProps {
+interface PopoverTriggerProps {
   isOpen?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (isOpen: boolean) => void;
@@ -88,7 +88,7 @@ export function PopoverTrigger({ isOpen: controlledOpen, defaultOpen = false, on
   );
 }
 
-export interface PopoverProps
+interface PopoverProps
   extends Pick<AriaPopoverProps, "placement" | "offset" | "crossOffset" | "shouldFlip" | "containerPadding" | "triggerRef" | "isOpen" | "onOpenChange"> {
   /** Draw a caret pointing at the trigger. */
   showArrow?: boolean;
@@ -159,14 +159,14 @@ export function Popover({
   );
 }
 
-export interface PopoverHeaderProps {
+interface PopoverHeaderProps {
   title: ReactNode;
   description?: ReactNode;
   className?: string;
 }
 
 /** Title and supporting copy; the title names the popover's dialog. */
-export function PopoverHeader({ title, description, className }: PopoverHeaderProps) {
+function PopoverHeader({ title, description, className }: PopoverHeaderProps) {
   return (
     <div className={cx("flex flex-col gap-0.5", className)}>
       <AriaHeading slot="title" className="text-body-medium text-text-primary">
@@ -178,6 +178,6 @@ export function PopoverHeader({ title, description, className }: PopoverHeaderPr
 }
 
 /** A trailing row of actions. */
-export function PopoverFooter({ className, children }: { className?: string; children: ReactNode }) {
+function PopoverFooter({ className, children }: { className?: string; children: ReactNode }) {
   return <div className={cx("flex items-center justify-end gap-2", className)}>{children}</div>;
 }

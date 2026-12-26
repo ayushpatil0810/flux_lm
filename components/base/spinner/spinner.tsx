@@ -23,7 +23,7 @@ import { cx } from "@/utils/cx";
  * orbit rather than stopping it: the motion is the message.
  */
 
-export type SpinnerSize = "xs" | "sm" | "md" | "lg" | "xl";
+type SpinnerSize = "xs" | "sm" | "md" | "lg" | "xl";
 
 /** Box size and line width in px. */
 const SIZES: Record<SpinnerSize, { box: number; line: number }> = {
@@ -81,7 +81,7 @@ function Arc({
   );
 }
 
-export interface SpinnerProps {
+interface SpinnerProps {
   /** 12, 16, 20 (default), 24, or 32px. */
   size?: SpinnerSize;
   /** Draw the faint full circle under the light. Default true. */

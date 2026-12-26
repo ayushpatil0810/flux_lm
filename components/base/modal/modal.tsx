@@ -63,7 +63,7 @@ import { cx, sortCx } from "@/utils/cx";
 
 type IconComponent = ComponentType<{ className?: string; "aria-hidden"?: boolean | "true" | "false" }>;
 
-export type ModalSize = "sm" | "md" | "lg" | "xl";
+type ModalSize = "sm" | "md" | "lg" | "xl";
 
 const styles = sortCx({
   overlay: "group/modal fixed inset-x-0 top-0 z-100 flex h-(--visual-viewport-height) items-center justify-center p-4 sm:p-6",
@@ -112,14 +112,14 @@ interface ModalContextValue {
 const ModalContext = createContext<ModalContextValue | null>(null);
 
 /** Closes the surrounding Modal, Drawer, or AlertDialog. */
-export function useModalClose() {
+function useModalClose() {
   const state = useContext(OverlayTriggerStateContext);
   return () => state?.close();
 }
 
 /* ------------------------------------------------------------------ trigger */
 
-export interface ModalTriggerProps extends Omit<DialogTriggerProps, "children"> {
+interface ModalTriggerProps extends Omit<DialogTriggerProps, "children"> {
   /**
    * The trigger, then the Modal (or AlertDialog). The trigger can be any
    * BoardUI button: anything that forwards its ref and spreads its props.
@@ -129,7 +129,7 @@ export interface ModalTriggerProps extends Omit<DialogTriggerProps, "children"> 
   children: ReactNode;
 }
 
-export function ModalTrigger({ children, ...props }: ModalTriggerProps) {
+function ModalTrigger({ children, ...props }: ModalTriggerProps) {
   const [trigger, ...rest] = Children.toArray(children);
   return (
     <AriaDialogTrigger {...props}>
@@ -141,7 +141,7 @@ export function ModalTrigger({ children, ...props }: ModalTriggerProps) {
 
 /* -------------------------------------------------------------------- modal */
 
-export interface ModalProps extends Omit<ModalOverlayProps, "children" | "className" | "style"> {
+interface ModalProps extends Omit<ModalOverlayProps, "children" | "className" | "style"> {
   /** Panel width: 400, 480 (default), 640, or 800px. */
   size?: ModalSize;
   /** `alertdialog` for confirmations that interrupt the user; see AlertDialog. */
@@ -179,7 +179,7 @@ export function Modal({
   );
 }
 
-export interface ModalDialogProps {
+interface ModalDialogProps {
   role?: "dialog" | "alertdialog";
   "aria-label"?: string;
   /** Classes merged onto the panel surface. */
@@ -214,7 +214,7 @@ export function ModalDialog({ role, "aria-label": ariaLabel, className, children
 
 /* ------------------------------------------------------------------ content */
 
-export interface ModalHeaderProps {
+interface ModalHeaderProps {
   title: ReactNode;
   /** Supporting copy under the title; announced as the dialog's description. */
   description?: ReactNode;
@@ -279,7 +279,7 @@ export function ModalHeader({
   );
 }
 
-export interface ModalBodyProps {
+interface ModalBodyProps {
   /** Classes on the scrolling region (it carries px-4 by default). */
   className?: string;
   children: ReactNode;
@@ -333,7 +333,7 @@ export function ModalFooter({ className, children }: { className?: string; child
 
 /* ------------------------------------------------------------- alert dialog */
 
-export interface AlertDialogProps
+interface AlertDialogProps
   extends Omit<ModalProps, "children" | "role" | "aria-label" | "isDismissable"> {
   title: ReactNode;
   description?: ReactNode;

@@ -35,7 +35,7 @@ import { SourceChunkRepository } from "@/server/modules/source/source-chunk.repo
 import { logger } from "@/lib/logger";
 const log = logger.child({ module: "RAG" });
 
-export type RetrievedChunk = {
+type RetrievedChunk = {
   sourceId: string;
   sourceTitle: string;
   sourceType: string;

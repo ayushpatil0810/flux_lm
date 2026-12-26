@@ -4,9 +4,9 @@ import type { HTMLAttributes, ReactNode } from "react";
 import { I18nProvider, useLocale } from "react-aria-components";
 import { cx } from "@/utils/cx";
 
-export type Direction = "ltr" | "rtl";
+type Direction = "ltr" | "rtl";
 
-export interface DirectionProviderProps extends Omit<HTMLAttributes<HTMLDivElement>, "dir" | "lang" | "children"> {
+interface DirectionProviderProps extends Omit<HTMLAttributes<HTMLDivElement>, "dir" | "lang" | "children"> {
   /** BCP 47 language tag. Arabic and Hebrew resolve to RTL; Chinese to LTR. */
   locale: string;
   children: ReactNode;

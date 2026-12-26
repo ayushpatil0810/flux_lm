@@ -23,7 +23,6 @@ import {
 } from "@/hooks/use-artifacts";
 import { usePanelMotion } from "@/hooks/use-panel-motion";
 import { Button } from "@/components/base/buttons/button";
-import { AddArtifactMenu } from "@/components/flux/artifacts/add-artifact-menu";
 import {
   Dropdown,
   DropdownDivider,
@@ -57,7 +56,7 @@ import { ErrorState, LoadingState } from "@/components/flux/shared/state-cards";
 import { useWorkspacePreview } from "@/components/flux/workspace/workspace-panel-context";
 import { cx } from "@/utils/cx";
 
-export interface FluxArtifactsPanelProps {
+interface FluxArtifactsPanelProps {
   workspaceId: string;
   onClose?: () => void;
   onPreviewArtifact?: (id: string) => void;
@@ -176,7 +175,7 @@ export function FluxArtifactsPanel({
                   leadingIcon={MaximizeScreenIcon}
                   aria-label="View full screen"
                   onClick={() => setPreviewExpanded(true)}
-                  className="size-7 rounded-md"
+                  className="size-7 rounded-lg"
                 />
                 <Tooltip placement="bottom">View full screen (⌘E)</Tooltip>
               </TooltipTrigger>
@@ -187,7 +186,7 @@ export function FluxArtifactsPanel({
               >
                 <DropdownTrigger
                   aria-label={`Options for ${activeArtifact.title}`}
-                  className="flex size-7 items-center justify-center rounded-md text-foreground-icon-secondary transition-colors hover:bg-background-secondary-hover hover:text-foreground-icon-primary"
+                  className="flex size-7 items-center justify-center rounded-lg text-foreground-icon-secondary transition-colors hover:bg-background-secondary-hover hover:text-foreground-icon-primary"
                 >
                   <MoreHorizontalIcon className="size-4" aria-hidden />
                 </DropdownTrigger>
@@ -195,7 +194,7 @@ export function FluxArtifactsPanel({
                   aria-label="Artifact options"
                   placement="bottom end"
                   variant="compact"
-                  className="w-36 rounded-xl"
+                  className="w-36"
                 >
                   <DropdownItem
                     onSelect={() => {
@@ -238,7 +237,7 @@ export function FluxArtifactsPanel({
                     leadingIcon={PanelRightIcon}
                     aria-label="Collapse artifacts panel"
                     onClick={onClose}
-                    className="size-7 rounded-md"
+                    className="size-7 rounded-lg"
                   />
                   <Tooltip placement="left">Collapse panel (⌘J)</Tooltip>
                 </TooltipTrigger>
@@ -312,8 +311,17 @@ export function FluxArtifactsPanel({
         </>
       ) : (
         <>
-          <div className="flex shrink-0 items-center justify-between gap-1">
-            <AddArtifactMenu onSelect={setActiveType} />
+          <div className="flex shrink-0 items-center justify-between gap-2 pb-1">
+            <div className="flex min-w-0 items-center gap-2 ps-1">
+              <span className="text-body-2-semibold text-text-secondary">
+                Artifacts
+              </span>
+              {artifacts && artifacts.length > 0 ? (
+                <span className="font-mono text-caption-1-regular text-text-tertiary">
+                  {artifacts.length}
+                </span>
+              ) : null}
+            </div>
 
             {onClose ? (
               <TooltipTrigger delay={300}>
@@ -324,7 +332,7 @@ export function FluxArtifactsPanel({
                   leadingIcon={PanelRightIcon}
                   aria-label="Collapse artifacts panel"
                   onClick={onClose}
-                  className="size-7 shrink-0 rounded-md"
+                  className="size-7 shrink-0 rounded-lg"
                 />
                 <Tooltip placement="left">Collapse panel (⌘J)</Tooltip>
               </TooltipTrigger>
@@ -347,7 +355,7 @@ export function FluxArtifactsPanel({
                         leadingIcon={Icon}
                         onClick={() => setActiveType(type)}
                         className={cx(
-                          "h-9 justify-start gap-1.5 rounded-lg border border-border-button-default px-2 text-caption-1-medium hover:border-border-button-hover",
+                          "h-9 justify-start gap-1.5 rounded-xl border border-border-button-default px-2 text-caption-1-medium hover:border-border-button-hover",
                           ARTIFACT_TYPE_COLOR_CLASSES[type],
                         )}
                       >
@@ -367,13 +375,8 @@ export function FluxArtifactsPanel({
               <div className="flex flex-col gap-1">
                 <div className="flex items-center justify-between px-2 py-1">
                   <span className="text-caption-1-medium text-text-tertiary">
-                    Artifacts
+                    Recent
                   </span>
-                  {artifacts && artifacts.length > 0 ? (
-                    <span className="font-mono text-caption-1-regular text-text-tertiary">
-                      {artifacts.length}
-                    </span>
-                  ) : null}
                 </div>
 
                 {isPending ? (
@@ -508,7 +511,7 @@ function ArtifactRow({
             aria-label="Artifact actions"
             placement="bottom end"
             variant="compact"
-            className="w-36 rounded-xl"
+            className="w-36"
           >
             <DropdownItem
               onSelect={() => {

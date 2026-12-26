@@ -9,10 +9,10 @@ import { Switch as AriaSwitch } from "react-aria-components";
 import { SwitchTrack } from "@/components/base/switch/switch";
 import { cx } from "@/utils/cx";
 
-export type ThemeMode = "light" | "dark";
+type ThemeMode = "light" | "dark";
 
-export const THEME_STORAGE_KEY = "boardui:theme";
-export const THEME_CHANGE_EVENT = "boardui:theme-change";
+const THEME_STORAGE_KEY = "boardui:theme";
+const THEME_CHANGE_EVENT = "boardui:theme-change";
 
 const THEME_TRANSITION_DURATION = 820;
 const THEME_TRANSITION_EASING = "cubic-bezier(0.16, 1, 0.3, 1)";
@@ -99,7 +99,7 @@ function storedTheme(): ThemeMode {
   }
 }
 
-export function applyTheme(theme: ThemeMode, { persist = true }: { persist?: boolean } = {}) {
+function applyTheme(theme: ThemeMode, { persist = true }: { persist?: boolean } = {}) {
   if (typeof document === "undefined") return;
   document.documentElement.classList.toggle("dark", theme === "dark");
   if (persist) {
@@ -139,7 +139,7 @@ function normalizedOrigin(
  * API. Keyboard activation starts at the control's center. Unsupported
  * browsers and reduced-motion users receive the same immediate theme change.
  */
-export async function applyThemeWithTransition(
+async function applyThemeWithTransition(
   theme: ThemeMode,
   {
     origin = null,
@@ -206,11 +206,11 @@ function subscribe(onStoreChange: () => void) {
   };
 }
 
-export function useThemeMode(): ThemeMode {
+function useThemeMode(): ThemeMode {
   return useSyncExternalStore(subscribe, currentTheme, () => "light");
 }
 
-export interface ThemeToggleProps {
+interface ThemeToggleProps {
   /** Compact icon-only treatment for a collapsed sidebar rail. */
   collapsed?: boolean;
   /**

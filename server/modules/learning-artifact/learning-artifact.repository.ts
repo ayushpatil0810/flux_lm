@@ -8,7 +8,7 @@ import { and, desc, eq, type InferSelectModel } from "drizzle-orm";
 
 type ArtifactRecord = InferSelectModel<typeof learningArtifact>;
 
-export interface CreateLearningArtifactInput {
+interface CreateLearningArtifactInput {
   workspaceId: string;
   type: ArtifactRecord["type"];
   title: string;
@@ -18,7 +18,7 @@ export interface CreateLearningArtifactInput {
   metadata?: LearningArtifactMetadata;
 }
 
-export interface UpdateLearningArtifactInput {
+interface UpdateLearningArtifactInput {
   title?: string;
   content?: LearningArtifactContent;
   status?: ArtifactRecord["status"];

@@ -30,7 +30,7 @@ import { ComposerLoader } from "@/components/application/composer-loader/compose
 import { ChevronDownSmall } from "@/components/foundations/icons/chevrons";
 import { cx } from "@/utils/cx";
 
-export interface FluxComposerProps {
+interface FluxComposerProps {
   isStreaming: boolean;
   onSend: (text: string) => void;
   onStop: () => void;
@@ -161,7 +161,7 @@ export function FluxComposer({
                 type="submit"
                 aria-label="Send message"
                 disabled={!canSend}
-                className="bg-button-primary focus-visible:ring-border-focus-ring flex size-9 cursor-pointer items-center justify-center rounded-full text-white transition-opacity focus-visible:ring-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-40"
+                className="bg-button-primary text-text-white ring-1 ring-button-primary-ring focus-visible:ring-border-focus-ring flex size-9 cursor-pointer items-center justify-center rounded-full transition-opacity focus-visible:ring-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:text-button-primary-disabled-foreground disabled:ring-0"
               >
                 <ArrowUp02Icon className="size-5" aria-hidden />
               </button>
@@ -214,7 +214,7 @@ export function FluxComposer({
                     </span>
                     {selected ? (
                       <Tick02Icon
-                        className="text-accent-600 size-4 shrink-0"
+                        className="text-text-accent size-4 shrink-0"
                         aria-hidden
                       />
                     ) : null}
@@ -233,7 +233,7 @@ export function FluxComposer({
               className={cx(
                 "text-body-2-medium focus-visible:ring-border-focus-ring flex h-6 cursor-pointer items-center gap-1 rounded-md px-1.5 transition-colors focus-visible:ring-2 focus-visible:outline-none",
                 webSearch
-                  ? "text-accent-600"
+                  ? "text-text-accent"
                   : "text-text-secondary hover:bg-background-secondary-hover hover:text-text-primary",
               )}
             >
@@ -241,7 +241,7 @@ export function FluxComposer({
                 className={cx(
                   "size-3.5 shrink-0",
                   webSearch
-                    ? "text-accent-600"
+                    ? "text-text-accent"
                     : "text-foreground-icon-secondary",
                 )}
                 aria-hidden
@@ -261,7 +261,7 @@ export function FluxComposer({
               aria-label="Choose chat sources"
               className={cx(
                 "shrink-0 gap-1 rounded-md text-body-2-medium",
-                sourceIds ? "text-accent-600" : "text-text-secondary",
+                sourceIds ? "text-text-accent" : "text-text-secondary",
               )}
             >
               {sourceIds ? sourceIds.length + " selected" : "All sources"}
@@ -296,7 +296,7 @@ export function FluxComposer({
                     <Checkbox
                       key={id}
                       size="sm"
-                      className="hover:bg-background-secondary-hover rounded-md p-1"
+                      className="hover:bg-background-secondary-hover rounded-lg p-1"
                       isSelected={sourceIds?.includes(id) ?? false}
                       onChange={(checked) => {
                         const next = checked

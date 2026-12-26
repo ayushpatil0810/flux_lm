@@ -36,7 +36,7 @@ import { useDirection } from "@/components/foundations/direction/direction";
  * copy cannot be selected accidentally.
  */
 
-export type TooltipSize = "sm" | "md";
+type TooltipSize = "sm" | "md";
 
 const sizes = sortCx({
   sm: "px-2.5 py-1.5 text-caption-1-medium",
@@ -68,7 +68,7 @@ export const TOOLTIP_CARETS = sortCx({
   right: { width: 7, height: 12, path: "M7 0 L1 6 L7 12", shadow: "0 1.5px 1px" },
 });
 
-export interface TooltipProps extends Omit<AriaTooltipProps, "children"> {
+interface TooltipProps extends Omit<AriaTooltipProps, "children"> {
   children?: ReactNode;
   /** Surface size. `sm` → 12px Caption 1, `md` → 14px Body 1. Default `sm`. */
   size?: TooltipSize;
@@ -123,7 +123,7 @@ export function Tooltip({ children, className, size = "sm", showArrow = true, of
   );
 }
 
-export type TooltipTriggerProps = ComponentProps<typeof AriaTooltipTrigger>;
+type TooltipTriggerProps = ComponentProps<typeof AriaTooltipTrigger>;
 
 export function TooltipTrigger({ delay = 0, closeDelay = 0, ...props }: TooltipTriggerProps) {
   return <AriaTooltipTrigger delay={delay} closeDelay={closeDelay} {...props} />;

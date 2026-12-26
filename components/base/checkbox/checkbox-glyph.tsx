@@ -10,7 +10,7 @@ export const checkboxSizes: Record<
   sm: { box: "size-3.5", glyph: "size-3.5", label: "text-body-2-medium", gap: "gap-1.5" },
 };
 
-export interface CheckboxGlyphState {
+interface CheckboxGlyphState {
   isSelected: boolean;
   isIndeterminate: boolean;
   isFocusVisible: boolean;
@@ -51,7 +51,7 @@ export function CheckboxGlyph({
               hover ? "border-border-checkbox-hover" : "border-border-checkbox-default",
             ),
         isDisabled && "opacity-50",
-        isFocusVisible && "ring-2 ring-border-focus-ring ring-offset-2",
+        isFocusVisible && "ring-2 ring-border-focus-ring ring-offset-2 ring-offset-background-full",
       )}
     >
       <svg viewBox="0 0 16 16" fill="none" className={s.glyph}>

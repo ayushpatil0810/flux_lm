@@ -35,9 +35,9 @@ const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffec
  * the selected segment. `plain` drops the track background and the thumb; the
  * selected segment reads only through its text weight/color.
  */
-export type SegmentedControlVariant = "solid" | "plain";
+type SegmentedControlVariant = "solid" | "plain";
 
-export interface SegmentedControlProps
+interface SegmentedControlProps
   extends Omit<AriaToggleButtonGroupProps, "selectionMode" | "disallowEmptySelection"> {
   children?: ReactNode;
   variant?: SegmentedControlVariant;
@@ -114,7 +114,7 @@ export function SegmentedControl({ className, children, variant = "solid", ref, 
   );
 }
 
-export interface SegmentedControlItemProps extends Omit<AriaToggleButtonProps, "children"> {
+interface SegmentedControlItemProps extends Omit<AriaToggleButtonProps, "children"> {
   children?: ReactNode;
   ref?: Ref<HTMLButtonElement>;
 }

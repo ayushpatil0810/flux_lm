@@ -9,7 +9,7 @@ import { cx } from "@/utils/cx";
  *   - px 4, py 2, radius full
  */
 
-export interface KbdProps extends HTMLAttributes<HTMLElement> {
+interface KbdProps extends HTMLAttributes<HTMLElement> {
   ref?: Ref<HTMLElement>;
 }
 

@@ -12,7 +12,7 @@ import { FluxLogo } from "@/components/foundations/logo/flux-logo";
 import { FluxUserMenu } from "@/components/flux/shell/flux-user-menu";
 import { cx } from "@/utils/cx";
 
-export interface FluxSplitTopbarProps {
+interface FluxSplitTopbarProps {
   homeHref?: string;
   homeAriaLabel?: string;
   backHref?: string;

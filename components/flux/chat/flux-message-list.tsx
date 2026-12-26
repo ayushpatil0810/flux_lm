@@ -38,7 +38,7 @@ export interface StreamError {
   resume?: { conversationId: string; runId: string };
 }
 
-export interface FluxMessageListProps {
+interface FluxMessageListProps {
   messages: Message[];
   stream: StreamState | null;
   streamError: StreamError | null;
@@ -408,7 +408,7 @@ function CitationChip({
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setOpen(false)}
-              className="text-caption-1-semibold text-accent-600 hover:bg-background-secondary-hover inline-flex items-center gap-1 rounded-lg px-2 py-1 transition-colors"
+              className="text-caption-1-semibold text-text-accent hover:bg-background-secondary-hover inline-flex items-center gap-1 rounded-lg px-2 py-1 transition-colors"
             >
               <span>Open link</span>
               <ArrowUpRight01Icon className="size-3.5" aria-hidden />
@@ -540,7 +540,7 @@ function MessageActions({
         leadingIcon={copied ? Tick02Icon : Copy01Icon}
         aria-label={copied ? "Copied message" : "Copy message"}
         onClick={handleCopy}
-        className="size-7 rounded-md"
+        className="size-7 rounded-lg"
       />
       {!hidden && workspace && (
         <Button
@@ -552,7 +552,7 @@ function MessageActions({
           title="Save answer as source"
           disabled={note.isPending || note.isSuccess}
           onClick={saveAnswer}
-          className="size-7 rounded-md"
+          className="size-7 rounded-lg"
         />
       )}
       {canSpeak ? (
@@ -564,7 +564,7 @@ function MessageActions({
           aria-label={speaking ? "Stop reading aloud" : "Read aloud"}
           aria-pressed={speaking}
           onClick={toggleSpeak}
-          className="size-7 rounded-md"
+          className="size-7 rounded-lg"
         />
       ) : null}
       {formattedTime ? (

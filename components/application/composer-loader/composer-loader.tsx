@@ -28,7 +28,7 @@ import { cx } from "@/utils/cx";
  * send / reply reads as the composer lighting up rather than snapping.
  */
 
-export interface ComposerLoaderProps {
+interface ComposerLoaderProps {
   children: ReactNode;
   /** Show the light. Fades in/out — flip it while awaiting a response. */
   active?: boolean;

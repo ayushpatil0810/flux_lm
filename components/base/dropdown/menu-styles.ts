@@ -35,7 +35,7 @@ export const MENU_ITEM_COMPACT = "px-2 py-1.5";
  */
 export const MENU_DIVIDER_COMPACT = "-mx-1 my-0";
 
-export const MENU_ITEMS_CONTAINER = "flex w-full flex-col gap-1 outline-none";
+const MENU_ITEMS_CONTAINER = "flex w-full flex-col gap-1 outline-none";
 
 export const MENU_ITEM = [
   "flex w-full cursor-pointer items-center gap-2 rounded-2lg p-2 text-start",

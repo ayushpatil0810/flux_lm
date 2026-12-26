@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { Delete02Icon } from "@/components/foundations/icons";
 import { AlertDialog } from "@/components/base/modal/modal";
 
-export interface ConfirmDeleteModalProps {
+interface ConfirmDeleteModalProps {
   isOpen: boolean;
   onOpenChange: (open: boolean) => void;
   title: ReactNode;

@@ -10,20 +10,20 @@ type SupportedFileExtension =
   | "pptx"
   | "xlsx";
 
-export interface ExcelSheetData {
+interface ExcelSheetData {
   name: string;
   rowCount: number;
   columnCount: number;
   rows: string[][];
 }
 
-export interface PptSlideData {
+interface PptSlideData {
   slideNumber: number;
   title: string;
   bullets: string[];
 }
 
-export interface ParsedFileResult {
+interface ParsedFileResult {
   text: string;
   /** Number of pages/sheets extracted, if known. */
   sectionCount?: number;

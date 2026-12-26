@@ -15,7 +15,7 @@ import {
 } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 
-export interface AppTopbarProps {
+interface AppTopbarProps {
   /** Destination for the logo/brand link (default: "/dashboard") */
   homeHref?: string;
   /** Optional accessible label for the logo link */

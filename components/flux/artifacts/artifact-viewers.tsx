@@ -234,7 +234,7 @@ function TakeawaysViewer({
         >
           <span
             aria-hidden
-            className="mt-0.5 shrink-0 font-mono text-caption-1-semibold text-accent-600"
+            className="mt-0.5 shrink-0 font-mono text-caption-1-semibold text-text-accent"
           >
             {String(index + 1).padStart(2, "0")}
           </span>
@@ -345,7 +345,7 @@ function FlashcardsViewer({
             style={{ backfaceVisibility: "hidden" }}
           >
             <div className="flex w-full items-center justify-between">
-              <span className="inline-flex items-center rounded-full bg-background-secondary-default px-2.5 py-0.5 font-mono text-caption-1-semibold text-accent-600">
+              <span className="inline-flex items-center rounded-full bg-background-secondary-default px-2.5 py-0.5 font-mono text-caption-1-semibold text-text-accent">
                 Prompt
               </span>
               <span className="font-mono text-caption-1-medium text-text-tertiary">
@@ -368,14 +368,14 @@ function FlashcardsViewer({
 
           {/* Back Face */}
           <div
-            className="absolute inset-0 flex h-full w-full flex-col justify-between rounded-3xl border border-accent-300 bg-background-primary-default p-5 text-center shadow-card transition-shadow group-hover:shadow-md [backface-visibility:hidden] sm:p-7"
+            className="absolute inset-0 flex h-full w-full flex-col justify-between rounded-3xl border border-border-accent-subtle bg-background-primary-default p-5 text-center shadow-card transition-shadow group-hover:shadow-md [backface-visibility:hidden] sm:p-7"
             style={{
               backfaceVisibility: "hidden",
               transform: "rotateY(180deg)",
             }}
           >
             <div className="flex w-full items-center justify-between">
-              <span className="inline-flex items-center rounded-full bg-accent-50 px-2.5 py-0.5 font-mono text-caption-1-semibold text-accent-700">
+              <span className="inline-flex items-center rounded-full bg-badge-new-background px-2.5 py-0.5 font-mono text-caption-1-semibold text-badge-new-text">
                 Answer
               </span>
               <span className="font-mono text-caption-1-medium text-text-tertiary">

@@ -32,7 +32,7 @@ import { cx } from "@/utils/cx";
  * look mis-set even when it is perfectly aligned.
  */
 
-export interface InputOtpProps {
+interface InputOtpProps {
   /** Number of digit boxes. */
   length?: number;
   /** Controlled value. Longer strings are truncated to `length`. */

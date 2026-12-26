@@ -17,7 +17,7 @@ import {
 import { Textarea } from "@/components/base/textarea/textarea";
 import { toast } from "@/components/base/toast/toast";
 
-export interface CreateWorkspaceModalProps {
+interface CreateWorkspaceModalProps {
   isOpen: boolean;
   onOpenChange: (open: boolean) => void;
   initialValues?: { title?: string; description?: string };

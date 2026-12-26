@@ -28,12 +28,12 @@ import {
  * and square corners across providers is noise rather than expression.
  */
 
-export type SocialBrand = SocialProvider | "custom";
-export type SocialButtonSize = "medium" | "small";
-export type SocialButtonAppearance = "colorful" | "black" | "white";
+type SocialBrand = SocialProvider | "custom";
+type SocialButtonSize = "medium" | "small";
+type SocialButtonAppearance = "colorful" | "black" | "white";
 
 /** Everything a brand needs, for providers that are not built in. */
-export interface SocialBrandConfig {
+interface SocialBrandConfig {
   icon: ReactNode;
   /** Used in the label and as the accessible name. Defaults to "SSO". */
   label?: string;
@@ -56,14 +56,14 @@ interface SocialButtonBaseProps {
   className?: string;
 }
 
-export interface SocialButtonProps
+interface SocialButtonProps
   extends SocialButtonBaseProps,
     Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children" | "color"> {
   href?: never;
   ref?: Ref<HTMLButtonElement>;
 }
 
-export interface SocialButtonLinkProps
+interface SocialButtonLinkProps
   extends SocialButtonBaseProps,
     Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "children" | "color"> {
   /** Renders an anchor instead of a button — OAuth starts are navigations. */
@@ -85,7 +85,7 @@ const styles = sortCx({
     "font-sans select-none cursor-pointer",
     "button-press-motion",
     "transition-[background-color,border-color,box-shadow,color,filter] duration-150 ease",
-    "outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-border-focus-ring",
+    "outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background-full focus-visible:ring-border-focus-ring",
     "disabled:cursor-not-allowed disabled:opacity-60 aria-disabled:cursor-not-allowed aria-disabled:opacity-60",
   ].join(" "),
   // Heights, radii and glyph sizes are the base Button's medium and small to
@@ -253,4 +253,3 @@ export function SocialButton({ href, ...props }: SocialButtonProps | SocialButto
   );
 }
 
-export { SOCIAL_PROVIDERS, type SocialProvider };

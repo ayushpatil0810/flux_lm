@@ -2,7 +2,7 @@ import Image, { type ImageProps } from "next/image";
 import fluxIcon from "@/app/icon.png";
 import { cx } from "@/utils/cx";
 
-export type FluxLogoProps = Partial<ImageProps>;
+type FluxLogoProps = Partial<ImageProps>;
 
 export function FluxLogo({
   className,

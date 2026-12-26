@@ -25,7 +25,7 @@ import { cx, sortCx } from "@/utils/cx";
  * loading with `aria-busy`.
  */
 
-export type SkeletonShape = "rect" | "text" | "circle";
+type SkeletonShape = "rect" | "text" | "circle";
 
 const styles = sortCx({
   block: "bui-skeleton block bg-text-primary/8",
@@ -38,7 +38,7 @@ const styles = sortCx({
 
 const FADE = "transition-[opacity,filter] duration-300 ease-out motion-reduce:transition-none";
 
-export interface SkeletonProps {
+interface SkeletonProps {
   /** `rect` (radius 12, default), `text` (radius 6), or `circle`. */
   shape?: SkeletonShape;
   /** With children: show them once true, blurring them in. */
@@ -72,7 +72,7 @@ export function Skeleton({ shape = "rect", isLoaded = false, className, style, c
   );
 }
 
-export interface SkeletonTextProps {
+interface SkeletonTextProps {
   /** Number of lines. Default 3; the last one runs 60% wide. */
   lines?: number;
   /** Line height, matched to the text it stands in for. Default `h-3.5` (Body 1). */

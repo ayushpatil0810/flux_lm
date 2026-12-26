@@ -2,7 +2,7 @@ import type { HTMLAttributes, ReactNode } from 'react'
 import { useLook } from './looks'
 import './window.css'
 
-export interface WindowProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
+interface WindowProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
   /** The address. A string, or any node: roll just the path with `<>site.app/<Roll>{path}</Roll></>`. */
   url?: ReactNode
   /** Browser: the address field's shape. `pill` for the round field of current Safari and Chrome. */
@@ -202,7 +202,7 @@ export function Window({ url, urlShape, tabs, nav, title, sidebar, sidebarWidth 
 
 const INK = ['var(--ss-ink-1)', 'var(--ss-ink-2)', 'var(--ss-ink-3)', 'var(--ss-ink-4)', 'var(--ss-ink-5)']
 
-export interface BarProps extends HTMLAttributes<HTMLSpanElement> {
+interface BarProps extends HTMLAttributes<HTMLSpanElement> {
   w: number | string
   h?: number
   /** 1 (faintest) to 5 */
@@ -221,7 +221,7 @@ export function Bar({ w, h = 6, tone = 3, r = 2, shrink, className, style, ...re
   return <span {...rest} className={`ss-bar${className ? ` ${className}` : ''}`} data-shrink={gives || undefined} style={{ width: w, height: h, borderRadius: r, background: INK[tone - 1], ...style }} />
 }
 
-export interface TextProps extends HTMLAttributes<HTMLSpanElement> {
+interface TextProps extends HTMLAttributes<HTMLSpanElement> {
   children: string
   /** Filler: the words show only at `realistic` fidelity; at `standard` and `minimal` the line is a bar of about the same width. Write the real copy once and let the stage's fidelity decide. */
   filler?: boolean
@@ -250,7 +250,7 @@ export function Text({ children, w, h = 6, tone = 3, wrap, filler, className, st
   )
 }
 
-export interface PromptProps extends HTMLAttributes<HTMLDivElement> {
+interface PromptProps extends HTMLAttributes<HTMLDivElement> {
   /** The working directory shown before the prompt. */
   path?: string
   /** What was typed. A string, or a node (a typed string, a Caret after it). */
@@ -260,7 +260,7 @@ export interface PromptProps extends HTMLAttributes<HTMLDivElement> {
 /** A terminal command line: a dim path, the prompt mark, and the command
  * bright. Recolor the path and mark with `--ss-term-path` and
  * `--ss-term-sigil` (set on the window, the stage or any parent). */
-export function Prompt({ path = '~', children, className, ...rest }: PromptProps) {
+function Prompt({ path = '~', children, className, ...rest }: PromptProps) {
   return (
     <div {...rest} className={`ss-term__line ss-term__prompt${className ? ` ${className}` : ''}`}>
       <span className="ss-term__path">{path}</span>
@@ -271,6 +271,6 @@ export function Prompt({ path = '~', children, className, ...rest }: PromptProps
 }
 
 /** A terminal's block cursor. Blinks unless `still` (while typing, a real one holds solid). */
-export function Caret({ still }: { still?: boolean }) {
+function Caret({ still }: { still?: boolean }) {
   return <span className="ss-term__caret" data-still={still || undefined} aria-hidden />
 }

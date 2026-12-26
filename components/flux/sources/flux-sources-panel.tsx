@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import {
-  Add01Icon,
   ArrowLeft02Icon,
   Delete02Icon,
   ArrowUpRight01Icon,
@@ -39,6 +38,7 @@ import {
 import { ConfirmDeleteModal } from "@/components/flux/shared/confirm-delete-modal";
 import { FluxMarkdown } from "@/components/flux/shared/flux-markdown";
 import { ErrorState, LoadingState } from "@/components/flux/shared/state-cards";
+import { AddSourceButton } from "@/components/flux/sources/add-source-button";
 import { DocxDocumentView } from "@/components/flux/sources/docx-document-view";
 import { ExcelTableView } from "@/components/flux/sources/excel-table-view";
 import { PptSlideView } from "@/components/flux/sources/ppt-slide-view";
@@ -55,7 +55,7 @@ import {
 } from "@/components/flux/workspace/workspace-panel-context";
 import { cx } from "@/utils/cx";
 
-export interface FluxSourcesPanelProps {
+interface FluxSourcesPanelProps {
   workspaceId: string;
   onCollapse?: () => void;
 }
@@ -193,7 +193,7 @@ export function FluxSourcesPanel({
                   rel="noreferrer"
                   aria-label="Open original link"
                   title="Open link"
-                  className="flex size-7 items-center justify-center rounded-md text-foreground-icon-secondary transition-colors hover:bg-background-secondary-hover hover:text-foreground-icon-primary"
+                  className="flex size-7 items-center justify-center rounded-lg text-foreground-icon-secondary transition-colors hover:bg-background-secondary-hover hover:text-foreground-icon-primary"
                 >
                   <ArrowUpRight01Icon className="size-4" aria-hidden />
                 </a>
@@ -204,7 +204,7 @@ export function FluxSourcesPanel({
                   rel="noreferrer"
                   aria-label="Open file in new tab"
                   title="Open file"
-                  className="flex size-7 items-center justify-center rounded-md text-foreground-icon-secondary transition-colors hover:bg-background-secondary-hover hover:text-foreground-icon-primary"
+                  className="flex size-7 items-center justify-center rounded-lg text-foreground-icon-secondary transition-colors hover:bg-background-secondary-hover hover:text-foreground-icon-primary"
                 >
                   <ArrowUpRight01Icon className="size-4" aria-hidden />
                 </a>
@@ -216,7 +216,7 @@ export function FluxSourcesPanel({
               >
                 <DropdownTrigger
                   aria-label={`Options for ${activeSource.title}`}
-                  className="flex size-7 items-center justify-center rounded-md text-foreground-icon-secondary transition-colors hover:bg-background-secondary-hover hover:text-foreground-icon-primary"
+                  className="flex size-7 items-center justify-center rounded-lg text-foreground-icon-secondary transition-colors hover:bg-background-secondary-hover hover:text-foreground-icon-primary"
                 >
                   <MoreHorizontalIcon className="size-4" aria-hidden />
                 </DropdownTrigger>
@@ -224,7 +224,7 @@ export function FluxSourcesPanel({
                   aria-label="Source actions"
                   placement="bottom end"
                   variant="compact"
-                  className="w-36 rounded-xl"
+                  className="w-36"
                 >
                   <DropdownItem
                     onSelect={() => {
@@ -347,7 +347,7 @@ export function FluxSourcesPanel({
                       href={activeSource.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="mb-3 inline-flex max-w-full items-center gap-1.5 font-mono text-caption-1-medium text-accent-600 hover:underline"
+                      className="mb-3 inline-flex max-w-full items-center gap-1.5 font-mono text-caption-1-medium text-text-accent hover:underline"
                     >
                       <ArrowUpRight01Icon
                         className="size-3.5 shrink-0"
@@ -370,15 +370,17 @@ export function FluxSourcesPanel({
         </>
       ) : (
         <>
-          {/* Top action bar matching right rail ("+ Add source" + Collapse) */}
-          <div className="flex shrink-0 items-center justify-between gap-1">
-            <Button
-              size="small"
-              leadingIcon={Add01Icon}
-              onClick={() => setImportDialogOpen(true)}
-            >
-              Add source
-            </Button>
+          <div className="flex shrink-0 items-center justify-between gap-2 pb-1">
+            <div className="flex min-w-0 items-center gap-2 ps-1">
+              <span className="text-body-2-semibold text-text-secondary">
+                Sources
+              </span>
+              {sources && sources.length > 0 ? (
+                <span className="font-mono text-caption-1-regular text-text-tertiary">
+                  {sources.length}
+                </span>
+              ) : null}
+            </div>
 
             {onCollapse ? (
               <TooltipTrigger delay={300}>
@@ -389,11 +391,15 @@ export function FluxSourcesPanel({
                   leadingIcon={PanelLeftIcon}
                   aria-label="Collapse sources panel"
                   onClick={onCollapse}
-                  className="size-7 shrink-0 rounded-md"
+                  className="size-7 shrink-0 rounded-lg"
                 />
                 <Tooltip placement="right">Collapse sources (⌘B)</Tooltip>
               </TooltipTrigger>
             ) : null}
+          </div>
+
+          <div className="shrink-0 pt-2">
+            <AddSourceButton onClick={() => setImportDialogOpen(true)} />
           </div>
 
           {sources && sources.length > 3 ? (
@@ -414,16 +420,6 @@ export function FluxSourcesPanel({
               onScroll={listFade.onScroll}
               className="flex h-full flex-col gap-1 overflow-y-auto hide-scrollbar pb-2"
             >
-              <div className="flex items-center justify-between px-2 py-1">
-                <span className="text-caption-1-medium text-text-tertiary">
-                  Sources
-                </span>
-                {sources && sources.length > 0 ? (
-                  <span className="font-mono text-caption-1-regular text-text-tertiary">
-                    {sources.length}
-                  </span>
-                ) : null}
-              </div>
 
               {isPending ? (
                 <LoadingState label="Loading sources" />
@@ -558,7 +554,7 @@ function SourceRow({
             aria-label="Source actions"
             placement="bottom end"
             variant="compact"
-            className="w-36 rounded-xl"
+            className="w-36"
           >
             <DropdownItem
               onSelect={() => {

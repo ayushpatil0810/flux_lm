@@ -18,7 +18,7 @@
 // where they are.
 
 /** What a recorder drives, at window.__stageshow.clock once installed. */
-export interface ClockControl {
+interface ClockControl {
   readonly fps: number
   /** Render updates since install; fixed frames when driven by step(). */
   readonly frame: number
@@ -79,7 +79,7 @@ export const clock = {
  * `epoch` is the wall-clock time Date reports at frame 0, so a clock drawn
  * in a scene reads the same on every render.
  */
-export function installVirtualClock(opts: { fps?: number; epoch?: number; onLayout?: () => void } = {}): ClockControl {
+function installVirtualClock(opts: { fps?: number; epoch?: number; onLayout?: () => void } = {}): ClockControl {
   const w = window as any
   if (w.__stageshow?.clock) return w.__stageshow.clock
   const fps = opts.fps ?? 60

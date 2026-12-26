@@ -17,7 +17,7 @@ import {
 import { ChevronUpDownSmall } from "@/components/foundations/icons/chevrons";
 import { cx } from "@/utils/cx";
 
-export interface WorkspaceSwitcherProps {
+interface WorkspaceSwitcherProps {
   workspace: Workspace;
   className?: string;
 }
@@ -67,7 +67,7 @@ export function WorkspaceSwitcher({
                 <span className="min-w-0 flex-1 truncate">{entry.title}</span>
                 {selected ? (
                   <Tick02Icon
-                    className="size-4 shrink-0 text-accent-600"
+                    className="size-4 shrink-0 text-text-accent"
                     aria-hidden
                   />
                 ) : null}

@@ -2,7 +2,7 @@ import { useLayoutEffect, useState, type HTMLAttributes, type ReactNode } from '
 import { Roll } from '../motion/Roll'
 import './Button.css'
 
-export type ButtonProps = HTMLAttributes<HTMLSpanElement> & {
+type ButtonProps = HTMLAttributes<HTMLSpanElement> & {
   /** primary: the accent fill, for the one action a moment is about. secondary
    * (the default): the surface with a hairline ring, as most toolbar and form
    * buttons are. tertiary: a quiet gray fill. ghost: no fill until hovered.

@@ -71,7 +71,7 @@ function getArtifactStats(artifact: LearningArtifact): string | null {
   }
 }
 
-export interface ArtifactDetailModalProps {
+interface ArtifactDetailModalProps {
   artifact: LearningArtifact | null;
   onClose: () => void;
   onRename: (artifact: LearningArtifact) => void;
@@ -118,7 +118,7 @@ export function ArtifactDetailModal({
                     </span>
                   ) : artifact.status === "FAILED" ? (
                     <span className="inline-flex items-center gap-1.5 text-body-2-medium text-text-error-primary">
-                      <StatusDot color="yellow" />
+                      <StatusDot color="red" />
                       <span>Failed</span>
                     </span>
                   ) : (

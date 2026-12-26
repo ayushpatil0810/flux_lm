@@ -110,7 +110,7 @@ export class Stopped extends Error {}
 type Ref<T> = { current: T }
 
 /** What an act works with: the stage's elements, refs and setters, read when the act is made. */
-export interface ActEnv<S> {
+interface ActEnv<S> {
   rootRef: { readonly current: HTMLDivElement | null }
   cursorRef: { readonly current: HTMLDivElement | null }
   pos: Ref<Point>

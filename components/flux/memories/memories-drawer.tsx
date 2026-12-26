@@ -224,7 +224,7 @@ function MemoryRow({
   );
 }
 
-export interface MemoriesDrawerProps {
+interface MemoriesDrawerProps {
   isOpen: boolean;
   onOpenChange: (open: boolean) => void;
 }

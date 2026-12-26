@@ -57,13 +57,13 @@ function WorkspaceCard({
   const [menuOpen, setMenuOpen] = React.useState(false);
 
   return (
-    <article className="group relative flex min-h-44 flex-col justify-between gap-6 rounded-2xl border border-text-white/15 bg-accent-800 p-4 text-text-white shadow-sm sm:min-h-48 sm:p-5">
+    <article className="group relative flex min-h-44 flex-col justify-between gap-6 rounded-3xl border border-text-white/15 bg-accent-800 p-4 text-text-white shadow-sm sm:min-h-48 sm:p-5">
       <Image
         src="/workspace-card-bg.jpg"
         alt=""
         fill
         sizes="(min-width: 1152px) 352px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-        className="pointer-events-none rounded-2xl object-cover"
+        className="pointer-events-none rounded-3xl object-cover"
       />
       <div className="flex flex-col gap-4">
         <div className="relative flex items-start justify-between gap-3">
@@ -136,7 +136,7 @@ function WorkspaceCard({
           <h2 className="truncate text-lg font-semibold tracking-tight text-text-white">
             <Link
               href={`/workspace/${workspace.id}`}
-              className="outline-none after:absolute after:inset-0 after:z-10 after:rounded-2xl focus-visible:after:ring-2 focus-visible:after:ring-border-focus-ring"
+              className="outline-none after:absolute after:inset-0 after:z-10 after:rounded-3xl focus-visible:after:ring-2 focus-visible:after:ring-border-focus-ring"
             >
               <span className="relative">{workspace.title}</span>
             </Link>
@@ -223,7 +223,7 @@ export function DashboardClient({
       <header className="flex flex-col gap-2">
         <h1 className="text-2xl font-semibold tracking-tight text-text-primary sm:text-3xl md:text-4xl">
           {greeting}
-          {firstName && <>, <span className="text-accent-600">{firstName}</span></>}
+          {firstName && <>, <span className="text-text-accent">{firstName}</span></>}
         </h1>
         {totalCount > 0 && (
           <p className="text-body-regular text-text-secondary">
@@ -279,9 +279,9 @@ export function DashboardClient({
             <button
               type="button"
               onClick={() => setCreateOpen(true)}
-              className="group flex min-h-44 cursor-pointer flex-col items-start justify-between rounded-2xl border-2 border-dashed border-text-tertiary/45 bg-background-full/65 p-4 text-start shadow-sm transition-colors hover:border-text-secondary hover:bg-background-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring sm:min-h-48 sm:p-5"
+              className="group flex min-h-44 cursor-pointer flex-col items-start justify-between rounded-3xl border-2 border-dashed border-border-button-hover bg-background-full/65 p-4 text-start shadow-sm transition-colors hover:border-text-secondary hover:bg-background-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring sm:min-h-48 sm:p-5"
             >
-              <span className="grid size-10 place-items-center rounded-xl border border-border-button-hover bg-background-secondary-default shadow-xs sm:size-11">
+              <span className="grid size-10 place-items-center rounded-2xl border border-border-button-hover bg-background-secondary-default text-foreground-icon-primary shadow-xs sm:size-11">
                 <Add01Icon className="size-5" strokeWidth={2.2} />
               </span>
               <span className="text-lg font-semibold tracking-tight text-text-primary">New Workspace</span>

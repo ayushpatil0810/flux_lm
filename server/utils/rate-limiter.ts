@@ -3,7 +3,7 @@ import { Redis } from "@upstash/redis";
 import { ApiError } from "./api-error";
 import { env } from "@/lib/env";
 
-export interface RateLimitConfig {
+interface RateLimitConfig {
   /** Maximum number of requests allowed in the time window. */
   maxRequests: number;
   /** Time window duration in milliseconds. */

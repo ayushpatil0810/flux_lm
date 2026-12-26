@@ -2,10 +2,16 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { BrainIcon, Logout01Icon } from "@/components/foundations/icons";
+import {
+  BrainIcon,
+  GridViewIcon,
+  Logout01Icon,
+  Settings02Icon,
+} from "@/components/foundations/icons";
 
 import { authClient } from "@/lib/auth-client";
-import { getInitials } from "@/lib/utils";
+import { getDiceBearAvatarUrl, getInitials } from "@/lib/utils";
+import { ThemeToggle } from "@/components/application/theme/theme-toggle";
 import { Avatar } from "@/components/base/avatar/avatar";
 import {
   Dropdown,
@@ -19,10 +25,12 @@ import { toast } from "@/components/base/toast/toast";
 import { ChevronUpDownSmall } from "@/components/foundations/icons/chevrons";
 import { cx } from "@/utils/cx";
 
-export interface FluxUserMenuProps {
+interface FluxUserMenuProps {
   variant?: "sidebar" | "compact";
   collapsed?: boolean;
   onMemoriesOpen?: () => void;
+  onSettingsOpen?: () => void;
+  showWorkspaceActions?: boolean;
   className?: string;
 }
 
@@ -30,6 +38,8 @@ export function FluxUserMenu({
   variant = "sidebar",
   collapsed = false,
   onMemoriesOpen,
+  onSettingsOpen,
+  showWorkspaceActions = false,
   className,
 }: FluxUserMenuProps) {
   const router = useRouter();
@@ -65,6 +75,10 @@ export function FluxUserMenu({
   if (!user) return null;
 
   const initials = getInitials(user.name, user.email);
+  const diceBearUrl = getDiceBearAvatarUrl(
+    user.id || user.email || user.name || "flux",
+  );
+  const avatarSrc = user.image?.trim() || diceBearUrl;
 
   return (
     <Dropdown isOpen={isOpen} onOpenChange={setIsOpen}>
@@ -84,7 +98,8 @@ export function FluxUserMenu({
           <Avatar
             size="md"
             color="blue"
-            src={user.image ?? undefined}
+            src={avatarSrc}
+            fallbackSrc={diceBearUrl}
             alt={user.name ?? "Account"}
             initials={initials}
           />
@@ -117,7 +132,8 @@ export function FluxUserMenu({
           <Avatar
             size="md"
             color="blue"
-            src={user.image ?? undefined}
+            src={avatarSrc}
+            fallbackSrc={diceBearUrl}
             alt={user.name ?? "Account"}
             initials={initials}
           />
@@ -133,23 +149,62 @@ export function FluxUserMenu({
 
         <DropdownDivider />
 
-        {onMemoriesOpen ? (
-          <>
+        {showWorkspaceActions ? (
+          <div className="sm:hidden">
             <DropdownItem
               onSelect={() => {
                 setIsOpen(false);
-                onMemoriesOpen();
+                router.push("/dashboard");
               }}
             >
-              <BrainIcon
+              <GridViewIcon
                 className="size-4 shrink-0 text-foreground-icon-secondary"
                 aria-hidden
               />
-              <span>Memories</span>
+              <span>All workspaces</span>
             </DropdownItem>
-            <DropdownDivider />
-          </>
+            {onSettingsOpen ? (
+              <DropdownItem
+                onSelect={() => {
+                  setIsOpen(false);
+                  onSettingsOpen();
+                }}
+              >
+                <Settings02Icon
+                  className="size-4 shrink-0 text-foreground-icon-secondary"
+                  aria-hidden
+                />
+                <span>Workspace settings</span>
+              </DropdownItem>
+            ) : null}
+          </div>
         ) : null}
+
+        {onMemoriesOpen ? (
+          <DropdownItem
+            onSelect={() => {
+              setIsOpen(false);
+              onMemoriesOpen();
+            }}
+          >
+            <BrainIcon
+              className="size-4 shrink-0 text-foreground-icon-secondary"
+              aria-hidden
+            />
+            <span>Memories</span>
+          </DropdownItem>
+        ) : null}
+
+        {showWorkspaceActions ? (
+          <div className="flex items-center justify-between gap-2 px-2 py-1.5 sm:hidden">
+            <span className="text-body-2-medium text-text-secondary">
+              Theme
+            </span>
+            <ThemeToggle appearance="segmented" size="small" />
+          </div>
+        ) : null}
+
+        {onMemoriesOpen || showWorkspaceActions ? <DropdownDivider /> : null}
 
         <DropdownItem
           onSelect={() => {

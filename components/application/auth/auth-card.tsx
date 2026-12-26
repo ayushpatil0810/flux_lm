@@ -14,13 +14,6 @@ import { SOCIAL_PROVIDERS, type SocialProvider } from "@/components/base/social-
 import { useTemplateCopy } from "@/components/foundations/template-copy/template-copy";
 import { cx } from "@/utils/cx";
 
-// Re-exported so `media` has a batteries-included option and the registry
-// installs it alongside the card. Nothing here imports it otherwise.
-export {
-  AuthMediaCarousel,
-  type AuthMediaSlide,
-} from "@/components/application/auth/auth-media-carousel";
-
 /**
  * Sign-in and sign-up cards built on the social buttons.
  *
@@ -52,10 +45,10 @@ export {
  * about it. Pass `onSubmit` and `onProvider`, or swap the CTA for your own.
  */
 
-export type AuthLayout = "stacked" | "inline" | "grid";
+type AuthLayout = "stacked" | "inline" | "grid";
 export type AuthMode = "signin" | "signup" | "verify";
 
-export interface AuthCardProps {
+interface AuthCardProps {
   /**
    * `signin` (default), `signup`, or `verify` for the one-time-code step.
    * `verify` swaps the email fields for OTP boxes and drops the providers:

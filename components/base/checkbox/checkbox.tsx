@@ -28,7 +28,7 @@ import type { CheckboxSize } from "./checkbox-glyph";
  * indeterminate, label association when `children` is passed.
  */
 
-export interface CheckboxProps extends Omit<AriaCheckboxProps, "children"> {
+interface CheckboxProps extends Omit<AriaCheckboxProps, "children"> {
   children?: ReactNode;
   size?: CheckboxSize;
   ref?: Ref<HTMLLabelElement>;

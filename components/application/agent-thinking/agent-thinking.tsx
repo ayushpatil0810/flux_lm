@@ -21,10 +21,10 @@ import { cx } from "@/utils/cx";
  * back to static rendering under `prefers-reduced-motion` (see globals.css).
  */
 
-export type AgentThinkingVariant = "wave" | "spin" | "stars" | "infinity";
-export type AgentThinkingTone = "subtle" | "default" | "primary" | "accent";
+type AgentThinkingVariant = "wave" | "spin" | "stars" | "infinity";
+type AgentThinkingTone = "subtle" | "default" | "primary" | "accent";
 
-export interface AgentThinkingProps {
+interface AgentThinkingProps {
   variant?: AgentThinkingVariant;
   /** Status label, e.g. "Thinking" or "Searching the docs". */
   label?: string;

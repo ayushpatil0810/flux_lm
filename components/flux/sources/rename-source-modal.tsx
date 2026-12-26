@@ -14,7 +14,7 @@ import {
 } from "@/components/base/modal/modal";
 import { toast } from "@/components/base/toast/toast";
 
-export interface RenameSourceModalProps {
+interface RenameSourceModalProps {
   workspaceId: string;
   source: Source | null;
   onClose: () => void;

@@ -7,7 +7,6 @@ import type { ArtifactType } from "@/lib/api";
 import { useArtifacts } from "@/hooks/use-artifacts";
 import { Button } from "@/components/base/buttons/button";
 import { Tooltip, TooltipTrigger } from "@/components/base/tooltip/tooltip";
-import { AddArtifactMenu } from "@/components/flux/artifacts/add-artifact-menu";
 import { ArtifactConfigModal } from "@/components/flux/artifacts/artifact-config-modal";
 import {
   ARTIFACT_TYPE_COLOR_CLASSES,
@@ -16,7 +15,7 @@ import {
   ARTIFACT_TYPE_ORDER,
 } from "@/components/flux/artifacts/artifact-meta";
 
-export interface FluxArtifactsRailProps {
+interface FluxArtifactsRailProps {
   workspaceId: string;
   onExpand: () => void;
   onPreviewArtifact: (id: string) => void;
@@ -45,8 +44,6 @@ export function FluxArtifactsRail({
           />
           <Tooltip placement="left">Expand artifacts (⌘J)</Tooltip>
         </TooltipTrigger>
-
-        <AddArtifactMenu iconOnly onSelect={setActiveType} />
 
         <div className="my-1 h-px w-6 bg-separator-border" />
 

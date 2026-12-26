@@ -30,7 +30,7 @@ interface RawEdge {
   target: string;
 }
 
-export interface MindmapFlowProps {
+interface MindmapFlowProps {
   nodes: RawNode[];
   edges: RawEdge[];
   className?: string;
@@ -324,7 +324,7 @@ export function MindmapFlow({
         />
         <Controls
           showInteractive={false}
-          className="flux-map-controls overflow-hidden rounded-lg border border-border-button-default shadow-sm"
+          className="flux-map-controls overflow-hidden rounded-xl border border-border-button-default shadow-sm"
         />
       </ReactFlow>
     </div>

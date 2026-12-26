@@ -1,5 +1,6 @@
+"use client";
 /* eslint-disable @next/next/no-img-element */
-import type { HTMLAttributes, Ref } from "react";
+import { useState, type HTMLAttributes, type Ref } from "react";
 import { cx, sortCx } from "@/utils/cx";
 
 /**
@@ -26,8 +27,10 @@ type AvatarColor = "neutral" | "blue" | "lime" | "pink";
 export interface AvatarProps extends HTMLAttributes<HTMLSpanElement> {
   size?: AvatarSize;
   color?: AvatarColor;
-  /** Photo URL. Wins over `initials`. */
+  /** Photo URL. Wins over `fallbackSrc` and `initials`. */
   src?: string;
+  /** Fallback image URL if `src` is missing or fails to load. */
+  fallbackSrc?: string;
   alt?: string;
   /** Fallback initials, e.g. "M". */
   initials?: string;
@@ -54,25 +57,40 @@ export function Avatar({
   size = "md",
   color = "neutral",
   src,
+  fallbackSrc,
   alt,
   initials,
   className,
   ref,
   ...props
 }: AvatarProps) {
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const [failedFallbackSrc, setFailedFallbackSrc] = useState<string | null>(null);
+
+  const activeSrc =
+    src && failedSrc !== src
+      ? src
+      : fallbackSrc && failedFallbackSrc !== fallbackSrc
+        ? fallbackSrc
+        : undefined;
+
   return (
     <span
       ref={ref}
       className={cx(styles.base, styles.size[size], styles.color[color], className)}
       {...props}
     >
-      {src ? (
+      {activeSrc ? (
         <img
-          src={src}
+          src={activeSrc}
           alt={alt ?? ""}
           loading="lazy"
           decoding="async"
           className="size-full object-cover"
+          onError={() => {
+            if (activeSrc === src && src) setFailedSrc(src);
+            else if (fallbackSrc) setFailedFallbackSrc(fallbackSrc);
+          }}
         />
       ) : (
         initials

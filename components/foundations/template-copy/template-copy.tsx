@@ -2,22 +2,22 @@
 
 import { cloneElement, createContext, isValidElement, useContext, useMemo, type ReactNode } from "react";
 
-export type TemplateCopyTranslator = (text: string) => string;
+type TemplateCopyTranslator = (text: string) => string;
 type CopySettings = { translate: TemplateCopyTranslator; render?: <T>(node: T) => T };
 const CopyContext = createContext<CopySettings | null>(null);
 const MenuContext = createContext<ReactNode>(null);
 
 /** Optional application language control shared by template account menus. */
-export function TemplateMenuProvider({ languageSelector, children }: { languageSelector?: ReactNode; children: ReactNode }) {
+function TemplateMenuProvider({ languageSelector, children }: { languageSelector?: ReactNode; children: ReactNode }) {
   return <MenuContext.Provider value={languageSelector ?? null}>{children}</MenuContext.Provider>;
 }
 
-export function useTemplateLanguageSelector() {
+function useTemplateLanguageSelector() {
   return useContext(MenuContext);
 }
 
 /** Optional application copy for templates. Without a provider, source copy is unchanged. */
-export function TemplateCopyProvider({ translate, render, children }: CopySettings & { children: ReactNode }) {
+function TemplateCopyProvider({ translate, render, children }: CopySettings & { children: ReactNode }) {
   const settings = useMemo(() => ({ translate, render }), [translate, render]);
   return <CopyContext.Provider value={settings}>{children}</CopyContext.Provider>;
 }
@@ -33,7 +33,7 @@ const dataText = new Set(["label", "title", "description", "subtitle", "header",
 const renderProps = new Set(["children", "cell", "header", "formatter", "tickFormatter", "labelFormatter", "renderItem", "node", "link", "tick", "label", "content", "renderValue"]);
 
 /** Translate rendered copy while preserving React nodes, collection IDs and callbacks. */
-export function translateTemplateCopy<T>(value: T, translate: TemplateCopyTranslator): T {
+function translateTemplateCopy<T>(value: T, translate: TemplateCopyTranslator): T {
   function visit(value: unknown, data = false): unknown {
     if (typeof value === "string") return data ? value : translate(value);
     if (Array.isArray(value)) {

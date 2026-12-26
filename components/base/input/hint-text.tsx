@@ -16,7 +16,7 @@ import { cx } from "@/utils/cx";
  *   - 1px top padding to align with the field's bottom edge
  */
 
-export interface HintTextProps extends AriaTextProps {
+interface HintTextProps extends AriaTextProps {
   children: ReactNode;
   isInvalid?: boolean;
   ref?: Ref<HTMLElement>;

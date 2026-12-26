@@ -107,7 +107,7 @@ function defaultConfig(type: ArtifactType): ArtifactConfig {
   }
 }
 
-export interface ArtifactConfigModalProps {
+interface ArtifactConfigModalProps {
   workspaceId: string;
   type: ArtifactType | null;
   onOpenChange: (open: boolean) => void;

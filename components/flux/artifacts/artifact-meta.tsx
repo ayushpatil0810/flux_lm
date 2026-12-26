@@ -51,12 +51,12 @@ export const ARTIFACT_TYPE_ORDER: ArtifactType[] = [
 ];
 
 export const ARTIFACT_TYPE_COLOR_CLASSES: Record<ArtifactType, string> = {
-  SUMMARY: "text-chart-4-active",
-  TAKEAWAYS: "text-chart-7-active",
-  FLASHCARDS: "text-chart-5-active",
-  QUIZ: "text-chart-3-active",
-  MINDMAP: "text-chart-1-active",
-  REPORT: "text-chart-8-active",
+  SUMMARY: "text-status-blue-text",
+  TAKEAWAYS: "text-status-lime-text",
+  FLASHCARDS: "text-status-purple-text",
+  QUIZ: "text-status-rose-text",
+  MINDMAP: "text-status-cyan-text",
+  REPORT: "text-status-orange-text",
 };
 
 export function cleanArtifactTitle(title: string): string {

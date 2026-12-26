@@ -59,7 +59,7 @@ import { useDismissOnOutsidePress, useTriggerToggle } from "@/utils/use-dismiss-
  * it tighten to match, so nothing needs a className of its own.
  */
 
-export type DropdownVariant = "comfortable" | "compact";
+type DropdownVariant = "comfortable" | "compact";
 
 /** The panel's density, read by the rows, groups and dividers inside it. */
 const DropdownVariantContext = createContext<DropdownVariant>("comfortable");
@@ -73,7 +73,7 @@ interface DropdownContextValue {
 
 const DropdownContext = createContext<DropdownContextValue | null>(null);
 
-export interface DropdownProps {
+interface DropdownProps {
   isOpen?: boolean;
   onOpenChange?: (isOpen: boolean) => void;
   /** Trigger (a DropdownTrigger) followed by a DropdownPopover. */
@@ -130,7 +130,7 @@ export function DropdownTrigger({ className, ...props }: ComponentProps<typeof A
 
 /* ------------------------------------------------------------------- panel */
 
-export interface DropdownPopoverProps
+interface DropdownPopoverProps
   extends Pick<ComponentProps<typeof AriaPopover>, "placement" | "offset" | "crossOffset"> {
   "aria-label": string;
   /** Extra classes on the panel — e.g. a width override (default w-[266px]). */
@@ -183,7 +183,7 @@ export function DropdownPopover({
 
 /* ----------------------------------------------------------------- content */
 
-export interface DropdownGroupProps {
+interface DropdownGroupProps {
   /** Muted body-medium heading above the rows. */
   label?: string;
   className?: string;
@@ -203,7 +203,7 @@ export function DropdownGroup({ label, className, children }: DropdownGroupProps
   );
 }
 
-export interface DropdownItemProps {
+interface DropdownItemProps {
   /** Highlights the row like the hover state (current selection). */
   selected?: boolean;
   onSelect?: () => void;

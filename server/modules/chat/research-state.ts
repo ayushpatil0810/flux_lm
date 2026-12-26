@@ -6,7 +6,7 @@ export const MAX_ROUNDS = 2;
 export const MAX_QUERIES_PER_ROUND = 3;
 export const MAX_EVIDENCE = 18;
 
-export const taskSchema = z.object({
+const taskSchema = z.object({
   kind: z.enum(["workspace", "web"]),
   query: z.string().trim().min(1).max(600),
   sourceIds: z.array(z.string()).max(6),

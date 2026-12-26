@@ -61,7 +61,7 @@ const FILE_TYPE_MAP: Record<FileExtension, FileTypeInfo> = {
     label: "Word Document",
     mime: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
     icon: Doc01Icon,
-    colorClass: "text-accent-600",
+    colorClass: "text-text-accent",
   },
   xlsx: {
     label: "Excel Spreadsheet",
@@ -73,13 +73,13 @@ const FILE_TYPE_MAP: Record<FileExtension, FileTypeInfo> = {
     label: "PowerPoint Presentation",
     mime: "application/vnd.openxmlformats-officedocument.presentationml.presentation",
     icon: Presentation01Icon,
-    colorClass: "text-chart-4",
+    colorClass: "text-status-orange-text",
   },
   md: {
     label: "Markdown",
     mime: "text/markdown",
     icon: TextSquareIcon,
-    colorClass: "text-chart-5",
+    colorClass: "text-status-purple-text",
   },
   txt: {
     label: "Plain Text",
@@ -91,10 +91,10 @@ const FILE_TYPE_MAP: Record<FileExtension, FileTypeInfo> = {
 
 const FORMAT_BADGES = [
   { icon: Pdf01Icon, label: "PDF", colorClass: "text-text-error-primary" },
-  { icon: Doc01Icon, label: "Word", colorClass: "text-accent-600" },
+  { icon: Doc01Icon, label: "Word", colorClass: "text-text-accent" },
   { icon: Xls01Icon, label: "Excel", colorClass: "text-state-success-text" },
-  { icon: Presentation01Icon, label: "PowerPoint", colorClass: "text-chart-4" },
-  { icon: TextSquareIcon, label: "Markdown", colorClass: "text-chart-5" },
+  { icon: Presentation01Icon, label: "PowerPoint", colorClass: "text-status-orange-text" },
+  { icon: TextSquareIcon, label: "Markdown", colorClass: "text-status-purple-text" },
   {
     icon: Note01Icon,
     label: "Text",
@@ -173,7 +173,7 @@ function submitInBackground<TInput>(
   });
 }
 
-export interface ImportSourceModalProps {
+interface ImportSourceModalProps {
   workspaceId: string;
   isOpen: boolean;
   onOpenChange: (open: boolean) => void;

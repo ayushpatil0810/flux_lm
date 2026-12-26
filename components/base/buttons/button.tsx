@@ -62,7 +62,7 @@ type IconComponent = ComponentType<{
  * What an icon-only button needs in place of visible text. Applied by
  * `Button` / `ButtonLink` when `iconOnly` is the literal `true`.
  */
-export type IconOnlyAccessibleName =
+type IconOnlyAccessibleName =
   | { "aria-label"?: string; "aria-labelledby": string }
   | { "aria-label": string; "aria-labelledby"?: string };
 
@@ -81,7 +81,7 @@ export interface ButtonProps
   ref?: Ref<HTMLButtonElement>;
 }
 
-export interface ButtonLinkProps
+interface ButtonLinkProps
   extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "children"> {
   variant?: ButtonVariant;
   size?: ButtonSize;
@@ -97,7 +97,7 @@ const styles = sortCx({
     "inline-flex items-center justify-center gap-0.5 whitespace-nowrap overflow-hidden",
     "font-sans select-none cursor-pointer",
     "button-press-motion",
-    "outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-border-focus-ring",
+    "outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background-full focus-visible:ring-border-focus-ring",
     "disabled:cursor-not-allowed aria-disabled:cursor-not-allowed",
   ].join(" "),
 
@@ -105,7 +105,7 @@ const styles = sortCx({
   size: {
     medium: "h-9 rounded-2lg p-2 text-body-medium",
     small:  "h-8 rounded-lg px-2 py-1.5 text-body-medium",
-    xs:     "h-6 rounded-sm px-2 text-caption-1-semibold",
+    xs:     "h-6 rounded-md px-2 text-caption-1-semibold",
   },
 
   // Icon-only override:
@@ -137,9 +137,9 @@ const styles = sortCx({
 
   variant: {
     primary: [
-      "bg-button-primary text-text-white shadow-xs",
-      "disabled:text-button-primary-disabled-foreground disabled:shadow-none",
-      "aria-disabled:text-button-primary-disabled-foreground aria-disabled:shadow-none",
+      "bg-button-primary text-text-white ring-1 ring-button-primary-ring",
+      "disabled:ring-0 disabled:text-button-primary-disabled-foreground disabled:shadow-none",
+      "aria-disabled:ring-0 aria-disabled:text-button-primary-disabled-foreground aria-disabled:shadow-none",
     ].join(" "),
     danger: [
       "bg-button-danger text-text-white shadow-xs",
@@ -200,7 +200,7 @@ export function Button<P extends ButtonProps>({
 }
 
 /** Anchor counterpart to Button for navigational actions. */
-export function ButtonLink<P extends ButtonLinkProps>({
+function ButtonLink<P extends ButtonLinkProps>({
   variant = "primary",
   size = "medium",
   iconOnly = false,
@@ -233,6 +233,3 @@ export function ButtonLink<P extends ButtonLinkProps>({
     </a>
   );
 }
-
-/** Style maps, exported for advanced composition and the dev Design Tuner. */
-export const buttonStyles = styles;

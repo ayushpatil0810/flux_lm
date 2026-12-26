@@ -14,7 +14,7 @@ export default function DashboardLoading() {
         {Array.from({ length: 3 }, (_, index) => (
           <Skeleton
             key={index}
-            className="min-h-44 rounded-2xl border border-border-button-default sm:min-h-48"
+            className="min-h-44 rounded-3xl border border-border-button-default sm:min-h-48"
           />
         ))}
       </div>

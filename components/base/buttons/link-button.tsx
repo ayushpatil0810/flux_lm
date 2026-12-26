@@ -43,21 +43,21 @@ interface LinkButtonBaseProps {
   disabled?: boolean;
 }
 
-export interface LinkButtonAnchorProps
+interface LinkButtonAnchorProps
   extends LinkButtonBaseProps,
     Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "children" | "className"> {
   href: string;
   ref?: Ref<HTMLAnchorElement>;
 }
 
-export interface LinkButtonButtonProps
+interface LinkButtonButtonProps
   extends LinkButtonBaseProps,
     Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children" | "className"> {
   href?: undefined;
   ref?: Ref<HTMLButtonElement>;
 }
 
-export type LinkButtonProps = LinkButtonAnchorProps | LinkButtonButtonProps;
+type LinkButtonProps = LinkButtonAnchorProps | LinkButtonButtonProps;
 
 const styles = sortCx({
   base: [
@@ -65,7 +65,7 @@ const styles = sortCx({
     "font-sans select-none cursor-pointer rounded-sm",
     "underline-offset-3 hover:underline",
     "transition-colors duration-150 ease",
-    "outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-border-focus-ring",
+    "outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background-full focus-visible:ring-border-focus-ring",
     "disabled:cursor-not-allowed disabled:no-underline aria-disabled:cursor-not-allowed aria-disabled:no-underline",
   ].join(" "),
 
@@ -85,7 +85,7 @@ const styles = sortCx({
     // Hover keeps the resting color — the underline is the hover cue; only
     // the press darkens.
     primary: [
-      "text-accent-600 active:text-accent-800",
+      "text-text-accent active:text-text-accent-active",
       "disabled:text-text-tertiary aria-disabled:text-text-tertiary",
     ].join(" "),
     secondary: [
@@ -138,4 +138,4 @@ export function LinkButton({
 }
 
 /** Style maps, exported for advanced composition and the dev Design Tuner. */
-export const linkButtonStyles = styles;
+const linkButtonStyles = styles;

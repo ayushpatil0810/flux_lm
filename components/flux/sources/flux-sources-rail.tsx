@@ -1,15 +1,16 @@
 "use client";
 
 import * as React from "react";
-import { Add01Icon, BookOpen01Icon, PanelLeftIcon } from "@/components/foundations/icons";
+import { BookOpen01Icon, PanelLeftIcon } from "@/components/foundations/icons";
 
 import { useSources } from "@/hooks/use-sources";
 import { Counter } from "@/components/base/badges/counter";
 import { Button } from "@/components/base/buttons/button";
 import { Tooltip, TooltipTrigger } from "@/components/base/tooltip/tooltip";
+import { AddSourceButton } from "@/components/flux/sources/add-source-button";
 import { useWorkspacePanel } from "@/components/flux/workspace/workspace-panel-context";
 
-export interface FluxSourcesRailProps {
+interface FluxSourcesRailProps {
   workspaceId: string;
   onExpand: () => void;
 }
@@ -37,14 +38,7 @@ export function FluxSourcesRail({
       </TooltipTrigger>
 
       <TooltipTrigger delay={300}>
-        <Button
-          variant="primary"
-          size="small"
-          iconOnly
-          leadingIcon={Add01Icon}
-          aria-label="Add source"
-          onClick={() => setImportDialogOpen(true)}
-        />
+        <AddSourceButton iconOnly onClick={() => setImportDialogOpen(true)} />
         <Tooltip placement="right">Add source</Tooltip>
       </TooltipTrigger>
 

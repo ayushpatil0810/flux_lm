@@ -22,7 +22,7 @@ function getPineconeIndex(client = pinecone) {
   return client.index(indexName);
 }
 
-export interface PineconeVectorItem {
+interface PineconeVectorItem {
   id: string;
   values: number[];
   metadata: {
@@ -68,7 +68,7 @@ export async function upsertVectors(
   }
 }
 
-export interface VectorQueryOptions {
+interface VectorQueryOptions {
   vector: number[];
   workspaceId: string;
   sourceIds?: string[];

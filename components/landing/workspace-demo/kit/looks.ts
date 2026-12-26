@@ -12,7 +12,7 @@ export type Fidelity = 'minimal' | 'standard' | 'realistic'
 /** wide: the design size. compact: the smaller design used below `compact.below`. */
 export type Layout = 'wide' | 'compact'
 
-export type Look = { theme: Theme; palette: Palette; fidelity: Fidelity; layout: Layout }
+type Look = { theme: Theme; palette: Palette; fidelity: Fidelity; layout: Layout }
 
 export const LookContext = createContext<Look>({
   theme: 'light',

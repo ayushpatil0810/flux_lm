@@ -1,6 +1,6 @@
 import { CHUNK_OVERLAP, CHUNK_SIZE } from "@/lib/constants";
 
-export type TextChunk = {
+type TextChunk = {
   index: number;
   content: string;
   metadata?: Record<string, unknown>;

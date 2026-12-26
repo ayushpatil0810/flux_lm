@@ -2,7 +2,6 @@ import * as React from "react";
 import {
   Xls01Icon,
   Pdf01Icon,
-  File02Icon,
   Doc01Icon,
   Globe02Icon,
   TextSquareIcon,
@@ -14,7 +13,7 @@ import {
 import type { Source, SourceType } from "@/lib/api";
 import { cx } from "@/utils/cx";
 
-export type SourceFormat =
+type SourceFormat =
   | "pdf"
   | "xlsx"
   | "pptx"
@@ -84,7 +83,7 @@ export function SourceTypeIcon({
     case "website":
       return (
         <Globe02Icon
-          className={cx("size-4.5 shrink-0 text-accent-600", className)}
+          className={cx("size-4.5 shrink-0 text-text-accent", className)}
           aria-hidden
         />
       );
@@ -98,7 +97,7 @@ export function SourceTypeIcon({
     case "docx":
       return (
         <Doc01Icon
-          className={cx("size-4.5 shrink-0 text-accent-600", className)}
+          className={cx("size-4.5 shrink-0 text-text-accent", className)}
           aria-hidden
         />
       );
@@ -112,14 +111,14 @@ export function SourceTypeIcon({
     case "pptx":
       return (
         <Presentation01Icon
-          className={cx("size-4.5 shrink-0 text-chart-4", className)}
+          className={cx("size-4.5 shrink-0 text-status-orange-text", className)}
           aria-hidden
         />
       );
     case "md":
       return (
         <TextSquareIcon
-          className={cx("size-4.5 shrink-0 text-chart-5", className)}
+          className={cx("size-4.5 shrink-0 text-status-purple-text", className)}
           aria-hidden
         />
       );
@@ -132,5 +131,3 @@ export function SourceTypeIcon({
       );
   }
 }
-
-export { File02Icon };

@@ -19,7 +19,7 @@ import {
 import { toast } from "@/components/base/toast/toast";
 import { cleanArtifactTitle } from "@/components/flux/artifacts/artifact-meta";
 
-export interface RenameArtifactModalProps {
+interface RenameArtifactModalProps {
   workspaceId: string;
   artifact: LearningArtifact | null;
   onClose: () => void;

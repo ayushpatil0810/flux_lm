@@ -5,7 +5,7 @@ import { env } from "@/lib/env";
 
 const log = logger.child({ module: "YouTube" });
 
-export interface YoutubeTranscriptResult {
+interface YoutubeTranscriptResult {
   videoId: string;
   videoUrl: string;
   title: string;

@@ -133,7 +133,7 @@ export default function LoginPage() {
             error ? (
               <div
                 role="alert"
-                className="mt-3 rounded-xl border border-border-error-default bg-background-tertiary-error px-3 py-2 text-body-2-medium text-text-error-primary"
+                className="mt-3 rounded-2xl border border-border-error-default bg-background-tertiary-error px-3 py-2 text-body-2-medium text-text-error-primary"
               >
                 {error}
               </div>

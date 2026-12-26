@@ -22,15 +22,13 @@ export type SourceStatus = "PENDING" | "PROCESSING" | "READY" | "FAILED";
 export type ArtifactType =
   "SUMMARY" | "TAKEAWAYS" | "FLASHCARDS" | "QUIZ" | "MINDMAP" | "REPORT";
 
-export type ArtifactStatus = "PENDING" | "PROCESSING" | "READY" | "FAILED";
+type ArtifactStatus = "PENDING" | "PROCESSING" | "READY" | "FAILED";
 
-export type MessageRole = "USER" | "ASSISTANT";
+type MessageRole = "USER" | "ASSISTANT";
 
 export type {
   CitationMetadata,
   LearningArtifactContent,
-  LearningArtifactMetadata,
-  SourceMetadata,
 };
 
 export interface Workspace {
@@ -112,7 +110,7 @@ export interface SourceListFilters {
 }
 
 /** Minimal UI message shape accepted by the streaming chat endpoint. */
-export interface ChatRequestMessage {
+interface ChatRequestMessage {
   id?: string;
   role: "system" | "user" | "assistant";
   parts: Array<{ type: string; text?: string } & Record<string, unknown>>;

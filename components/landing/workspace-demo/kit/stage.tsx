@@ -15,12 +15,12 @@ import { clamp, easeInOutCubic, isDev, warn } from './util'
 // the look context looks.ts.
 
 /** loop: repeats while on screen. once: plays when first seen, then holds the end. hover: plays while the pointer is over it, settles back when it leaves; on a screen with no hover (a phone) it plays once. */
-export type Play = 'loop' | 'once' | 'hover'
+type Play = 'loop' | 'once' | 'hover'
 
 /** Design tokens for a look: `--ss-accent`, `--ss-radius-md`, `--ss-font` and the rest. */
-export type LookTokens = { [token: `--ss-${string}`]: string }
+type LookTokens = { [token: `--ss-${string}`]: string }
 
-export interface StageProps<S> {
+interface StageProps<S> {
   /** Design size. The stage scales down to fit its container, and only grows past it with `fill`. */
   width: number
   height: number

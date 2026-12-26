@@ -34,7 +34,7 @@ export const r2Client = new S3Client({
   },
 });
 
-export interface UploadFileOptions {
+interface UploadFileOptions {
   key: string;
   body: Buffer | Uint8Array | Blob | ArrayBuffer;
   contentType: string;

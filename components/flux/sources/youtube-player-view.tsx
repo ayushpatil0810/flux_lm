@@ -437,7 +437,7 @@ export function YouTubePlayerView({
                         className={cx(
                           "shrink-0 rounded-md px-1.5 py-0.5 font-mono text-caption-1-medium select-none",
                           isActive
-                            ? "bg-accent-50 text-accent-700"
+                            ? "bg-badge-new-background text-badge-new-text"
                             : "bg-background-primary-default text-text-tertiary group-hover:text-text-primary",
                         )}
                       >

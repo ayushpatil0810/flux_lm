@@ -1,10 +1,10 @@
 import type { HTMLAttributes, ReactNode, Ref } from "react";
 import { cx, sortCx } from "@/utils/cx";
 
-export type DividerVariant = "single" | "double" | "fill";
-export type DividerAlign = "start" | "center" | "end";
+type DividerVariant = "single" | "double" | "fill";
+type DividerAlign = "start" | "center" | "end";
 
-export interface DividerProps
+interface DividerProps
   extends Omit<HTMLAttributes<HTMLDivElement>, "children"> {
   /** Single hairline, two framing hairlines, or a soft filled strip. */
   variant?: DividerVariant;

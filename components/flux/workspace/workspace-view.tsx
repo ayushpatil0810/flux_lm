@@ -17,11 +17,10 @@ import {
   useWorkspacePanel,
   useWorkspacePreview,
 } from "@/components/flux/workspace/workspace-panel-context";
-import { WorkspaceTopbar } from "@/components/flux/workspace/workspace-topbar";
 import { EditWorkspaceModal } from "@/components/flux/workspaces/edit-workspace-modal";
 import { cx } from "@/utils/cx";
 
-export interface WorkspaceViewProps {
+interface WorkspaceViewProps {
   workspaceId: string;
 }
 
@@ -62,13 +61,7 @@ export function WorkspaceView({ workspaceId }: WorkspaceViewProps) {
 
   return (
     <div className="flux-workspace flex h-dvh w-full flex-col overflow-hidden bg-background-full">
-      <WorkspaceTopbar
-        workspaceId={workspaceId}
-        onOpenSettings={() => setSettingsOpen(true)}
-        onOpenMemories={() => setMemoriesOpen(true)}
-      />
-
-      <div className="relative flex min-h-0 flex-1 overflow-hidden px-2 pt-1 pb-2 sm:px-3 sm:pb-3">
+      <div className="relative flex min-h-0 flex-1 overflow-hidden p-2 sm:p-3">
         <WorkspacePanel side="sources" open={leftOpen} resize={leftResize}>
           {leftOpen ? (
             <FluxSourcesPanel
@@ -203,9 +196,7 @@ function WorkspacePanel({
         data-panel={side}
         className={cx(
           "flux-panel hidden h-full overflow-hidden rounded-3xl bg-background-secondary-default lg:flex",
-          sources
-            ? "border border-border-button-white"
-            : "justify-end",
+          !sources && "justify-end",
         )}
         style={{ "--panel-width": resize.width + "px" } as React.CSSProperties}
       >

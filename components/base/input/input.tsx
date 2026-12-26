@@ -60,7 +60,7 @@ type IconComponent = ComponentType<{
 /*  TextFieldContext                                                           */
 /* -------------------------------------------------------------------------- */
 
-export interface TextFieldContextValue {
+interface TextFieldContextValue {
   size?: InputSize;
   fieldClassName?: string;
   inputClassName?: string;
@@ -113,7 +113,7 @@ TextField.displayName = "TextField";
 /*  InputBase                                                                  */
 /* -------------------------------------------------------------------------- */
 
-export interface InputBaseProps extends Omit<AriaInputProps, "size" | "className"> {
+interface InputBaseProps extends Omit<AriaInputProps, "size" | "className"> {
   size?: InputSize;
   className?: string;
   leadingIcon?: IconComponent;
@@ -172,10 +172,10 @@ const inputStyles = sortCx({
  * for fields that lay their <input> out themselves inside the shell
  * (ComboBox's multiple variant wraps it after its tags).
  */
-export const inputElementClassName = inputStyles.input;
+const inputElementClassName = inputStyles.input;
 
 /** The field shell's state for a render-prop className. */
-export interface InputFieldState {
+interface InputFieldState {
   isFocusWithin: boolean;
   isHovered: boolean;
   isDisabled: boolean;
@@ -186,7 +186,7 @@ export interface InputFieldState {
  * The field shell's classes for a state. InputBase uses it, and so do fields
  * whose editable part isn't an <input> (Time Field's segments).
  */
-export function inputFieldClassName(
+function inputFieldClassName(
   { isFocusWithin, isHovered, isDisabled, isInvalid }: InputFieldState,
   size: InputSize = "medium",
   hasAddon = false,

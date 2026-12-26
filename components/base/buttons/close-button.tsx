@@ -6,7 +6,7 @@ import { Cancel01Icon } from "@/components/foundations/icons";
 /** Compact circular dismiss control for dialogs, drawers and notifications. */
 type CloseButtonSize = "2xs" | "xs" | "sm" | "md";
 
-export interface CloseButtonProps
+interface CloseButtonProps
   extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children"> {
   size?: CloseButtonSize;
   /** Accessible name — required since there is no visible label. */
@@ -28,7 +28,7 @@ const styles = sortCx({
     "select-none cursor-pointer",
     "transition-colors duration-150 ease",
     "hover:text-text-primary",
-    "outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-border-focus-ring",
+    "outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background-full focus-visible:ring-border-focus-ring",
   ].join(" "),
   container: {
     "2xs": "size-4",

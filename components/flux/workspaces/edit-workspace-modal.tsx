@@ -23,7 +23,7 @@ import { Textarea } from "@/components/base/textarea/textarea";
 import { toast } from "@/components/base/toast/toast";
 import { ConfirmDeleteModal } from "@/components/flux/shared/confirm-delete-modal";
 
-export interface EditWorkspaceModalProps {
+interface EditWorkspaceModalProps {
   workspace: Workspace | null;
   isOpen: boolean;
   onOpenChange: (open: boolean) => void;

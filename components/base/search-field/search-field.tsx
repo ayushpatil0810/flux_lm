@@ -33,7 +33,7 @@ import { cx } from "@/utils/cx";
 
 type IconComponent = ComponentType<{ className?: string; "aria-hidden"?: boolean | "true" | "false" }>;
 
-export interface SearchFieldProps extends Omit<AriaSearchFieldProps, "className" | "children"> {
+interface SearchFieldProps extends Omit<AriaSearchFieldProps, "className" | "children"> {
   label?: ReactNode;
   hint?: ReactNode;
   placeholder?: string;

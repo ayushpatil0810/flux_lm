@@ -6,9 +6,7 @@ import type { DialogRenderProps, ModalOverlayProps } from "react-aria-components
 import {
   ModalBody,
   ModalDialog,
-  ModalFooter,
   ModalHeader,
-  ModalTrigger,
 } from "@/components/base/modal/modal";
 import { useDirection } from "@/components/foundations/direction/direction";
 import { cx, sortCx } from "@/utils/cx";
@@ -43,8 +41,8 @@ import { cx, sortCx } from "@/utils/cx";
  * swaps the slide for a fade.
  */
 
-export type DrawerPlacement = "start" | "end" | "top" | "bottom";
-export type DrawerSize = "sm" | "md" | "lg";
+type DrawerPlacement = "start" | "end" | "top" | "bottom";
+type DrawerSize = "sm" | "md" | "lg";
 
 const styles = sortCx({
   overlay: "group/drawer fixed inset-x-0 top-0 z-100 flex h-(--visual-viewport-height) p-2 sm:p-3",
@@ -97,7 +95,7 @@ const styles = sortCx({
   },
 });
 
-export interface DrawerProps extends Omit<ModalOverlayProps, "children" | "className" | "style"> {
+interface DrawerProps extends Omit<ModalOverlayProps, "children" | "className" | "style"> {
   /** The edge the panel slides in from. `start` and `end` follow the reading direction. */
   placement?: DrawerPlacement;
   /** Width of a start or end drawer: 320, 400 (default), or 600px. */
@@ -144,12 +142,5 @@ export function Drawer({
 
 export {
   ModalBody as DrawerBody,
-  ModalFooter as DrawerFooter,
   ModalHeader as DrawerHeader,
-  ModalTrigger as DrawerTrigger,
 };
-export type {
-  ModalBodyProps as DrawerBodyProps,
-  ModalHeaderProps as DrawerHeaderProps,
-  ModalTriggerProps as DrawerTriggerProps,
-} from "@/components/base/modal/modal";

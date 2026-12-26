@@ -34,9 +34,9 @@ import { cx } from "@/utils/cx";
 
 type IconComponent = ComponentType<{ className?: string; "aria-hidden"?: boolean | "true" | "false" }>;
 
-export type ToastId = string | number;
+type ToastId = string | number;
 
-export interface ToastOptions {
+interface ToastOptions {
   /** Reuse an id to replace a toast that is still showing. */
   id?: ToastId;
   description?: ReactNode;
@@ -130,7 +130,7 @@ function subscribeOwners(listener: () => void) {
   };
 }
 
-export interface ToasterProps {
+interface ToasterProps {
   /** Edge or corner the stack is anchored to. Default `bottom-end`. */
   position?: NotificationPosition;
   /** How many toasts show at once; older ones leave as new ones arrive. Default 3. */
