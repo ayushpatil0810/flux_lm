@@ -1,6 +1,13 @@
-import { and, eq } from "drizzle-orm";
+import { and, desc, eq, sql } from "drizzle-orm";
 import { db } from "@/server/db";
-import { workspace } from "@/server/db/schema";
+import {
+  conversation,
+  learningArtifact,
+  message,
+  source,
+  workspace,
+} from "@/server/db/schema";
+import { hasSourceContent, sourceListMetadata } from "../source/source.repository";
 import { ApiError } from "@/server/utils/api-error";
 import {
   CreateWorkspaceInput,
@@ -33,6 +40,48 @@ export async function getWorkspaceById(id: string, userId: string) {
     throw ApiError.notFound("Workspace not found or access denied");
   }
   return ws;
+}
+
+export const INITIAL_MESSAGE_COUNT = 12;
+
+/** Read the initial panels in one owner-scoped query, including only the active chat. */
+export function getWorkspaceSnapshot(id: string, userId: string) {
+  return db.query.workspace.findFirst({
+    where: and(eq(workspace.id, id), eq(workspace.userId, userId)),
+    with: {
+      sources: {
+        columns: { content: false, metadata: false },
+        extras: {
+          metadata: sourceListMetadata.as("metadata"),
+          hasContent: hasSourceContent.as("has_content"),
+        },
+        orderBy: desc(source.createdAt),
+        limit: 50,
+      },
+      artifacts: {
+        orderBy: [desc(learningArtifact.createdAt), desc(learningArtifact.id)],
+        columns: { content: false },
+        // Keep recent previews instant without sending the entire archive.
+        extras: {
+          content: sql`case when ${learningArtifact.id} in (
+            select id from learning_artifact where workspace_id = ${id}
+            order by created_at desc, id desc limit 6
+          ) then ${learningArtifact.content} end`.as("content"),
+        },
+      },
+      conversations: {
+        columns: { id: true },
+        orderBy: desc(conversation.updatedAt),
+        limit: 1,
+        with: {
+          messages: {
+            orderBy: [desc(message.createdAt), desc(message.id)],
+            limit: INITIAL_MESSAGE_COUNT + 1,
+          },
+        },
+      },
+    },
+  });
 }
 
 /**

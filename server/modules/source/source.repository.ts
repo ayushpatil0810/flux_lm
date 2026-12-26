@@ -1,11 +1,14 @@
 import { db } from "@/server/db";
-import { source } from "@/server/db/schema";
+import { source, workspace } from "@/server/db/schema";
 import { and, desc, eq, ilike, inArray, sql } from "drizzle-orm";
 import {
   CreateSourceInput,
   ListSourcesQuery,
   UpdateSourceInput,
 } from "./source.validator";
+
+export const hasSourceContent = sql<boolean>`coalesce(octet_length(${source.content}), 0) > 0`;
+export const sourceListMetadata = sql`${source.metadata} - ARRAY['pages','slides','sheets','docxHtml']`;
 
 /**
  * Repository class managing direct database operations for the `source` table via Drizzle ORM.
@@ -49,7 +52,8 @@ export class SourceRepository {
         content: sql<null>`null`,
         url: source.url,
         status: source.status,
-        metadata: sql`${source.metadata} - ARRAY['pages','slides','sheets','docxHtml']`,
+        metadata: sourceListMetadata,
+        hasContent: hasSourceContent,
         createdAt: source.createdAt,
         updatedAt: source.updatedAt,
       })
@@ -96,6 +100,15 @@ export class SourceRepository {
       .from(source)
       .where(and(eq(source.workspaceId, workspaceId), eq(source.status, "READY")))
       .orderBy(desc(source.createdAt));
+  }
+
+  static async findOwnedById(id: string, userId: string) {
+    const [row] = await db
+      .select({ source })
+      .from(source)
+      .innerJoin(workspace, eq(source.workspaceId, workspace.id))
+      .where(and(eq(source.id, id), eq(workspace.userId, userId)));
+    return row?.source;
   }
 
   /**

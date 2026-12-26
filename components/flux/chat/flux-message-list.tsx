@@ -49,6 +49,11 @@ export interface FluxMessageListProps {
   onScrolledUnderChange?: (scrolledUnder: boolean) => void;
 }
 
+const subscribe = () => () => {};
+function useHydrated() {
+  return React.useSyncExternalStore(subscribe, () => true, () => false);
+}
+
 export function FluxMessageList({
   messages,
   stream,
@@ -61,6 +66,13 @@ export function FluxMessageList({
   const scrollRef = React.useRef<HTMLDivElement>(null);
   const transcriptRef = React.useRef<HTMLDivElement>(null);
   const pinnedToBottom = React.useRef(true);
+
+  const hydrated = useHydrated();
+  // Show the latest exchange before JS starts, then restore normal scrolling.
+  React.useLayoutEffect(() => {
+    const el = scrollRef.current;
+    if (el && hydrated) el.scrollTop = el.scrollHeight;
+  }, [hydrated]);
 
   React.useEffect(() => {
     const el = scrollRef.current;
@@ -110,11 +122,14 @@ export function FluxMessageList({
       role="region"
       aria-label="Chat history"
       tabIndex={0}
-      className="hide-scrollbar min-h-0 flex-1 overflow-y-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-foreground-icon-tertiary"
+      className={cx(
+        "hide-scrollbar min-h-0 flex-1 overflow-y-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-foreground-icon-tertiary",
+        !hydrated && "flex flex-col-reverse [clip-path:inset(3rem_0_0)]",
+      )}
     >
       <div
         ref={transcriptRef}
-        className="mx-auto flex w-full max-w-3xl flex-col gap-5 px-4 pt-[68px] pb-6 sm:px-6"
+        className="mx-auto mb-auto flex w-full max-w-3xl shrink-0 flex-col gap-5 px-4 pt-[68px] pb-6 sm:px-6"
       >
         {messages.map((message) => (
           <TranscriptMessage
@@ -205,7 +220,7 @@ interface TranscriptMessageProps {
   onOpenSource?: (citation: CitationMetadata) => void;
 }
 
-function TranscriptMessage({
+const TranscriptMessage = React.memo(function TranscriptMessage({
   role,
   content,
   citations,
@@ -219,7 +234,7 @@ function TranscriptMessage({
   if (role === "USER") {
     return (
       <motion.article
-        initial={reduceMotion ? false : { opacity: 0, y: 6 }}
+        initial={createdAt || reduceMotion ? false : { opacity: 0, y: 6 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: reduceMotion ? 0 : 0.18 }}
         className="flex w-full justify-end"
@@ -281,7 +296,7 @@ function TranscriptMessage({
       ) : null}
     </article>
   );
-}
+});
 
 function CitationList({
   citations,
@@ -443,7 +458,8 @@ function MessageActions({
   const note = useImportTextSource(workspace?.id ?? "");
   const [copied, setCopied] = React.useState(false);
   const [speaking, setSpeaking] = React.useState(false);
-  const canSpeak = typeof window !== "undefined" && "speechSynthesis" in window;
+  const hydrated = useHydrated();
+  const canSpeak = hydrated && "speechSynthesis" in window;
 
   React.useEffect(() => {
     return () => {
@@ -506,14 +522,14 @@ function MessageActions({
   }
 
   const formattedTime = React.useMemo(() => {
-    if (!createdAt) return null;
+    if (!hydrated || !createdAt) return null;
     const ms = Date.parse(createdAt);
     if (Number.isNaN(ms)) return null;
     return new Date(ms).toLocaleTimeString([], {
       hour: "numeric",
       minute: "2-digit",
     });
-  }, [createdAt]);
+  }, [createdAt, hydrated]);
 
   return (
     <div

@@ -95,10 +95,8 @@ export function FluxArtifactsPanel({
   const listFade = useScrollFade();
   const viewerFade = useScrollFade();
 
-  const { data: singleArtifact, isPending: isSinglePending } = useArtifact(
-    workspaceId,
-    previewArtifactId ?? "",
-  );
+  const detail = useArtifact(workspaceId, previewArtifactId ?? "");
+  const { data: singleArtifact, isPending: isSinglePending } = detail;
 
   const activeArtifact = React.useMemo(() => {
     if (!previewArtifactId) return null;
@@ -276,6 +274,14 @@ export function FluxArtifactsPanel({
                       "There was an error creating this artifact. You may need to try again with different sources."}
                   </p>
                 </div>
+              ) : isSinglePending ? (
+                <LoadingState label="Opening artifact" />
+              ) : detail.isError && !activeArtifact.content ? (
+                <ErrorState
+                  title="Could not open artifact"
+                  message={getErrorMessage(detail.error)}
+                  onRetry={() => detail.refetch()}
+                />
               ) : (
                 <ArtifactViewer artifact={activeArtifact} />
               )}

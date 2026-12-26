@@ -267,6 +267,15 @@ if (testUrl) {
         await checkpointCount(partial.headers.get("X-Research-Run-Id")!),
       ).toBe(0);
 
+      const { getWorkspaceSnapshot } = await import(
+        "@/server/modules/workspace/workspace.service"
+      );
+      expect(await getWorkspaceSnapshot(workspaceId, otherUserId)).toBeUndefined();
+      const snapshot = await getWorkspaceSnapshot(workspaceId, userId);
+      expect(snapshot?.sources[0]?.id).toBe(sourceId);
+      expect(Object.hasOwn(snapshot?.sources[0] ?? {}, "content")).toBe(false);
+      expect(snapshot?.conversations[0]?.messages[0]?.id).toBe(partialMessages.at(-1)?.id);
+
       stopAfterDelta = false;
       fail = true;
       const interrupted = await ConversationService.streamWorkspaceChat(

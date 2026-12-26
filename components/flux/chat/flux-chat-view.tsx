@@ -12,10 +12,11 @@ import {
   queryKeys,
   streamWorkspaceChat,
   type ChatModel,
+  type CitationMetadata,
   type Message,
 } from "@/lib/api";
 import { CHAT_MODEL, CHAT_MODELS } from "@/lib/constants";
-import { useConversations, useMessages } from "@/hooks/use-conversations";
+import { useLatestConversation, useMessages } from "@/hooks/use-conversations";
 import { useSources } from "@/hooks/use-sources";
 import { Skeleton, SkeletonText } from "@/components/base/skeleton/skeleton";
 import { toast } from "@/components/base/toast/toast";
@@ -55,8 +56,8 @@ export function FluxChatView({
   const { setPreviewSource } = useWorkspacePreview();
 
   const { data: workspace } = useWorkspaceContext();
-  const { data: conversations, isPending: isConversationsPending } =
-    useConversations(workspaceId);
+  const { data: latestConversation, isPending: isConversationsPending } =
+    useLatestConversation(workspaceId);
   const { data: sources } = useSources(workspaceId);
 
   const ready = sources?.filter((source) => source.status === "READY") ?? [];
@@ -69,10 +70,14 @@ export function FluxChatView({
   const [scrolledUnder, setScrolledUnder] = React.useState(false);
 
   const activeConversationId =
-    selectedConversationId ??
-    (conversations && conversations.length > 0 ? conversations[0].id : undefined);
+    selectedConversationId ?? latestConversation?.id;
 
-  const messagesQuery = useMessages(activeConversationId);
+  const messagesQuery = useMessages(
+    activeConversationId,
+    activeConversationId === latestConversation?.id
+      ? latestConversation?.preview
+      : undefined,
+  );
 
   const [model, setModel] = React.useState<ChatModel | null>(null);
   const [webSearch, setWebSearch] = React.useState(false);
@@ -245,6 +250,12 @@ export function FluxChatView({
     }
   }
 
+  const openSource = React.useCallback((citation: CitationMetadata) => {
+    const src = sources?.find((s) => s.id === citation.sourceId);
+    if (!src) return toast.error("This source is no longer available");
+    setPreviewSource(src, citation);
+  }, [sources, setPreviewSource]);
+
   const messages = messagesQuery.data ?? [];
   const lastMessage = messages.at(-1);
   const interrupted =
@@ -271,7 +282,7 @@ export function FluxChatView({
       <WorkspaceCenterHeader
         workspaceId={workspaceId}
         scrolledUnder={scrolledUnder}
-        canCopyTranscript={messages.length > 0}
+        canCopyTranscript={messages.length > 0 && !messagesQuery.isPlaceholderData}
         onCopyTranscript={copyTranscript}
         onOpenSettings={onOpenSettings}
         onOpenMemories={onOpenMemories}
@@ -326,11 +337,7 @@ export function FluxChatView({
                         })
                     : undefined
                 }
-                onOpenSource={(citation) => {
-                  const src = sources?.find((s) => s.id === citation.sourceId);
-                  if (!src) return toast.error("This source is no longer available");
-                  setPreviewSource(src, citation);
-                }}
+                onOpenSource={openSource}
                 onScrolledUnderChange={setScrolledUnder}
               />
             )

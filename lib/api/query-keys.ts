@@ -20,6 +20,8 @@ export const queryKeys = {
   conversations: {
     all: (workspaceId: string) =>
       ["workspaces", workspaceId, "conversations"] as const,
+    latest: (workspaceId: string) =>
+      ["workspaces", workspaceId, "conversations", "latest"] as const,
     detail: (id: string) => ["conversations", id] as const,
     messages: (id: string) => ["conversations", id, "messages"] as const,
   },

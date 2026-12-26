@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { RiCheckLine, RiFileCopyLine } from "@remixicon/react";
-import { Highlight, type PrismTheme } from "prism-react-renderer";
+import type { PrismTheme } from "prism-react-renderer";
 import ReactMarkdown, { type Components } from "react-markdown";
 import type { Root, Element, ElementContent } from "hast";
 import remarkGfm from "remark-gfm";
@@ -10,6 +10,10 @@ import remarkGfm from "remark-gfm";
 import { Button } from "@/components/base/buttons/button";
 import { toast } from "@/components/base/toast/toast";
 import { cx } from "@/utils/cx";
+
+const Highlight = React.lazy(() =>
+  import("prism-react-renderer").then(({ Highlight }) => ({ default: Highlight })),
+);
 
 const codeTheme: PrismTheme = {
   plain: {
@@ -79,25 +83,29 @@ function FluxCodeBlock({
         </Button>
       </div>
       <div className="overflow-x-auto p-3.5">
-        <Highlight theme={codeTheme} code={code} language={language}>
-          {({ className, style, tokens, getLineProps, getTokenProps }) => (
-            <pre
-              className={cx(
-                "text-body-2-regular font-mono leading-relaxed",
-                className,
-              )}
-              style={style}
-            >
-              {tokens.map((line, i) => (
-                <div key={i} {...getLineProps({ line })}>
-                  {line.map((token, key) => (
-                    <span key={key} {...getTokenProps({ token })} />
-                  ))}
-                </div>
-              ))}
-            </pre>
-          )}
-        </Highlight>
+        <React.Suspense
+          fallback={<pre className="text-body-2-regular font-mono leading-relaxed">{code}</pre>}
+        >
+          <Highlight theme={codeTheme} code={code} language={language}>
+            {({ className, style, tokens, getLineProps, getTokenProps }) => (
+              <pre
+                className={cx(
+                  "text-body-2-regular font-mono leading-relaxed",
+                  className,
+                )}
+                style={style}
+              >
+                {tokens.map((line, i) => (
+                  <div key={i} {...getLineProps({ line })}>
+                    {line.map((token, key) => (
+                      <span key={key} {...getTokenProps({ token })} />
+                    ))}
+                  </div>
+                ))}
+              </pre>
+            )}
+          </Highlight>
+        </React.Suspense>
       </div>
     </div>
   );

@@ -91,13 +91,10 @@ export class SourceService {
    * @throws {ApiError} 404 Not Found if source is not found or access is denied.
    */
   static async getSourceById(id: string, userId: string) {
-    const existingSource = await SourceRepository.findById(id);
+    const existingSource = await SourceRepository.findOwnedById(id, userId);
     if (!existingSource) {
       throw ApiError.notFound("Source not found");
     }
-
-    // Verify workspace access
-    await getWorkspaceById(existingSource.workspaceId, userId);
 
     return existingSource;
   }

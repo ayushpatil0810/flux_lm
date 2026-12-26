@@ -88,10 +88,12 @@ export function FluxSourcesPanel({
   const resetFade = textFade.reset;
 
   const id = previewSource?.id ?? detailSource?.id ?? "";
+  // The PDF iframe fetches its own file. Fetch extracted text only for text or details.
+  const showPdf = previewSource?.type === "PDF" && viewMode === "preview";
   const detail = useQuery({
     queryKey: queryKeys.sources.detail(id),
     queryFn: () => apiFetch<Source>(endpoints.sources.detail(id)),
-    enabled: Boolean(id),
+    enabled: Boolean(id) && (!showPdf || Boolean(detailSource)),
   });
   const activeSource = previewSource && (detail.data ?? previewSource);
 
@@ -264,7 +266,7 @@ export function FluxSourcesPanel({
             </blockquote>
           )}
 
-          {hasTwoViews && activeSource.content ? (
+          {hasTwoViews && (activeSource.content || previewSource?.hasContent) ? (
             <div className="flex shrink-0 items-center justify-between border-y border-separator-border py-2">
               <span className="text-caption-1-medium text-text-tertiary">
                 View as
@@ -297,7 +299,16 @@ export function FluxSourcesPanel({
                 : "relative overflow-hidden",
             )}
           >
-            {detail.isError ? (
+            {showPdf ? (
+              <div className="relative h-full w-full bg-background-primary-default">
+                <iframe
+                  key={activeSource.id + ":" + citation?.page}
+                  src={"/api/sources/" + activeSource.id + "/file" + (citation?.page ? "#page=" + citation.page : "")}
+                  title={activeSource.title}
+                  className="h-full w-full border-0"
+                />
+              </div>
+            ) : detail.isError ? (
               <ErrorState title="Could not open source" message={getErrorMessage(detail.error)} onRetry={() => detail.refetch()} />
             ) : detail.isPending ? (
               <LoadingState label="Opening source" />
@@ -309,15 +320,6 @@ export function FluxSourcesPanel({
                 title={activeSource.title}
                 content={activeSource.content}
               />
-            ) : viewMode === "preview" && sourceFormat === "pdf" ? (
-              <div className="relative h-full w-full bg-background-primary-default">
-                <iframe
-                  key={activeSource.id + ":" + citation?.page}
-                  src={"/api/sources/" + activeSource.id + "/file" + (citation?.page ? "#page=" + citation.page : "")}
-                  title={activeSource.title}
-                  className="h-full w-full border-0"
-                />
-              </div>
             ) : viewMode === "preview" && sourceFormat === "xlsx" ? (
               <ExcelTableView source={activeSource} />
             ) : viewMode === "preview" && sourceFormat === "pptx" ? (

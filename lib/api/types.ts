@@ -50,6 +50,7 @@ export interface Source {
   type: SourceType;
   title: string;
   content: string | null;
+  hasContent?: boolean;
   url: string | null;
   status: SourceStatus;
   metadata: SourceMetadata | null;

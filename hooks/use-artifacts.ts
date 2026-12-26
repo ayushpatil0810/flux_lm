@@ -37,8 +37,14 @@ export function useArtifacts(
 
 /** Fetches one artifact; polls while generation is in flight. */
 export function useArtifact(workspaceId: string, artifactId: string) {
+  const queryClient = useQueryClient();
   return useQuery({
     queryKey: queryKeys.artifacts.detail(workspaceId, artifactId),
+    enabled: Boolean(artifactId),
+    initialData: () =>
+      queryClient
+        .getQueryData<LearningArtifact[]>(queryKeys.artifacts.all(workspaceId))
+        ?.find((item) => item.id === artifactId && item.status === "READY" && item.content),
     queryFn: () =>
       apiFetch<LearningArtifact>(
         endpoints.artifacts.detail(workspaceId, artifactId),
