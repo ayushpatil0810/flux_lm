@@ -24,7 +24,7 @@ export function WorkspaceViewSkeleton() {
 
       <div className="flex min-h-0 flex-1 gap-3 px-2 pt-1 pb-2 sm:px-3 sm:pb-3">
         {/* Left Sources Rail Skeleton */}
-        <div className="hidden w-[260px] shrink-0 flex-col gap-3 rounded-3xl border border-border-button-white bg-background-secondary-default p-3 shadow-sidebar md:flex">
+        <div className="hidden w-[260px] shrink-0 flex-col gap-3 rounded-3xl border border-border-button-white bg-background-secondary-default p-3 shadow-sidebar lg:flex">
           <div className="flex items-center justify-between gap-2">
             <Skeleton className="h-9 flex-1 rounded-xl" />
             <Skeleton className="size-7 rounded-md" />
@@ -62,7 +62,7 @@ export function WorkspaceViewSkeleton() {
         </div>
 
         {/* Right Artifacts Rail Skeleton */}
-        <div className="hidden w-[272px] shrink-0 flex-col gap-3 rounded-3xl bg-background-secondary-default p-3 md:flex">
+        <div className="hidden w-[272px] shrink-0 flex-col gap-3 rounded-3xl bg-background-secondary-default p-3 lg:flex">
           <div className="flex items-center justify-between gap-2">
             <Skeleton className="h-9 flex-1 rounded-xl" />
             <Skeleton className="size-7 rounded-md" />

@@ -3,6 +3,8 @@
 import * as React from "react";
 import type { CitationMetadata, Source } from "@/lib/api";
 
+const shouldUseDrawers = () => window.matchMedia("(width < 64rem)").matches;
+
 type MobileTab = "sources" | "chat" | "studio";
 
 interface WorkspacePanelContextType {
@@ -76,7 +78,7 @@ export function WorkspacePanelProvider({
   // Close mobile overlays on desktop breakpoint resize
   React.useEffect(() => {
     function handleResize() {
-      if (window.innerWidth >= 768) {
+      if (!shouldUseDrawers()) {
         setMobileTab("chat");
       }
     }
@@ -85,23 +87,23 @@ export function WorkspacePanelProvider({
   }, []);
 
   const setLeftOpen = React.useCallback((open: boolean) => {
-    if (window.innerWidth < 768) setMobileTab(open ? "sources" : "chat");
+    if (shouldUseDrawers()) setMobileTab(open ? "sources" : "chat");
     else setLeftOpenInternal(open);
   }, []);
 
   const toggleLeftOpen = React.useCallback(() => {
-    if (window.innerWidth < 768)
+    if (shouldUseDrawers())
       setMobileTab((tab) => (tab === "sources" ? "chat" : "sources"));
     else setLeftOpenInternal((open) => !open);
   }, []);
 
   const setRightOpen = React.useCallback((open: boolean) => {
-    if (window.innerWidth < 768) setMobileTab(open ? "studio" : "chat");
+    if (shouldUseDrawers()) setMobileTab(open ? "studio" : "chat");
     else setRightOpenInternal(open);
   }, []);
 
   const toggleRightOpen = React.useCallback(() => {
-    if (window.innerWidth < 768)
+    if (shouldUseDrawers())
       setMobileTab((tab) => (tab === "studio" ? "chat" : "studio"));
     else setRightOpenInternal((open) => !open);
   }, []);

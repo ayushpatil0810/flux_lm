@@ -205,7 +205,7 @@ export function ArtifactFullscreenModal({
                     aria-label="Artifact options"
                     placement="bottom end"
                     variant="compact"
-                    className="w-40"
+                    className="w-36 rounded-xl"
                   >
                     <DropdownItem
                       onSelect={() => {

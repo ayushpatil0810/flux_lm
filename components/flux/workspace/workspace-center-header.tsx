@@ -57,7 +57,7 @@ export function WorkspaceCenterHeader({
           leadingIcon={RiBookOpenLine}
           aria-label="Open sources"
           onClick={() => setMobileTab("sources")}
-          className="md:hidden"
+          className="lg:hidden"
         />
 
         {!leftOpen ? (
@@ -69,7 +69,7 @@ export function WorkspaceCenterHeader({
               leadingIcon={RiSideBarLine}
               aria-label="Show sources panel"
               onClick={toggleLeftOpen}
-              className="hidden md:inline-flex"
+              className="hidden lg:inline-flex"
             />
             <Tooltip placement="bottom">Show sources (⌘B)</Tooltip>
           </TooltipTrigger>
@@ -107,7 +107,7 @@ export function WorkspaceCenterHeader({
           leadingIcon={RiSparklingLine}
           aria-label="Open artifacts"
           onClick={() => setMobileTab("studio")}
-          className="md:hidden"
+          className="lg:hidden"
         />
 
         {!rightOpen ? (
@@ -119,7 +119,7 @@ export function WorkspaceCenterHeader({
               leadingIcon={RiSideBarLine}
               aria-label="Show artifacts panel"
               onClick={toggleRightOpen}
-              className="hidden md:inline-flex"
+              className="hidden lg:inline-flex"
             />
             <Tooltip placement="bottom">Show artifacts (⌘J)</Tooltip>
           </TooltipTrigger>

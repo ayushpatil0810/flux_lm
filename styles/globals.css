@@ -104,6 +104,27 @@ body {
   color: var(--color-text-primary);
 }
 
+/* Workspace controls share neutral surfaces across light and dark themes. */
+.flux-workspace {
+  --color-text-secondary: color-mix(in srgb, var(--color-text-primary) 68%, var(--color-background-secondary-default));
+  --color-text-tertiary: color-mix(in srgb, var(--color-text-primary) 57%, var(--color-background-secondary-default));
+  --color-foreground-icon-secondary: var(--color-text-secondary);
+  --color-foreground-icon-tertiary: var(--color-text-tertiary);
+  --color-button-ghost-background: transparent;
+  --color-button-ghost-foreground: var(--color-text-secondary);
+  --color-button-ghost-hover: color-mix(in srgb, var(--color-text-primary) 7%, transparent);
+  --color-button-ghost-active: color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+  --color-button-ghost-disabled: transparent;
+}
+
+@utility hide-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 /* Theme-aware monochrome BoardUI mark. Both images keep their intrinsic
  * dimensions while the root theme class decides which one participates in
  * layout, avoiding a light-logo flash during hydration. */

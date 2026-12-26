@@ -220,7 +220,7 @@ export function FluxSourcesPanel({
                   aria-label="Source actions"
                   placement="bottom end"
                   variant="compact"
-                  className="w-40"
+                  className="w-36 rounded-xl"
                 >
                   <DropdownItem
                     onSelect={() => {
@@ -412,7 +412,7 @@ export function FluxSourcesPanel({
           <div className="relative mt-2 min-h-0 flex-1">
             <div
               onScroll={listFade.onScroll}
-              className="flex h-full flex-col gap-1 overflow-y-auto pb-2"
+              className="flex h-full flex-col gap-1 overflow-y-auto hide-scrollbar pb-2"
             >
               <div className="flex items-center justify-between px-2 py-1">
                 <span className="text-caption-1-medium text-text-tertiary">
@@ -549,7 +549,7 @@ function SourceRow({
         <Dropdown isOpen={menuOpen} onOpenChange={setMenuOpen}>
           <DropdownTrigger
             aria-label={`Options for ${source.title}`}
-            className="flex size-6 shrink-0 items-center justify-center rounded-md text-foreground-icon-tertiary opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 hover:bg-background-primary-default hover:text-foreground-icon-primary data-[pressed]:opacity-100"
+            className="flex size-6 shrink-0 items-center justify-center rounded-md text-foreground-icon-tertiary opacity-0 transition-opacity pointer-coarse:opacity-100 group-hover:opacity-100 group-focus-within:opacity-100 aria-expanded:opacity-100 hover:bg-background-primary-default hover:text-foreground-icon-primary data-[pressed]:opacity-100"
           >
             <RiMoreFill className="size-3.5" aria-hidden />
           </DropdownTrigger>
@@ -558,7 +558,7 @@ function SourceRow({
             aria-label="Source actions"
             placement="bottom end"
             variant="compact"
-            className="w-40"
+            className="w-36 rounded-xl"
           >
             <DropdownItem
               onSelect={() => {

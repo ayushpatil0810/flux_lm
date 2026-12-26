@@ -107,7 +107,10 @@ export function FluxMessageList({
     <div
       ref={scrollRef}
       onScroll={handleScroll}
-      className="min-h-0 flex-1 overflow-y-auto"
+      role="region"
+      aria-label="Chat history"
+      tabIndex={0}
+      className="hide-scrollbar min-h-0 flex-1 overflow-y-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-foreground-icon-tertiary"
     >
       <div
         ref={transcriptRef}
@@ -343,25 +346,25 @@ function CitationChip({
         }
         className={
           inline
-            ? "bg-accent-100 text-caption-1-semibold text-accent-700 hover:bg-accent-200 inline-flex h-5 min-w-5 rounded-md border-transparent px-1 align-baseline shadow-none"
-            : "bg-background-primary-default text-caption-1-medium text-text-secondary hover:bg-background-primary-hover hover:text-text-primary h-7 rounded-full border-transparent px-2.5 shadow-2xs"
+            ? "bg-background-tertiary-default text-caption-1-semibold text-text-primary hover:bg-background-tertiary-hover inline-flex h-5 min-w-5 rounded-md border-transparent px-1 align-baseline shadow-none"
+            : "bg-background-primary-default text-caption-1-medium text-text-secondary hover:bg-background-primary-hover hover:text-text-primary h-7 rounded-lg px-2 shadow-none"
         }
       >
         {inline ? (
           citation.label
         ) : (
-          <>
+          <span className="flex items-center gap-1.5">
             <RiBookOpenLine
               className="text-foreground-icon-secondary size-3.5 shrink-0"
               aria-hidden
             />
-            <span className="text-caption-1-semibold text-accent-600 font-mono">
+            <span className="text-caption-1-semibold text-text-primary tabular-nums">
               {citation.label ?? fallbackNumber}
             </span>
             <span className="max-w-[150px] truncate">
               {citation.sourceTitle}
             </span>
-          </>
+          </span>
         )}
       </Button>
 
@@ -518,7 +521,7 @@ function MessageActions({
         "text-foreground-icon-secondary flex items-center gap-0.5 transition-opacity duration-150",
         hidden
           ? "pointer-events-none opacity-0"
-          : "group-focus-within/message:opacity-100 group-hover/message:opacity-100 sm:opacity-0",
+          : "group-focus-within/message:opacity-100 group-hover/message:opacity-100 sm:pointer-fine:opacity-0",
         speaking && "opacity-100",
       )}
     >

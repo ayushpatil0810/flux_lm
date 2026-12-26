@@ -60,7 +60,7 @@ export function WorkspaceView({ workspaceId }: WorkspaceViewProps) {
   });
 
   return (
-    <div className="flex h-dvh w-full flex-col overflow-hidden bg-background-full">
+    <div className="flux-workspace flex h-dvh w-full flex-col overflow-hidden bg-background-full">
       <WorkspaceTopbar
         workspaceId={workspaceId}
         onOpenSettings={() => setSettingsOpen(true)}
@@ -72,7 +72,7 @@ export function WorkspaceView({ workspaceId }: WorkspaceViewProps) {
         {leftOpen ? (
           <aside
             aria-label="Workspace sources"
-            className="hidden h-full shrink-0 flex-col overflow-hidden rounded-3xl border border-border-button-white bg-background-secondary-default shadow-sidebar md:flex"
+            className="hidden h-full min-w-58 flex-col overflow-hidden rounded-3xl border border-border-button-white bg-background-secondary-default shadow-sidebar lg:flex"
             style={{ width: leftResize.width }}
           >
             <FluxSourcesPanel
@@ -83,7 +83,7 @@ export function WorkspaceView({ workspaceId }: WorkspaceViewProps) {
         ) : (
           <aside
             aria-label="Sources rail"
-            className="hidden h-full shrink-0 pe-3 md:flex"
+            className="hidden h-full shrink-0 pe-3 lg:flex"
           >
             <div className="flex h-full flex-col overflow-hidden rounded-3xl border border-border-button-white bg-background-secondary-default shadow-sidebar">
               <FluxSourcesRail
@@ -102,7 +102,7 @@ export function WorkspaceView({ workspaceId }: WorkspaceViewProps) {
             aria-label="Resize sources panel"
             aria-valuenow={leftResize.width}
             onMouseDown={leftResize.onMouseDown}
-            className="group relative z-20 hidden h-full w-3 shrink-0 cursor-col-resize items-center justify-center select-none touch-none md:flex"
+            className="group relative z-20 hidden h-full w-3 shrink-0 cursor-col-resize items-center justify-center select-none touch-none lg:flex"
             title="Drag to resize sources panel"
           >
             <div className="absolute inset-y-0 -inset-x-1 z-10" />
@@ -118,7 +118,7 @@ export function WorkspaceView({ workspaceId }: WorkspaceViewProps) {
         ) : null}
 
         {/* Centre — Primary Chat Stage */}
-        <main className="relative flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-3xl bg-background-secondary-default">
+        <main className="relative flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-3xl bg-background-secondary-default lg:min-w-96">
           <FluxChatView
             key={workspaceId}
             workspaceId={workspaceId}
@@ -135,7 +135,7 @@ export function WorkspaceView({ workspaceId }: WorkspaceViewProps) {
             aria-label="Resize artifacts panel"
             aria-valuenow={rightResize.width}
             onMouseDown={rightResize.onMouseDown}
-            className="group relative z-20 hidden h-full w-3 shrink-0 cursor-col-resize items-center justify-center select-none touch-none md:flex"
+            className="group relative z-20 hidden h-full w-3 shrink-0 cursor-col-resize items-center justify-center select-none touch-none lg:flex"
             title="Drag to resize artifacts panel"
           >
             <div className="absolute inset-y-0 -inset-x-1 z-10" />
@@ -154,7 +154,7 @@ export function WorkspaceView({ workspaceId }: WorkspaceViewProps) {
         {rightOpen ? (
           <aside
             aria-label="Workspace artifacts"
-            className="hidden h-full shrink-0 flex-col overflow-hidden rounded-3xl bg-background-secondary-default md:flex"
+            className="hidden h-full min-w-60 flex-col overflow-hidden rounded-3xl bg-background-secondary-default lg:flex"
             style={{ width: rightResize.width }}
           >
             <FluxArtifactsPanel
@@ -165,7 +165,7 @@ export function WorkspaceView({ workspaceId }: WorkspaceViewProps) {
         ) : (
           <aside
             aria-label="Artifacts rail"
-            className="hidden h-full shrink-0 ps-3 md:flex"
+            className="hidden h-full shrink-0 ps-3 lg:flex"
           >
             <div className="flex h-full flex-col overflow-hidden rounded-3xl bg-background-secondary-default">
               <FluxArtifactsRail
@@ -190,7 +190,7 @@ export function WorkspaceView({ workspaceId }: WorkspaceViewProps) {
         }}
       >
         <DrawerHeader title="Sources" description={workspace?.title} />
-        <DrawerBody className="flex min-h-0 flex-1 flex-col overflow-hidden p-0">
+        <DrawerBody className="flux-workspace flex min-h-0 flex-1 flex-col overflow-hidden p-0">
           <FluxSourcesPanel workspaceId={workspaceId} />
         </DrawerBody>
       </Drawer>
@@ -204,7 +204,7 @@ export function WorkspaceView({ workspaceId }: WorkspaceViewProps) {
         }}
       >
         <DrawerHeader title="Artifacts" description={workspace?.title} />
-        <DrawerBody className="flex min-h-0 flex-1 flex-col overflow-hidden p-0">
+        <DrawerBody className="flux-workspace flex min-h-0 flex-1 flex-col overflow-hidden p-0">
           <FluxArtifactsPanel workspaceId={workspaceId} />
         </DrawerBody>
       </Drawer>

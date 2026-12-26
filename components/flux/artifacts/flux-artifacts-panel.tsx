@@ -195,7 +195,7 @@ export function FluxArtifactsPanel({
                   aria-label="Artifact options"
                   placement="bottom end"
                   variant="compact"
-                  className="w-40"
+                  className="w-36 rounded-xl"
                 >
                   <DropdownItem
                     onSelect={() => {
@@ -366,27 +366,21 @@ export function FluxArtifactsPanel({
           <div className="relative mt-2 min-h-0 flex-1">
             <div
               onScroll={listFade.onScroll}
-              className="flex h-full flex-col gap-3 overflow-y-auto pb-3"
+              className="flex h-full flex-col gap-3 overflow-y-auto hide-scrollbar pb-3"
             >
-              {/* Quiet borderless studio quick-actions (no card boxes or color rainbow) */}
-              <div className="grid grid-cols-2 gap-1">
+              <div className="grid grid-cols-2 gap-1.5">
                 {ARTIFACT_TYPE_ORDER.map((type) => {
                   const Icon = ARTIFACT_TYPE_ICONS[type];
                   return (
                     <TooltipTrigger key={type} delay={450}>
                       <Button
                         variant="ghost"
-                        size="small"
+                        size="xs"
+                        leadingIcon={Icon}
                         onClick={() => setActiveType(type)}
-                        className="group h-8 justify-start gap-2 rounded-xl px-2 text-caption-1-medium text-text-secondary hover:bg-background-secondary-hover hover:text-text-primary"
+                        className="h-9 justify-start gap-1.5 rounded-lg border border-border-button-default px-2 text-caption-1-medium text-text-primary hover:border-border-button-hover"
                       >
-                        <Icon
-                          className="size-3.5 shrink-0 text-foreground-icon-tertiary transition-colors group-hover:text-foreground-icon-primary"
-                          aria-hidden
-                        />
-                        <span className="truncate">
-                          {ARTIFACT_TYPE_LABELS[type]}
-                        </span>
+                        {type === "TAKEAWAYS" ? "Takeaways" : ARTIFACT_TYPE_LABELS[type]}
                       </Button>
                       <Tooltip placement="top">
                         {ARTIFACT_TYPE_DESCRIPTIONS[type]}
@@ -532,7 +526,7 @@ function ArtifactRow({
         <Dropdown isOpen={menuOpen} onOpenChange={setMenuOpen}>
           <DropdownTrigger
             aria-label={`Options for ${artifact.title}`}
-            className="flex size-6 shrink-0 items-center justify-center rounded-md text-foreground-icon-tertiary opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 hover:bg-background-primary-default hover:text-foreground-icon-primary data-[pressed]:opacity-100"
+            className="flex size-6 shrink-0 items-center justify-center rounded-md text-foreground-icon-tertiary opacity-0 transition-opacity pointer-coarse:opacity-100 group-hover:opacity-100 group-focus-within:opacity-100 aria-expanded:opacity-100 hover:bg-background-primary-default hover:text-foreground-icon-primary data-[pressed]:opacity-100"
           >
             <RiMoreFill className="size-3.5" aria-hidden />
           </DropdownTrigger>
@@ -541,7 +535,7 @@ function ArtifactRow({
             aria-label="Artifact actions"
             placement="bottom end"
             variant="compact"
-            className="w-40"
+            className="w-36 rounded-xl"
           >
             <DropdownItem
               onSelect={() => {

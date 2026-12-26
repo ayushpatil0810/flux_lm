@@ -148,7 +148,7 @@ export function FluxComposer({
                 ? "Add a source or ask anything"
                 : "Ask about your sources"
             }
-            className="text-body-regular text-text-primary caret-text-primary placeholder:text-text-tertiary max-h-[120px] min-h-5 min-w-0 flex-1 resize-none bg-transparent py-1.5 leading-5 outline-none"
+            className="text-body-regular text-text-primary caret-text-primary placeholder:text-text-tertiary hide-scrollbar max-h-[120px] min-h-5 min-w-0 flex-1 resize-none bg-transparent py-1.5 leading-5 outline-none"
           />
 
           <div className="flex shrink-0 items-center ps-1">
@@ -175,7 +175,7 @@ export function FluxComposer({
         </form>
       </ComposerLoader>
 
-      <div className="flex h-[26px] w-full items-center justify-between px-1">
+      <div className="@container flex h-[26px] w-full items-center justify-between px-1">
         <div className="flex min-w-0 items-center gap-3">
           <Dropdown isOpen={modelOpen} onOpenChange={setModelOpen}>
             <DropdownTrigger
@@ -186,7 +186,7 @@ export function FluxComposer({
                 className="text-foreground-icon-secondary size-3.5 shrink-0"
                 aria-hidden
               />
-              <span className="truncate">{MODEL_LABELS[model]}</span>
+              <span className="hidden truncate @2xs:inline">{MODEL_LABELS[model]}</span>
               <ChevronDownSmall
                 className="text-foreground-icon-tertiary size-3.5 shrink-0"
                 aria-hidden
@@ -251,7 +251,7 @@ export function FluxComposer({
                 )}
                 aria-hidden
               />
-              <span className="hidden sm:inline">Web search</span>
+              <span className="hidden @sm:inline">Web search</span>
             </button>
           )}
         </div>
@@ -262,19 +262,19 @@ export function FluxComposer({
               variant="ghost"
               size="xs"
               leadingIcon={RiBookOpenLine}
+              trailingIcon={ChevronDownSmall}
               aria-label="Choose chat sources"
               className={cx(
-                "shrink-0",
+                "shrink-0 gap-1 rounded-md text-body-2-medium",
                 sourceIds ? "text-accent-600" : "text-text-secondary",
               )}
             >
               {sourceIds ? sourceIds.length + " selected" : "All sources"}
-              <ChevronDownSmall className="size-3.5" aria-hidden />
             </Button>
             <Popover
               placement="top end"
               aria-label="Chat sources"
-              className="w-72 max-w-[90vw]"
+              className="flux-workspace w-72 max-w-[90vw]"
             >
               <div className="flex items-center justify-between gap-2 pb-1">
                 <span className="text-body-medium text-text-primary">

@@ -171,9 +171,10 @@ export function DropdownPopover({
         className,
       )}
     >
-      {/* gap-1 keeps bare DropdownItems 4px apart, the same rhythm as the
-          Select listbox; DropdownDivider's margins are sized to absorb it. */}
-      <AriaDialog aria-label={ariaLabel} className={cx("flex flex-col gap-1 outline-none", dialogClassName)}>
+      <AriaDialog
+        aria-label={ariaLabel}
+        className={cx("flex flex-col outline-none", variant === "compact" ? "gap-0.5" : "gap-1", dialogClassName)}
+      >
         <DropdownVariantContext.Provider value={variant}>{children}</DropdownVariantContext.Provider>
       </AriaDialog>
     </AriaPopover>
@@ -225,6 +226,7 @@ export function DropdownItem({ selected, onSelect, className, children }: Dropdo
       className={cx(
         MENU_ITEM,
         compact && MENU_ITEM_COMPACT,
+        compact && "rounded-lg text-body-2-regular pointer-coarse:min-h-10",
         selected ? MENU_ITEM_ACTIVE : MENU_ITEM_INTERACTIVE,
         className,
       )}
