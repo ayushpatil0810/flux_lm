@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { RiArrowLeftLine } from "@remixicon/react";
+import { ArrowLeft02Icon } from "@/components/foundations/icons";
 
 import { Button } from "@/components/base/buttons/button";
 import { Tooltip, TooltipTrigger } from "@/components/base/tooltip/tooltip";
@@ -58,7 +58,7 @@ export function FluxSplitTopbar({
                   variant="ghost"
                   size="small"
                   iconOnly
-                  leadingIcon={RiArrowLeftLine}
+                  leadingIcon={ArrowLeft02Icon}
                   aria-label={backAriaLabel}
                   onClick={() => router.push(backHref)}
                   className="rounded-full"
@@ -70,7 +70,7 @@ export function FluxSplitTopbar({
                 variant="ghost"
                 size="small"
                 iconOnly
-                leadingIcon={RiArrowLeftLine}
+                leadingIcon={ArrowLeft02Icon}
                 aria-label={backAriaLabel}
                 onClick={() => router.push(backHref)}
                 className="rounded-full"

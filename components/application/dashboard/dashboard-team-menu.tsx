@@ -6,18 +6,18 @@ import { useDirection } from "@/components/foundations/direction/direction";
 import Link from "next/link";
 import { useState, useSyncExternalStore, type ComponentType, type ReactNode } from "react";
 import {
-  RiBankCardLine,
-  RiBankLine,
-  RiBox3Line,
-  RiFolder6Line,
-  RiGroupLine,
-  RiLogoutBoxRLine,
-  RiMessage2Line,
-  RiNotification3Line,
-  RiPaletteLine,
-  RiSchoolLine,
-  RiShieldUserLine,
-} from "@remixicon/react";
+  CreditCardIcon,
+  BankIcon,
+  PackageIcon,
+  FolderLibraryIcon,
+  UserGroupIcon,
+  Logout01Icon,
+  Message01Icon,
+  Notification03Icon,
+  PaintBoardIcon,
+  SchoolIcon,
+  ShieldUserIcon,
+} from "@/components/foundations/icons";
 import {
   Button as AriaButton,
   Dialog as AriaDialog,
@@ -73,28 +73,28 @@ const GROUPS: MenuGroup[] = [
   {
     id: "workspace",
     items: [
-      { icon: RiBankLine, label: "View team profile" },
-      { icon: RiFolder6Line, label: "Folders" },
-      { icon: RiMessage2Line, label: "Messages", badge: "94" },
-      { icon: RiGroupLine, label: "People" },
+      { icon: BankIcon, label: "View team profile" },
+      { icon: FolderLibraryIcon, label: "Folders" },
+      { icon: Message01Icon, label: "Messages", badge: "94" },
+      { icon: UserGroupIcon, label: "People" },
     ],
   },
   {
     id: "company",
     label: "Company",
     items: [
-      { icon: RiBankCardLine, label: "Billing" },
-      { icon: RiSchoolLine, label: "Company Details" },
-      { icon: RiBox3Line, label: "Integrations" },
+      { icon: CreditCardIcon, label: "Billing" },
+      { icon: SchoolIcon, label: "Company Details" },
+      { icon: PackageIcon, label: "Integrations" },
     ],
   },
   {
     id: "personal",
     label: "Personal",
     items: [
-      { icon: RiNotification3Line, label: "Notifications" },
-      { icon: RiShieldUserLine, label: "Account Details" },
-      { icon: RiLogoutBoxRLine, label: "Sign out" },
+      { icon: Notification03Icon, label: "Notifications" },
+      { icon: ShieldUserIcon, label: "Account Details" },
+      { icon: Logout01Icon, label: "Sign out" },
     ],
   },
 ];
@@ -293,7 +293,7 @@ export function DashboardTeamMenu({
                 {showThemeToggle && group.id === "personal" && (
                   <div className="flex w-full items-center justify-between gap-2.5 rounded-2lg px-2 py-0.5">
                     <span className="flex min-w-0 flex-1 items-center gap-2">
-                      <RiPaletteLine className="size-5 shrink-0 text-foreground-icon-secondary" aria-hidden />
+                      <PaintBoardIcon className="size-5 shrink-0 text-foreground-icon-secondary" aria-hidden />
                       <span className="truncate text-body-medium text-text-primary">Appearance</span>
                     </span>
                     <ThemeToggle appearance="segmented" size="small" className="shrink-0" />

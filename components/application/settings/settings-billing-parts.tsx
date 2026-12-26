@@ -3,7 +3,7 @@
 import { useTemplateCopy } from "@/components/foundations/template-copy/template-copy";
 
 import { useId } from "react";
-import { RiBankCardFill, RiMastercardFill, RiVisaFill } from "@remixicon/react";
+import { CreditCardIcon, MasterCardIcon } from "@/components/foundations/icons";
 import { Chip } from "@/components/base/badges/chip";
 import { cx } from "@/utils/cx";
 import { INVOICE_STATUS, type CardBrand, type InvoiceStatus } from "./settings-billing-data";
@@ -132,10 +132,10 @@ export function InvoiceStatusChip({
 }
 
 const BRAND_ICONS = {
-  visa: RiVisaFill,
-  mastercard: RiMastercardFill,
-  amex: RiBankCardFill,
-  card: RiBankCardFill,
+  visa: CreditCardIcon,
+  mastercard: MasterCardIcon,
+  amex: CreditCardIcon,
+  card: CreditCardIcon,
 } satisfies Record<CardBrand, unknown>;
 
 export function CardBrandIcon({ brand, className }: { brand: CardBrand; className?: string }) {

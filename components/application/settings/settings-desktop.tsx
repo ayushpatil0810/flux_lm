@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { RiCheckLine } from "@remixicon/react";
+import { Tick02Icon } from "@/components/foundations/icons";
 import { useSettingsModal } from "./settings-modal-context";
 import { SettingsCard, SettingsRow, SettingsSectionLabel } from "./settings-rows";
 import { Chip } from "@/components/base/badges/chip";
@@ -174,7 +174,7 @@ export function SettingsDesktop() {
           >
             {checked && (
               <Chip variant="caption" color="lime" className="gap-1">
-                <RiCheckLine className="size-3.5 shrink-0" aria-hidden />
+                <Tick02Icon className="size-3.5 shrink-0" aria-hidden />
                 Up to date
               </Chip>
             )}

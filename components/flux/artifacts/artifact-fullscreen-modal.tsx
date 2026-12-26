@@ -8,14 +8,14 @@ import {
   ModalOverlay as AriaModalOverlay,
 } from "react-aria-components";
 import {
-  RiCloseLine,
-  RiContractLeftRightLine,
-  RiDeleteBinLine,
-  RiExpandDiagonalLine,
-  RiEyeLine,
-  RiMoreLine,
-  RiPencilLine,
-} from "@remixicon/react";
+  Cancel01Icon,
+  MinimizeScreenIcon,
+  Delete02Icon,
+  MaximizeScreenIcon,
+  ViewIcon,
+  MoreHorizontalIcon,
+  PencilEdit02Icon,
+} from "@/components/foundations/icons";
 
 import { getErrorMessage } from "@/lib/api";
 import { useArtifact, useDeleteArtifact } from "@/hooks/use-artifacts";
@@ -177,8 +177,8 @@ export function ArtifactFullscreenModal({
                     iconOnly
                     leadingIcon={
                       isEdgeToEdge
-                        ? RiContractLeftRightLine
-                        : RiExpandDiagonalLine
+                        ? MinimizeScreenIcon
+                        : MaximizeScreenIcon
                     }
                     aria-label={
                       isEdgeToEdge
@@ -199,7 +199,7 @@ export function ArtifactFullscreenModal({
                     aria-label="More artifact options"
                     className="flex size-8 items-center justify-center rounded-lg text-foreground-icon-secondary transition-colors hover:bg-background-secondary-hover hover:text-foreground-icon-primary"
                   >
-                    <RiMoreLine className="size-4" aria-hidden />
+                    <MoreHorizontalIcon className="size-4" aria-hidden />
                   </DropdownTrigger>
                   <DropdownPopover
                     aria-label="Artifact options"
@@ -213,7 +213,7 @@ export function ArtifactFullscreenModal({
                         setDetailOpen(true);
                       }}
                     >
-                      <RiEyeLine className="size-4 shrink-0" aria-hidden />
+                      <ViewIcon className="size-4 shrink-0" aria-hidden />
                       <span>View details</span>
                     </DropdownItem>
                     <DropdownItem
@@ -222,7 +222,7 @@ export function ArtifactFullscreenModal({
                         setRenameOpen(true);
                       }}
                     >
-                      <RiPencilLine className="size-4 shrink-0" aria-hidden />
+                      <PencilEdit02Icon className="size-4 shrink-0" aria-hidden />
                       <span>Rename</span>
                     </DropdownItem>
                     <DropdownDivider />
@@ -233,7 +233,7 @@ export function ArtifactFullscreenModal({
                         setDeleteOpen(true);
                       }}
                     >
-                      <RiDeleteBinLine className="size-4 shrink-0" aria-hidden />
+                      <Delete02Icon className="size-4 shrink-0" aria-hidden />
                       <span>Delete</span>
                     </DropdownItem>
                   </DropdownPopover>
@@ -244,7 +244,7 @@ export function ArtifactFullscreenModal({
                     variant="ghost"
                     size="small"
                     iconOnly
-                    leadingIcon={RiCloseLine}
+                    leadingIcon={Cancel01Icon}
                     aria-label="Close full screen"
                     onClick={() => onOpenChange(false)}
                   />

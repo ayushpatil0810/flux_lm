@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { RiAddLine } from "@remixicon/react";
+import { Add01Icon } from "@/components/foundations/icons";
 
 import {
   ApiClientError,
@@ -369,7 +369,7 @@ export function FluxChatView({
                     }}
                     className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-background-primary-default px-4 py-2 text-body-regular text-text-secondary shadow-xs transition-colors hover:bg-background-primary-hover hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring"
                   >
-                    <RiAddLine className="size-4" aria-hidden />
+                    <Add01Icon className="size-4" aria-hidden />
                     <span>Add a source</span>
                   </button>
                 ) : (
@@ -390,7 +390,7 @@ export function FluxChatView({
             </div>
           )}
 
-          <div className="mx-auto w-full max-w-3xl shrink-0 px-3 pt-1 pb-3 sm:px-5 sm:pb-4">
+          <div className="mx-auto w-full max-w-3xl shrink-0 px-3 pt-1 sm:px-5">
             <FluxComposer
               isStreaming={stream !== null}
               onSend={(text) => void send(text)}

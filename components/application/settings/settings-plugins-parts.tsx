@@ -4,12 +4,12 @@ import { useTemplateCopy } from "@/components/foundations/template-copy/template
 
 import { useState, type ComponentType, type ReactNode } from "react";
 import {
-  RiCheckLine,
-  RiDeleteBinLine,
-  RiDownloadLine,
-  RiMoreFill,
-  RiStore2Line,
-} from "@remixicon/react";
+  Tick02Icon,
+  Delete02Icon,
+  Download02Icon,
+  MoreHorizontalIcon,
+  Store01Icon,
+} from "@/components/foundations/icons";
 import { Button } from "@/components/base/buttons/button";
 import {
   Dropdown,
@@ -89,7 +89,7 @@ function PluginsRowMenu({
           isOpen && "bg-background-secondary-hover",
         )}
       >
-        <RiMoreFill className="size-4 shrink-0" aria-hidden />
+        <MoreHorizontalIcon className="size-4 shrink-0" aria-hidden />
       </DropdownTrigger>
       <DropdownPopover aria-label={label} placement="bottom end" variant="compact" className="w-[210px]">
         <DropdownGroup>
@@ -124,10 +124,10 @@ function PluginsRowMenu({
   ));
 }
 
-const UPDATE_ITEM: PluginsMenuItem = { id: "update", label: "Update", icon: RiDownloadLine };
+const UPDATE_ITEM: PluginsMenuItem = { id: "update", label: "Update", icon: Download02Icon };
 const BASE_MENU: PluginsMenuItem[] = [
-  { id: "marketplace", label: "Show in marketplace", icon: RiStore2Line },
-  { id: "uninstall", label: "Uninstall", icon: RiDeleteBinLine, destructive: true },
+  { id: "marketplace", label: "Show in marketplace", icon: Store01Icon },
+  { id: "uninstall", label: "Uninstall", icon: Delete02Icon, destructive: true },
 ];
 
 /**
@@ -162,7 +162,7 @@ export function PluginRow({
   } else if (plugin.updatedTo) {
     status = (
       <span className="flex min-w-0 items-center gap-1">
-        <RiCheckLine className="size-4 shrink-0 text-state-success-text" aria-hidden />
+        <Tick02Icon className="size-4 shrink-0 text-state-success-text" aria-hidden />
         <span className="min-w-0 text-text-secondary">{`Updated to ${plugin.updatedTo} just now.`}</span>
       </span>
     );

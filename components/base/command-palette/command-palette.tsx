@@ -17,7 +17,13 @@ import {
   useFilter,
 } from "react-aria-components";
 import type { Key, MenuItemProps as AriaMenuItemProps } from "react-aria-components";
-import { RiArrowDownLine, RiArrowUpLine, RiCloseCircleFill, RiCornerDownLeftLine, RiSearchLine } from "@remixicon/react";
+import {
+  ArrowDown02Icon,
+  ArrowUp02Icon,
+  CancelCircleIcon,
+  ArrowTurnBackwardIcon,
+  Search01Icon,
+} from "@/components/foundations/icons";
 import { Kbd } from "@/components/base/kbd/kbd";
 import { useDirection } from "@/components/foundations/direction/direction";
 import { ScrollFade, useScrollFade } from "@/components/foundations/scroll-fade/scroll-fade";
@@ -30,7 +36,7 @@ import { cx } from "@/utils/cx";
  *
  *   <CommandPalette isOpen={open} onOpenChange={setOpen}>
  *     <CommandPaletteSection title="Navigation">
- *       <CommandPaletteItem id="home" icon={RiHome5Line} onAction={…}>Dashboard</CommandPaletteItem>
+ *       <CommandPaletteItem id="home" icon={Home01Icon} onAction={…}>Dashboard</CommandPaletteItem>
  *     </CommandPaletteSection>
  *   </CommandPalette>
  *
@@ -286,7 +292,7 @@ export function CommandPalette({
               autoFocus
               className="group/search flex h-10 shrink-0 items-center gap-2.5 border-b border-separator-border ps-3.5 pe-2.5"
             >
-              <RiSearchLine
+              <Search01Icon
                 className="size-4 shrink-0 text-foreground-icon-secondary transition-colors duration-150 group-data-[empty]/search:text-foreground-icon-tertiary"
                 aria-hidden
               />
@@ -303,7 +309,7 @@ export function CommandPalette({
                   "group-data-[empty]/search:pointer-events-none group-data-[empty]/search:opacity-0 motion-safe:group-data-[empty]/search:scale-50",
                 )}
               >
-                <RiCloseCircleFill className="size-4" aria-hidden />
+                <CancelCircleIcon className="size-4" aria-hidden />
               </AriaButton>
             </AriaSearchField>
             <div
@@ -352,16 +358,16 @@ export function CommandPalette({
                   <>
                     <span className="flex items-center gap-1.5">
                       <Kbd aria-label="Arrow up">
-                        <RiArrowUpLine className="size-3" aria-hidden />
+                        <ArrowUp02Icon className="size-3" aria-hidden />
                       </Kbd>
                       <Kbd aria-label="Arrow down">
-                        <RiArrowDownLine className="size-3" aria-hidden />
+                        <ArrowDown02Icon className="size-3" aria-hidden />
                       </Kbd>
                       Navigate
                     </span>
                     <span className="flex items-center gap-1.5">
                       <Kbd aria-label="Enter">
-                        <RiCornerDownLeftLine className="size-3" aria-hidden />
+                        <ArrowTurnBackwardIcon className="size-3" aria-hidden />
                       </Kbd>
                       Select
                     </span>
@@ -377,7 +383,7 @@ export function CommandPalette({
 }
 
 export interface CommandPaletteItemProps extends Omit<AriaMenuItemProps, "children" | "className"> {
-  /** Remix Icon before the label. */
+  /** Hugeicons before the label. */
   icon?: IconComponent;
   /** Muted text at the end of the row, e.g. the section or a path. */
   description?: ReactNode;

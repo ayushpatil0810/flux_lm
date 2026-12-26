@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { RiBrainLine, RiLogoutBoxRLine } from "@remixicon/react";
+import { BrainIcon, Logout01Icon } from "@/components/foundations/icons";
 
 import { authClient } from "@/lib/auth-client";
 import { getInitials } from "@/lib/utils";
@@ -141,7 +141,7 @@ export function FluxUserMenu({
                 onMemoriesOpen();
               }}
             >
-              <RiBrainLine
+              <BrainIcon
                 className="size-4 shrink-0 text-foreground-icon-secondary"
                 aria-hidden
               />
@@ -157,7 +157,7 @@ export function FluxUserMenu({
           }}
           className="text-text-error-primary"
         >
-          <RiLogoutBoxRLine className="size-4 shrink-0" aria-hidden />
+          <Logout01Icon className="size-4 shrink-0" aria-hidden />
           <span>{isSigningOut ? "Signing out…" : "Sign out"}</span>
         </DropdownItem>
       </DropdownPopover>

@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { RiCheckLine, RiFolderLine, RiLayoutGridLine } from "@remixicon/react";
+import { Tick02Icon, Folder01Icon, GridViewIcon } from "@/components/foundations/icons";
 
 import type { Workspace } from "@/lib/api";
 import { useWorkspaces } from "@/hooks/use-workspaces";
@@ -60,13 +60,13 @@ export function WorkspaceSwitcher({
                   router.push(`/workspace/${entry.id}`);
                 }}
               >
-                <RiFolderLine
+                <Folder01Icon
                   className="size-4 shrink-0 text-foreground-icon-secondary"
                   aria-hidden
                 />
                 <span className="min-w-0 flex-1 truncate">{entry.title}</span>
                 {selected ? (
-                  <RiCheckLine
+                  <Tick02Icon
                     className="size-4 shrink-0 text-accent-600"
                     aria-hidden
                   />
@@ -84,7 +84,7 @@ export function WorkspaceSwitcher({
             router.push("/dashboard");
           }}
         >
-          <RiLayoutGridLine
+          <GridViewIcon
             className="size-4 shrink-0 text-foreground-icon-secondary"
             aria-hidden
           />

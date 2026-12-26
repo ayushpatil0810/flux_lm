@@ -5,14 +5,14 @@ import { useTemplateCopy } from "@/components/foundations/template-copy/template
 import { useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
 import { Focusable } from "react-aria-components";
 import {
-  RiAddLine,
-  RiCheckLine,
-  RiDeleteBinLine,
-  RiFileCopyLine,
-  RiKey2Line,
-  RiMoreFill,
-  RiRefreshLine,
-} from "@remixicon/react";
+  Add01Icon,
+  Tick02Icon,
+  Delete02Icon,
+  Copy01Icon,
+  Key01Icon,
+  MoreHorizontalIcon,
+  RefreshIcon,
+} from "@/components/foundations/icons";
 import { SettingsSectionLabel, SettingsValueField } from "./settings-rows";
 import { Chip } from "@/components/base/badges/chip";
 import { Button } from "@/components/base/buttons/button";
@@ -203,7 +203,7 @@ export function DeveloperCopyButton({ value, label }: { value: string; label: st
     <>
       <TooltipTrigger delay={200}>
         <Focusable>
-          <Button variant="secondary" iconOnly leadingIcon={copied ? RiCheckLine : RiFileCopyLine} size="small" aria-label={label} onClick={copy} />
+          <Button variant="secondary" iconOnly leadingIcon={copied ? Tick02Icon : Copy01Icon} size="small" aria-label={label} onClick={copy} />
         </Focusable>
         <Tooltip size="md">{copied ? "Copied" : label}</Tooltip>
       </TooltipTrigger>
@@ -254,8 +254,8 @@ export type DeveloperTokenAction = "regenerate" | "revoke";
 type TokenMenuItem = { id: DeveloperTokenAction; label: string; icon: IconComponent; destructive?: boolean };
 
 const TOKEN_MENU: TokenMenuItem[] = [
-  { id: "regenerate", label: "Regenerate", icon: RiRefreshLine },
-  { id: "revoke", label: "Revoke", icon: RiDeleteBinLine, destructive: true },
+  { id: "regenerate", label: "Regenerate", icon: RefreshIcon },
+  { id: "revoke", label: "Revoke", icon: Delete02Icon, destructive: true },
 ];
 
 /** The Tools page's bare "…" trigger and its menu. */
@@ -273,7 +273,7 @@ function DeveloperTokenMenu({ label, onAction }: { label: string; onAction: (id:
           isOpen && "bg-background-secondary-hover",
         )}
       >
-        <RiMoreFill className="size-4 shrink-0" aria-hidden />
+        <MoreHorizontalIcon className="size-4 shrink-0" aria-hidden />
       </DropdownTrigger>
       <DropdownPopover aria-label={label} placement="bottom end" variant="compact" className="w-[180px]">
         <DropdownGroup>
@@ -329,7 +329,7 @@ export function DeveloperTokenRow({
         aria-hidden
         className="hidden size-8 shrink-0 items-center justify-center rounded-lg bg-background-tertiary-default @xs:flex"
       >
-        <RiKey2Line
+        <Key01Icon
           className={cx("size-[18px] shrink-0", expired ? "text-foreground-icon-tertiary" : "text-foreground-icon-secondary")}
           aria-hidden
         />
@@ -381,7 +381,7 @@ export function DeveloperTokensEmpty({ onGenerate }: { onGenerate: () => void })
           Generate a token to call the BoardUI API from scripts, editors and launchers.
         </p>
       </div>
-      <Button variant="secondary" size="small" leadingIcon={RiAddLine} onClick={onGenerate}>
+      <Button variant="secondary" size="small" leadingIcon={Add01Icon} onClick={onGenerate}>
         Generate token
       </Button>
     </div>

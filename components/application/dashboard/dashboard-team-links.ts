@@ -2,14 +2,14 @@ import type { ComponentType } from "react";
 import { usePathname } from "next/navigation";
 import type { DashboardNavTab } from "./dashboard-sidebar";
 import {
-  RiBankCardLine,
-  RiBox3Line,
-  RiCustomerServiceLine,
-  RiGroupLine,
-  RiNotification3Line,
-  RiSchoolLine,
-  RiShieldUserLine,
-} from "@remixicon/react";
+  CreditCardIcon,
+  PackageIcon,
+  CustomerSupportIcon,
+  UserGroupIcon,
+  Notification03Icon,
+  SchoolIcon,
+  ShieldUserIcon,
+} from "@/components/foundations/icons";
 import { TeamTabIcon } from "./dashboard-team-tab-icon";
 
 /**
@@ -42,12 +42,12 @@ export interface TeamSettingsPage {
 }
 
 export const TEAM_SETTINGS_PAGES: readonly TeamSettingsPage[] = [
-  { key: "billing", label: "Billing", menuLabel: "Billing", icon: RiBankCardLine, path: "" },
-  { key: "people", label: "People", menuLabel: "People", icon: RiGroupLine, path: "/people" },
-  { key: "company", label: "Company", menuLabel: "Company Details", icon: RiSchoolLine, path: "/company" },
-  { key: "integrations", label: "Integrations", menuLabel: "Integrations", icon: RiBox3Line, path: "/integrations" },
-  { key: "notifications", label: "Notifications", menuLabel: "Notifications", icon: RiNotification3Line, path: "/notifications" },
-  { key: "account", label: "Account", menuLabel: "Account Details", icon: RiShieldUserLine, path: "/account" },
+  { key: "billing", label: "Billing", menuLabel: "Billing", icon: CreditCardIcon, path: "" },
+  { key: "people", label: "People", menuLabel: "People", icon: UserGroupIcon, path: "/people" },
+  { key: "company", label: "Company", menuLabel: "Company Details", icon: SchoolIcon, path: "/company" },
+  { key: "integrations", label: "Integrations", menuLabel: "Integrations", icon: PackageIcon, path: "/integrations" },
+  { key: "notifications", label: "Notifications", menuLabel: "Notifications", icon: Notification03Icon, path: "/notifications" },
+  { key: "account", label: "Account", menuLabel: "Account Details", icon: ShieldUserIcon, path: "/account" },
 ];
 
 /**
@@ -57,7 +57,7 @@ export const TEAM_SETTINGS_PAGES: readonly TeamSettingsPage[] = [
 export const TEAM_SUPPORT_PAGE = {
   key: "support",
   label: "Support",
-  icon: RiCustomerServiceLine,
+  icon: CustomerSupportIcon,
   path: "/support",
 } as const;
 

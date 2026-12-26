@@ -2,17 +2,17 @@
 
 import * as React from "react";
 import {
-  RiBookOpenLine,
-  RiBookmarkLine,
-  RiCheckLine,
-  RiErrorWarningLine,
-  RiExternalLinkLine,
-  RiFileCopyLine,
-  RiFileTextLine,
-  RiRefreshLine,
-  RiVolumeMuteLine,
-  RiVolumeUpLine,
-} from "@remixicon/react";
+  BookOpen01Icon,
+  Bookmark02Icon,
+  Tick02Icon,
+  AlertCircleIcon,
+  ArrowUpRight01Icon,
+  Copy01Icon,
+  File02Icon,
+  RefreshIcon,
+  VolumeMute01Icon,
+  VolumeHighIcon,
+} from "@/components/foundations/icons";
 
 import { useImportTextSource } from "@/hooks/use-sources";
 import { useWorkspaceContext } from "@/components/flux/workspace/workspace-context";
@@ -166,7 +166,7 @@ export function FluxMessageList({
               className="border-border-error-default bg-background-primary-default rounded-2xl border p-4 shadow-xs"
             >
               <div className="flex items-start gap-2.5">
-                <RiErrorWarningLine
+                <AlertCircleIcon
                   className="text-text-error-primary mt-0.5 size-4 shrink-0"
                   aria-hidden
                 />
@@ -180,7 +180,7 @@ export function FluxMessageList({
                   <Button
                     variant="secondary"
                     size="small"
-                    leadingIcon={RiRefreshLine}
+                    leadingIcon={RefreshIcon}
                     className="mt-3"
                     onClick={onRetry}
                   >
@@ -197,7 +197,7 @@ export function FluxMessageList({
             <Button
               variant="secondary"
               size="small"
-              leadingIcon={RiRefreshLine}
+              leadingIcon={RefreshIcon}
               onClick={onContinue}
             >
               Continue reply
@@ -361,7 +361,7 @@ function CitationChip({
           citation.label
         ) : (
           <span className="flex items-center gap-1.5">
-            <RiBookOpenLine
+            <BookOpen01Icon
               className="text-foreground-icon-secondary size-3.5 shrink-0"
               aria-hidden
             />
@@ -381,7 +381,7 @@ function CitationChip({
         className="w-72 max-w-[calc(100vw-2rem)] p-3"
       >
         <div className="border-separator-border flex items-center gap-2 border-b pb-2">
-          <RiFileTextLine
+          <File02Icon
             className="text-foreground-icon-secondary size-4 shrink-0"
             aria-hidden
           />
@@ -411,7 +411,7 @@ function CitationChip({
               className="text-caption-1-semibold text-accent-600 hover:bg-background-secondary-hover inline-flex items-center gap-1 rounded-lg px-2 py-1 transition-colors"
             >
               <span>Open link</span>
-              <RiExternalLinkLine className="size-3.5" aria-hidden />
+              <ArrowUpRight01Icon className="size-3.5" aria-hidden />
             </a>
           ) : onOpenSource ? (
             <Button
@@ -537,7 +537,7 @@ function MessageActions({
         variant="ghost"
         size="xs"
         iconOnly
-        leadingIcon={copied ? RiCheckLine : RiFileCopyLine}
+        leadingIcon={copied ? Tick02Icon : Copy01Icon}
         aria-label={copied ? "Copied message" : "Copy message"}
         onClick={handleCopy}
         className="size-7 rounded-md"
@@ -547,7 +547,7 @@ function MessageActions({
           variant="ghost"
           size="xs"
           iconOnly
-          leadingIcon={note.isSuccess ? RiCheckLine : RiBookmarkLine}
+          leadingIcon={note.isSuccess ? Tick02Icon : Bookmark02Icon}
           aria-label="Save answer as source"
           title="Save answer as source"
           disabled={note.isPending || note.isSuccess}
@@ -560,7 +560,7 @@ function MessageActions({
           variant="ghost"
           size="xs"
           iconOnly
-          leadingIcon={speaking ? RiVolumeMuteLine : RiVolumeUpLine}
+          leadingIcon={speaking ? VolumeMute01Icon : VolumeHighIcon}
           aria-label={speaking ? "Stop reading aloud" : "Read aloud"}
           aria-pressed={speaking}
           onClick={toggleSpeak}

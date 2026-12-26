@@ -1,11 +1,7 @@
 "use client";
 
 import * as React from "react";
-import {
-  RiCheckLine,
-  RiFileCopyLine,
-  RiFileExcel2Line,
-} from "@remixicon/react";
+import { Tick02Icon, Copy01Icon, Xls01Icon } from "@/components/foundations/icons";
 
 import type { Source } from "@/lib/api";
 import { Counter } from "@/components/base/badges/counter";
@@ -148,7 +144,7 @@ export function ExcelTableView({ source }: { source: Source }) {
     return (
       <div className="flex h-full flex-col items-center justify-center p-8 text-center">
         <div className="mb-3 flex size-11 items-center justify-center rounded-2xl bg-background-primary-default shadow-2xs">
-          <RiFileExcel2Line
+          <Xls01Icon
             className="size-5 text-state-success-text"
             aria-hidden
           />
@@ -187,7 +183,7 @@ export function ExcelTableView({ source }: { source: Source }) {
                       : "text-text-secondary hover:bg-background-secondary-hover hover:text-text-primary",
                   )}
                 >
-                  <RiFileExcel2Line
+                  <Xls01Icon
                     className={cx(
                       "size-3.5 shrink-0",
                       isActive
@@ -224,7 +220,7 @@ export function ExcelTableView({ source }: { source: Source }) {
             <Button
               variant="secondary"
               size="xs"
-              leadingIcon={hasCopied ? RiCheckLine : RiFileCopyLine}
+              leadingIcon={hasCopied ? Tick02Icon : Copy01Icon}
               onClick={copySheetData}
             >
               {hasCopied ? "Copied" : "Copy"}

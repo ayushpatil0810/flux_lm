@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { RiDeleteBinLine } from "@remixicon/react";
+import { Delete02Icon } from "@/components/foundations/icons";
 
 import { getErrorMessage, getFieldErrors, type Workspace } from "@/lib/api";
 import { CHAT_MODEL, CHAT_MODELS, MODEL_LABELS } from "@/lib/constants";
@@ -177,7 +177,7 @@ function WorkspaceSettings({
           size="small"
           aria-label="Delete workspace"
           className="max-[360px]:[&>span]:hidden"
-          leadingIcon={RiDeleteBinLine}
+          leadingIcon={Delete02Icon}
           onClick={() => setDeleteOpen(true)}
         >
           Delete

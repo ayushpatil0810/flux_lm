@@ -12,22 +12,21 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import {
-  RiBankCardLine,
-  RiBookOpenLine,
-  RiCheckboxCircleFill,
-  RiCloseLine,
-  RiCodeBlock,
-  RiDatabase2Line,
-  RiGitMergeLine,
-  RiOrganizationChart,
-  RiPaletteLine,
-  RiPlugLine,
-  RiSchoolLine,
-  RiSettings6Line,
-  RiSettingsLine,
-  RiToolsFill,
-  RiStore2Line,
-} from "@remixicon/react";
+  CreditCardIcon,
+  BookOpen01Icon,
+  CheckmarkCircle02Icon,
+  Cancel01Icon,
+  CodeSquareIcon,
+  Database02Icon,
+  GitMergeIcon,
+  Structure03Icon,
+  PaintBoardIcon,
+  Plug01Icon,
+  SchoolIcon,
+  Settings02Icon,
+  ToolsIcon,
+  Store01Icon,
+} from "@/components/foundations/icons";
 import { ScrollFade, useScrollFade } from "@/components/foundations/scroll-fade/scroll-fade";
 import { useTemplateCopy } from "@/components/foundations/template-copy/template-copy";
 import { cx } from "@/utils/cx";
@@ -123,29 +122,29 @@ const NAV_GROUPS: { label: string; items: NavEntry[] }[] = [
   {
     label: "Settings",
     items: [
-      { label: "General", icon: RiSettings6Line, page: "general" },
-      { label: "Profile", icon: RiSchoolLine, page: "profile" },
-      { label: "Marketplace", icon: RiStore2Line, page: "marketplace" },
-      { label: "Appearance", icon: RiPaletteLine, page: "appearance" },
-      { label: "Billing", icon: RiBankCardLine, page: "billing" },
-      { label: "Rules and Workflows", icon: RiOrganizationChart, page: "rules" },
-      { label: "Tools", icon: RiToolsFill, page: "tools" },
-      { label: "Storage", icon: RiDatabase2Line, page: "storage" },
+      { label: "General", icon: Settings02Icon, page: "general" },
+      { label: "Profile", icon: SchoolIcon, page: "profile" },
+      { label: "Marketplace", icon: Store01Icon, page: "marketplace" },
+      { label: "Appearance", icon: PaintBoardIcon, page: "appearance" },
+      { label: "Billing", icon: CreditCardIcon, page: "billing" },
+      { label: "Rules and Workflows", icon: Structure03Icon, page: "rules" },
+      { label: "Tools", icon: ToolsIcon, page: "tools" },
+      { label: "Storage", icon: Database02Icon, page: "storage" },
     ],
   },
   {
     label: "Desktop app",
     items: [
-      { label: "General", icon: RiSettingsLine, page: "desktop-general" },
-      { label: "Plugins", icon: RiPlugLine, page: "plugins" },
-      { label: "Developer", icon: RiCodeBlock, page: "developer" },
+      { label: "General", icon: Settings02Icon, page: "desktop-general" },
+      { label: "Plugins", icon: Plug01Icon, page: "plugins" },
+      { label: "Developer", icon: CodeSquareIcon, page: "developer" },
     ],
   },
   {
     label: "Customize",
     items: [
-      { label: "Skills", icon: RiBookOpenLine, page: "skills" },
-      { label: "Git", icon: RiGitMergeLine, page: "git" },
+      { label: "Skills", icon: BookOpen01Icon, page: "skills" },
+      { label: "Git", icon: GitMergeIcon, page: "git" },
     ],
   },
 ];
@@ -407,7 +406,7 @@ export function SettingsModal({
                 "outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring",
               )}
             >
-              <RiCloseLine className="size-4" aria-hidden />
+              <Cancel01Icon className="size-4" aria-hidden />
             </button>
           </div>
           <div className="relative min-h-0 flex-1">
@@ -437,7 +436,7 @@ export function SettingsModal({
           savedPhase === "leaving" && "translate-y-[calc(50%-10px)] opacity-0 scale-90 blur-[2px]",
         )}
       >
-        <RiCheckboxCircleFill className="size-4 shrink-0 text-lime-600" aria-hidden />
+        <CheckmarkCircle02Icon className="size-4 shrink-0 text-lime-600" aria-hidden />
         <span className="text-body-2-medium whitespace-nowrap text-text-primary">{localize("Saved")}</span>
       </div>
       </div>

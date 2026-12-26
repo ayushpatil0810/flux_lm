@@ -10,13 +10,13 @@ import {
   type ReactNode,
 } from "react";
 import {
-  RiDeleteBin6Line,
-  RiDownload2Line,
-  RiEditLine,
-  RiFileCopyLine,
-  RiMore2Fill,
-  RiSearchLine,
-} from "@remixicon/react";
+  Delete02Icon,
+  Download02Icon,
+  Edit02Icon,
+  Copy01Icon,
+  MoreVerticalIcon,
+  Search01Icon,
+} from "@/components/foundations/icons";
 import { Focusable } from "react-aria-components";
 import { Chip } from "@/components/base/badges/chip";
 import { Button } from "@/components/base/buttons/button";
@@ -227,7 +227,7 @@ function SortableHeader({
   ));
 }
 
-function RowActionButton({ icon, label }: { icon: typeof RiDeleteBin6Line; label: string }) {
+function RowActionButton({ icon, label }: { icon: typeof Delete02Icon; label: string }) {
   const localize = useTemplateCopy();
   return localize((
     <TooltipTrigger delay={200}>
@@ -240,9 +240,9 @@ function RowActionButton({ icon, label }: { icon: typeof RiDeleteBin6Line; label
 }
 
 const MORE_MENU_ACTIONS = [
-  { icon: RiDownload2Line, label: "Download file" },
-  { icon: RiEditLine, label: "Rename" },
-  { icon: RiFileCopyLine, label: "Copy link" },
+  { icon: Download02Icon, label: "Download file" },
+  { icon: Edit02Icon, label: "Rename" },
+  { icon: Copy01Icon, label: "Copy link" },
 ] as const;
 
 /** The "⋮" action: tooltip on hover, contextual menu on click — same recipe
@@ -264,7 +264,7 @@ function RowMoreMenu({ name }: { name: string }) {
             isOpen && "border-border-button-active bg-background-primary-active",
           )}
         >
-          <RiMore2Fill className="size-[18px] shrink-0" aria-hidden />
+          <MoreVerticalIcon className="size-[18px] shrink-0" aria-hidden />
         </DropdownTrigger>
         <Tooltip size="md">More actions</Tooltip>
       </TooltipTrigger>
@@ -513,7 +513,7 @@ export function SettingsStorage() {
             <InputBase
               aria-label="Search files"
               placeholder="Search"
-              leadingIcon={RiSearchLine}
+              leadingIcon={Search01Icon}
               value={query}
               onChange={(e) => {
                 setQuery(e.target.value);
@@ -584,7 +584,7 @@ export function SettingsStorage() {
                     </div>
                     <div className="flex w-[116px] shrink-0 items-center justify-end gap-2.5 px-3 py-2.5">
                       <span onClick={() => deleteFile(file.id)}>
-                        <RowActionButton icon={RiDeleteBin6Line} label="Delete file" />
+                        <RowActionButton icon={Delete02Icon} label="Delete file" />
                       </span>
                       <RowMoreMenu name={file.name} />
                     </div>

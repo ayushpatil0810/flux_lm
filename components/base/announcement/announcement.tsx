@@ -3,7 +3,7 @@
 import type { ComponentType, HTMLAttributes, ReactNode, Ref } from "react";
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { RiShieldStarFill } from "@remixicon/react";
+import { Shield01Icon } from "@/components/foundations/icons";
 import { Button } from "@/components/base/buttons/button";
 import { CloseButton } from "@/components/base/buttons/close-button";
 import { cx, sortCx } from "@/utils/cx";
@@ -16,7 +16,7 @@ import { cx, sortCx } from "@/utils/cx";
  *
  *   card            flex-col, gap 12, p 12, radius 12, border, white, no shadow
  *   ├─ content      flex-col, gap 4
- *   │  ├─ icon      shield-star-fill, 20×20 (RiShieldStarFill)
+ *   │  ├─ icon      shield-star-fill, 20×20 (Shield01Icon)
  *   │  ├─ close     CloseButton size="xs" (absolute, top-right)
  *   │  └─ text      flex-col, gap 2
  *   │     ├─ title  Body 1/Medium (14/20), text/primary
@@ -33,8 +33,8 @@ import { cx, sortCx } from "@/utils/cx";
  * Dismissal is self-managed: clicking the close button plays a soft blur +
  * scale-down (0.85) exit via `motion/react`, then unmounts and fires the
  * optional `onClose` callback. The leading `icon` defaults to the shield used
- * in the frame; pass any Remix Icon component reference (`RiSparklingFill`,
- * not `<RiSparklingFill />`).
+ * in the frame; pass any Hugeicons component reference (`AiSparklesIcon`,
+ * not `<AiSparklesIcon />`).
  *
  * `introDelay` opts into a matching entrance: blur + fade + scale up from
  * 0.85, rising 15px up from below into place, after the given delay (seconds).
@@ -90,7 +90,7 @@ const styles = sortCx({
 export function Announcement({
   title,
   description,
-  icon: Icon = RiShieldStarFill,
+  icon: Icon = Shield01Icon,
   actionLabel,
   onAction,
   dismissible = false,

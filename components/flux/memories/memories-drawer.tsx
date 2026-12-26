@@ -2,12 +2,12 @@
 
 import * as React from "react";
 import {
-  RiAddLine,
-  RiBrainLine,
-  RiDeleteBinLine,
-  RiEditLine,
-  RiMoreLine,
-} from "@remixicon/react";
+  Add01Icon,
+  BrainIcon,
+  Delete02Icon,
+  Edit02Icon,
+  MoreHorizontalIcon,
+} from "@/components/foundations/icons";
 
 import { getErrorMessage, getFieldErrors, type MemoryItem } from "@/lib/api";
 import { formatDate } from "@/lib/utils";
@@ -107,7 +107,7 @@ function MemoryFormModal({
       {({ close }) => (
         <>
           <ModalHeader
-            icon={RiBrainLine}
+            icon={BrainIcon}
             title={isEdit ? "Edit memory" : "Add memory"}
             description="Preferences and facts Flux carries across conversations."
           />
@@ -187,7 +187,7 @@ function MemoryRow({
             aria-label="Memory options"
             className="flex size-8 shrink-0 items-center justify-center rounded-lg text-foreground-icon-secondary transition-colors hover:bg-background-secondary-hover hover:text-foreground-icon-primary"
           >
-            <RiMoreLine className="size-4" aria-hidden />
+            <MoreHorizontalIcon className="size-4" aria-hidden />
           </DropdownTrigger>
           <DropdownPopover
             aria-label="Memory actions"
@@ -201,7 +201,7 @@ function MemoryRow({
                 onEdit();
               }}
             >
-              <RiEditLine
+              <Edit02Icon
                 className="size-4 shrink-0 text-foreground-icon-secondary"
                 aria-hidden
               />
@@ -214,7 +214,7 @@ function MemoryRow({
               }}
               className="text-text-error-primary"
             >
-              <RiDeleteBinLine className="size-4 shrink-0" aria-hidden />
+              <Delete02Icon className="size-4 shrink-0" aria-hidden />
               <span>Delete</span>
             </DropdownItem>
           </DropdownPopover>
@@ -273,13 +273,13 @@ export function MemoriesDrawer({ isOpen, onOpenChange }: MemoriesDrawerProps) {
                 />
               ) : memories.length === 0 ? (
                 <EmptyState
-                  icon={RiBrainLine}
+                  icon={BrainIcon}
                   title="No memories yet"
                   description="Memories accumulate automatically from chat or can be added manually."
                   action={
                     <Button
                       size="small"
-                      leadingIcon={RiAddLine}
+                      leadingIcon={Add01Icon}
                       onClick={() => setAddOpen(true)}
                     >
                       Add memory
@@ -295,7 +295,7 @@ export function MemoriesDrawer({ isOpen, onOpenChange }: MemoriesDrawerProps) {
                     </span>
                     <Button
                       size="small"
-                      leadingIcon={RiAddLine}
+                      leadingIcon={Add01Icon}
                       onClick={() => setAddOpen(true)}
                     >
                       Add memory

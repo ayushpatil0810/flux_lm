@@ -20,7 +20,7 @@ import {
   Pressable,
 } from "react-aria-components";
 import type { DialogRenderProps, DialogTriggerProps, ModalOverlayProps } from "react-aria-components";
-import { RiErrorWarningLine } from "@remixicon/react";
+import { AlertCircleIcon } from "@/components/foundations/icons";
 import { Button } from "@/components/base/buttons/button";
 import { CloseButton } from "@/components/base/buttons/close-button";
 import { SpinnerGlyph } from "@/components/base/spinner/spinner";
@@ -218,7 +218,7 @@ export interface ModalHeaderProps {
   title: ReactNode;
   /** Supporting copy under the title; announced as the dialog's description. */
   description?: ReactNode;
-  /** Remix Icon shown in a 40px circle above the title. */
+  /** Hugeicons shown in a 40px circle above the title. */
   icon?: IconComponent;
   /** `danger` tints the icon circle for destructive dialogs. */
   tone?: "default" | "danger";
@@ -370,7 +370,7 @@ export function AlertDialog({
   title,
   description,
   variant = "danger",
-  icon = RiErrorWarningLine,
+  icon = AlertCircleIcon,
   confirmLabel = "Confirm",
   cancelLabel = "Cancel",
   onConfirm,

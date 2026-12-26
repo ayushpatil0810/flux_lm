@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { RiAddLine, RiBookOpenLine, RiSideBarLine } from "@remixicon/react";
+import { Add01Icon, BookOpen01Icon, PanelLeftIcon } from "@/components/foundations/icons";
 
 import { useSources } from "@/hooks/use-sources";
 import { Counter } from "@/components/base/badges/counter";
@@ -29,7 +29,7 @@ export function FluxSourcesRail({
           variant="ghost"
           size="small"
           iconOnly
-          leadingIcon={RiSideBarLine}
+          leadingIcon={PanelLeftIcon}
           aria-label="Expand sources panel"
           onClick={onExpand}
         />
@@ -41,7 +41,7 @@ export function FluxSourcesRail({
           variant="primary"
           size="small"
           iconOnly
-          leadingIcon={RiAddLine}
+          leadingIcon={Add01Icon}
           aria-label="Add source"
           onClick={() => setImportDialogOpen(true)}
         />
@@ -55,7 +55,7 @@ export function FluxSourcesRail({
               variant="ghost"
               size="small"
               iconOnly
-              leadingIcon={RiBookOpenLine}
+              leadingIcon={BookOpen01Icon}
               aria-label={`Browse ${sourceCount} sources`}
               onClick={onExpand}
             />

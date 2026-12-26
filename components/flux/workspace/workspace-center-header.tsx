@@ -2,12 +2,11 @@
 
 import * as React from "react";
 import {
-  RiBookOpenLine,
-  RiCheckLine,
-  RiFileCopyLine,
-  RiSideBarLine,
-  RiSparklingLine,
-} from "@remixicon/react";
+  BookOpen01Icon,
+  Tick02Icon,
+  Copy01Icon,
+  AiSparklesIcon,
+} from "@/components/foundations/icons";
 
 import { Button } from "@/components/base/buttons/button";
 import { Tooltip, TooltipTrigger } from "@/components/base/tooltip/tooltip";
@@ -28,8 +27,7 @@ export function WorkspaceCenterHeader({
   canCopyTranscript = false,
   onCopyTranscript,
 }: WorkspaceCenterHeaderProps) {
-  const { leftOpen, toggleLeftOpen, rightOpen, toggleRightOpen, setMobileTab } =
-    useWorkspacePanel();
+  const { setMobileTab } = useWorkspacePanel();
 
   const [copiedTranscript, setCopiedTranscript] = React.useState(false);
 
@@ -54,26 +52,11 @@ export function WorkspaceCenterHeader({
           variant="ghost"
           size="xs"
           iconOnly
-          leadingIcon={RiBookOpenLine}
+          leadingIcon={BookOpen01Icon}
           aria-label="Open sources"
           onClick={() => setMobileTab("sources")}
           className="lg:hidden"
         />
-
-        {!leftOpen ? (
-          <TooltipTrigger delay={300}>
-            <Button
-              variant="ghost"
-              size="xs"
-              iconOnly
-              leadingIcon={RiSideBarLine}
-              aria-label="Show sources panel"
-              onClick={toggleLeftOpen}
-              className="hidden lg:inline-flex"
-            />
-            <Tooltip placement="bottom">Show sources (⌘B)</Tooltip>
-          </TooltipTrigger>
-        ) : null}
 
         <span className="px-1 text-body-2-semibold text-text-secondary">
           Chat
@@ -87,7 +70,7 @@ export function WorkspaceCenterHeader({
               variant="ghost"
               size="xs"
               iconOnly
-              leadingIcon={copiedTranscript ? RiCheckLine : RiFileCopyLine}
+              leadingIcon={copiedTranscript ? Tick02Icon : Copy01Icon}
               aria-label={
                 copiedTranscript ? "Transcript copied" : "Copy conversation"
               }
@@ -104,26 +87,12 @@ export function WorkspaceCenterHeader({
           variant="ghost"
           size="xs"
           iconOnly
-          leadingIcon={RiSparklingLine}
+          leadingIcon={AiSparklesIcon}
           aria-label="Open artifacts"
           onClick={() => setMobileTab("studio")}
           className="lg:hidden"
         />
 
-        {!rightOpen ? (
-          <TooltipTrigger delay={300}>
-            <Button
-              variant="ghost"
-              size="xs"
-              iconOnly
-              leadingIcon={RiSideBarLine}
-              aria-label="Show artifacts panel"
-              onClick={toggleRightOpen}
-              className="hidden lg:inline-flex"
-            />
-            <Tooltip placement="bottom">Show artifacts (⌘J)</Tooltip>
-          </TooltipTrigger>
-        ) : null}
       </div>
     </header>
   );

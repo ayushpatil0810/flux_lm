@@ -3,12 +3,12 @@
 import { useTemplateCopy } from "@/components/foundations/template-copy/template-copy";
 
 import {
-  RiArrowUpLine,
-  RiAttachment2,
-  RiInfinityLine,
-  RiSparklingLine,
-  RiStopFill,
-} from "@remixicon/react";
+  ArrowUp02Icon,
+  Attachment01Icon,
+  Infinity01Icon,
+  AiSparklesIcon,
+  StopIcon,
+} from "@/components/foundations/icons";
 import { useRef, type FormEvent, type KeyboardEvent } from "react";
 
 import { ComposerLoader } from "@/components/application/composer-loader/composer-loader";
@@ -100,7 +100,7 @@ export function AgentComposer({
             aria-label="Add attachment"
             className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-ai-chat-composer-add-background text-foreground-icon-primary transition-colors duration-150 ease hover:bg-ai-chat-composer-add-hover-background"
           >
-            <RiAttachment2 className="size-5" aria-hidden />
+            <Attachment01Icon className="size-5" aria-hidden />
           </button>
 
           <label className="sr-only" htmlFor="agent-composer-input">
@@ -125,7 +125,7 @@ export function AgentComposer({
               className="flex h-8 shrink-0 items-center gap-1 rounded-xl py-1.5 pe-2 ps-2 text-body-2-medium text-text-secondary"
               title={`Answering with ${model}`}
             >
-              <RiSparklingLine className="size-4 shrink-0 text-foreground-icon-secondary" aria-hidden />
+              <AiSparklesIcon className="size-4 shrink-0 text-foreground-icon-secondary" aria-hidden />
               <span className="hidden max-w-[13ch] truncate sm:inline">{shortModel(model)}</span>
             </span>
           ) : null}
@@ -138,7 +138,7 @@ export function AgentComposer({
                 aria-label="Stop generating"
                 className="flex size-9 cursor-pointer items-center justify-center rounded-full bg-background-secondary-default text-foreground-icon-secondary transition-colors hover:bg-background-secondary-hover"
               >
-                <RiStopFill className="size-5" aria-hidden />
+                <StopIcon className="size-5" aria-hidden />
               </button>
             ) : (
               <button
@@ -147,7 +147,7 @@ export function AgentComposer({
                 disabled={value.trim().length === 0}
                 className="flex size-9 cursor-pointer items-center justify-center rounded-full bg-button-primary text-white transition-opacity disabled:cursor-not-allowed disabled:opacity-40"
               >
-                <RiArrowUpLine className="size-5" aria-hidden />
+                <ArrowUp02Icon className="size-5" aria-hidden />
               </button>
             )}
           </div>
@@ -156,11 +156,11 @@ export function AgentComposer({
 
       <div className="flex h-[26px] w-full items-center justify-between">
         <div className="flex items-center gap-3">
-          <StatusItem icon={RiInfinityLine} label={provider ?? "Not configured"} />
+          <StatusItem icon={Infinity01Icon} label={provider ?? "Not configured"} />
         </div>
         <div className="flex items-center gap-3">
           <StatusItem
-            icon={RiSparklingLine}
+            icon={AiSparklesIcon}
             label={messageCount === 0 ? "New chat" : `${messageCount} messages`}
           />
         </div>
@@ -173,7 +173,7 @@ function StatusItem({
   icon: Icon,
   label,
 }: {
-  icon: typeof RiInfinityLine;
+  icon: typeof Infinity01Icon;
   label: string;
 }) {
   const localize = useTemplateCopy();

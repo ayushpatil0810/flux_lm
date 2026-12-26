@@ -12,7 +12,7 @@ import {
   type ReactNode,
   type Ref,
 } from "react";
-import { RiArrowLeftSLine, RiArrowRightSLine } from "@remixicon/react";
+import { ArrowLeft01Icon, ArrowRight01Icon } from "@/components/foundations/icons";
 import { Button } from "@/components/base/buttons/button";
 import { useDirection } from "@/components/foundations/direction/direction";
 import { inlineScrollOffset, scrollOffsetForItem } from "@/utils/scroll-direction";
@@ -181,7 +181,7 @@ export function Carousel({
           <Button
             variant="secondary"
             iconOnly
-            leadingIcon={RiArrowLeftSLine}
+            leadingIcon={ArrowLeft01Icon}
             size="small"
             aria-label="Previous slide"
             disabled={atStart}
@@ -190,7 +190,7 @@ export function Carousel({
           <Button
             variant="secondary"
             iconOnly
-            leadingIcon={RiArrowRightSLine}
+            leadingIcon={ArrowRight01Icon}
             size="small"
             aria-label="Next slide"
             disabled={atEnd}

@@ -11,12 +11,12 @@ import {
   type Ref,
 } from "react";
 import {
-  RiAddLine,
-  RiDeleteBinLine,
-  RiEditLine,
-  RiFileCopyLine,
-  RiMoreFill,
-} from "@remixicon/react";
+  Add01Icon,
+  Delete02Icon,
+  Edit02Icon,
+  Copy01Icon,
+  MoreHorizontalIcon,
+} from "@/components/foundations/icons";
 import { Chip } from "@/components/base/badges/chip";
 import { Button } from "@/components/base/buttons/button";
 import {
@@ -46,14 +46,14 @@ export type SkillAction = "edit" | "duplicate" | "delete";
 type SkillsMenuItem = { id: SkillAction; label: string; icon: IconComponent; destructive?: boolean };
 
 const PERSONAL_MENU: SkillsMenuItem[] = [
-  { id: "edit", label: "Edit", icon: RiEditLine },
-  { id: "duplicate", label: "Duplicate", icon: RiFileCopyLine },
-  { id: "delete", label: "Delete", icon: RiDeleteBinLine, destructive: true },
+  { id: "edit", label: "Edit", icon: Edit02Icon },
+  { id: "duplicate", label: "Duplicate", icon: Copy01Icon },
+  { id: "delete", label: "Delete", icon: Delete02Icon, destructive: true },
 ];
 
 /** Built-in and team skills are read-only here: copy one to change it. */
 const SHARED_MENU: SkillsMenuItem[] = [
-  { id: "duplicate", label: "Make a personal copy", icon: RiFileCopyLine },
+  { id: "duplicate", label: "Make a personal copy", icon: Copy01Icon },
 ];
 
 function SkillsRowMenu({
@@ -78,7 +78,7 @@ function SkillsRowMenu({
           isOpen && "bg-background-secondary-hover",
         )}
       >
-        <RiMoreFill className="size-4 shrink-0" aria-hidden />
+        <MoreHorizontalIcon className="size-4 shrink-0" aria-hidden />
       </DropdownTrigger>
       <DropdownPopover aria-label={label} placement="bottom end" variant="compact" className="w-[210px]">
         <DropdownGroup>
@@ -174,7 +174,7 @@ export function SkillsAddRow({ onPress, ref }: { onPress: () => void; ref?: Ref<
           "transition-colors duration-150 ease group-hover:bg-background-tertiary-hover",
         )}
       >
-        <RiAddLine className="size-5 shrink-0 text-foreground-icon-secondary" aria-hidden />
+        <Add01Icon className="size-5 shrink-0 text-foreground-icon-secondary" aria-hidden />
       </span>
       <span className="flex min-w-0 flex-col">
         <span className="truncate text-body-medium text-text-primary">Create skill</span>

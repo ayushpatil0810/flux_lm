@@ -2,14 +2,14 @@
 
 import * as React from "react";
 import {
-  RiArrowLeftLine,
-  RiDeleteBinLine,
-  RiExpandDiagonalLine,
-  RiEyeLine,
-  RiMoreFill,
-  RiPencilLine,
-  RiSideBarLine,
-} from "@remixicon/react";
+  ArrowLeft02Icon,
+  Delete02Icon,
+  MaximizeScreenIcon,
+  ViewIcon,
+  MoreHorizontalIcon,
+  PencilEdit02Icon,
+  PanelRightIcon,
+} from "@/components/foundations/icons";
 
 import {
   getErrorMessage,
@@ -141,7 +141,7 @@ export function FluxArtifactsPanel({
               <Button
                 variant="ghost"
                 size="xs"
-                leadingIcon={RiArrowLeftLine}
+                leadingIcon={ArrowLeft02Icon}
                 onClick={() => setPreviewArtifactId(null)}
                 aria-label="Back to artifacts"
               >
@@ -173,7 +173,7 @@ export function FluxArtifactsPanel({
                   variant="ghost"
                   size="xs"
                   iconOnly
-                  leadingIcon={RiExpandDiagonalLine}
+                  leadingIcon={MaximizeScreenIcon}
                   aria-label="View full screen"
                   onClick={() => setPreviewExpanded(true)}
                   className="size-7 rounded-md"
@@ -189,7 +189,7 @@ export function FluxArtifactsPanel({
                   aria-label={`Options for ${activeArtifact.title}`}
                   className="flex size-7 items-center justify-center rounded-md text-foreground-icon-secondary transition-colors hover:bg-background-secondary-hover hover:text-foreground-icon-primary"
                 >
-                  <RiMoreFill className="size-4" aria-hidden />
+                  <MoreHorizontalIcon className="size-4" aria-hidden />
                 </DropdownTrigger>
                 <DropdownPopover
                   aria-label="Artifact options"
@@ -203,7 +203,7 @@ export function FluxArtifactsPanel({
                       setDetailTarget(activeArtifact);
                     }}
                   >
-                    <RiEyeLine className="size-4 shrink-0" aria-hidden />
+                    <ViewIcon className="size-4 shrink-0" aria-hidden />
                     <span>View details</span>
                   </DropdownItem>
                   <DropdownItem
@@ -212,7 +212,7 @@ export function FluxArtifactsPanel({
                       setRenameTarget(activeArtifact);
                     }}
                   >
-                    <RiPencilLine className="size-4 shrink-0" aria-hidden />
+                    <PencilEdit02Icon className="size-4 shrink-0" aria-hidden />
                     <span>Rename</span>
                   </DropdownItem>
                   <DropdownDivider />
@@ -223,7 +223,7 @@ export function FluxArtifactsPanel({
                       setDeleteTarget(activeArtifact);
                     }}
                   >
-                    <RiDeleteBinLine className="size-4 shrink-0" aria-hidden />
+                    <Delete02Icon className="size-4 shrink-0" aria-hidden />
                     <span>Delete</span>
                   </DropdownItem>
                 </DropdownPopover>
@@ -235,7 +235,7 @@ export function FluxArtifactsPanel({
                     variant="ghost"
                     size="xs"
                     iconOnly
-                    leadingIcon={RiSideBarLine}
+                    leadingIcon={PanelRightIcon}
                     aria-label="Collapse artifacts panel"
                     onClick={onClose}
                     className="size-7 rounded-md"
@@ -300,7 +300,7 @@ export function FluxArtifactsPanel({
             <Button
               variant="ghost"
               size="xs"
-              leadingIcon={RiArrowLeftLine}
+              leadingIcon={ArrowLeft02Icon}
               onClick={() => setPreviewArtifactId(null)}
             >
               Artifacts
@@ -321,7 +321,7 @@ export function FluxArtifactsPanel({
                   variant="ghost"
                   size="xs"
                   iconOnly
-                  leadingIcon={RiSideBarLine}
+                  leadingIcon={PanelRightIcon}
                   aria-label="Collapse artifacts panel"
                   onClick={onClose}
                   className="size-7 shrink-0 rounded-md"
@@ -501,7 +501,7 @@ function ArtifactRow({
             aria-label={`Options for ${artifact.title}`}
             className="flex size-6 shrink-0 items-center justify-center rounded-md text-foreground-icon-tertiary opacity-0 transition-opacity pointer-coarse:opacity-100 group-hover:opacity-100 group-focus-within:opacity-100 aria-expanded:opacity-100 hover:bg-background-primary-default hover:text-foreground-icon-primary data-[pressed]:opacity-100"
           >
-            <RiMoreFill className="size-3.5" aria-hidden />
+            <MoreHorizontalIcon className="size-3.5" aria-hidden />
           </DropdownTrigger>
 
           <DropdownPopover
@@ -516,7 +516,7 @@ function ArtifactRow({
                 onSelect();
               }}
             >
-              <RiEyeLine className="size-4 shrink-0" aria-hidden />
+              <ViewIcon className="size-4 shrink-0" aria-hidden />
               <span>View details</span>
             </DropdownItem>
             <DropdownItem
@@ -525,7 +525,7 @@ function ArtifactRow({
                 onRename();
               }}
             >
-              <RiPencilLine className="size-4 shrink-0" aria-hidden />
+              <PencilEdit02Icon className="size-4 shrink-0" aria-hidden />
               <span>Rename</span>
             </DropdownItem>
             <DropdownDivider />
@@ -536,7 +536,7 @@ function ArtifactRow({
                 onDelete();
               }}
             >
-              <RiDeleteBinLine className="size-4 shrink-0" aria-hidden />
+              <Delete02Icon className="size-4 shrink-0" aria-hidden />
               <span>Delete</span>
             </DropdownItem>
           </DropdownPopover>

@@ -3,18 +3,19 @@
 import { MAX_FILE_BYTES } from "@/lib/constants";
 import * as React from "react";
 import {
-  RiCloseLine,
-  RiFileExcel2Line,
-  RiFilePdf2Line,
-  RiFileWordLine,
-  RiGlobalLine,
-  RiLink,
-  RiMarkdownLine,
-  RiSlideshowLine,
-  RiStickyNoteLine,
-  RiUploadCloud2Line,
-  RiYoutubeLine,
-} from "@remixicon/react";
+  Cancel01Icon,
+  ClipboardPasteIcon,
+  Xls01Icon,
+  Pdf01Icon,
+  Doc01Icon,
+  Globe02Icon,
+  Link04Icon,
+  TextSquareIcon,
+  Presentation01Icon,
+  Note01Icon,
+  CloudUploadIcon,
+  YoutubeIcon,
+} from "@/components/foundations/icons";
 
 import { getErrorMessage, getFieldErrors } from "@/lib/api";
 import {
@@ -45,7 +46,7 @@ type FileExtension = "pdf" | "txt" | "md" | "docx" | "pptx" | "xlsx";
 interface FileTypeInfo {
   label: string;
   mime: string;
-  icon: typeof RiFilePdf2Line;
+  icon: typeof Pdf01Icon;
   colorClass: string;
 }
 
@@ -53,49 +54,49 @@ const FILE_TYPE_MAP: Record<FileExtension, FileTypeInfo> = {
   pdf: {
     label: "PDF",
     mime: "application/pdf",
-    icon: RiFilePdf2Line,
+    icon: Pdf01Icon,
     colorClass: "text-text-error-primary",
   },
   docx: {
     label: "Word Document",
     mime: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-    icon: RiFileWordLine,
+    icon: Doc01Icon,
     colorClass: "text-accent-600",
   },
   xlsx: {
     label: "Excel Spreadsheet",
     mime: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-    icon: RiFileExcel2Line,
+    icon: Xls01Icon,
     colorClass: "text-state-success-text",
   },
   pptx: {
     label: "PowerPoint Presentation",
     mime: "application/vnd.openxmlformats-officedocument.presentationml.presentation",
-    icon: RiSlideshowLine,
+    icon: Presentation01Icon,
     colorClass: "text-chart-4",
   },
   md: {
     label: "Markdown",
     mime: "text/markdown",
-    icon: RiMarkdownLine,
+    icon: TextSquareIcon,
     colorClass: "text-chart-5",
   },
   txt: {
     label: "Plain Text",
     mime: "text/plain",
-    icon: RiStickyNoteLine,
+    icon: Note01Icon,
     colorClass: "text-foreground-icon-secondary",
   },
 };
 
 const FORMAT_BADGES = [
-  { icon: RiFilePdf2Line, label: "PDF", colorClass: "text-text-error-primary" },
-  { icon: RiFileWordLine, label: "Word", colorClass: "text-accent-600" },
-  { icon: RiFileExcel2Line, label: "Excel", colorClass: "text-state-success-text" },
-  { icon: RiSlideshowLine, label: "PowerPoint", colorClass: "text-chart-4" },
-  { icon: RiMarkdownLine, label: "Markdown", colorClass: "text-chart-5" },
+  { icon: Pdf01Icon, label: "PDF", colorClass: "text-text-error-primary" },
+  { icon: Doc01Icon, label: "Word", colorClass: "text-accent-600" },
+  { icon: Xls01Icon, label: "Excel", colorClass: "text-state-success-text" },
+  { icon: Presentation01Icon, label: "PowerPoint", colorClass: "text-chart-4" },
+  { icon: TextSquareIcon, label: "Markdown", colorClass: "text-chart-5" },
   {
-    icon: RiStickyNoteLine,
+    icon: Note01Icon,
     label: "Text",
     colorClass: "text-foreground-icon-secondary",
   },
@@ -186,6 +187,7 @@ export function ImportSourceModal({
   onImported,
 }: ImportSourceModalProps) {
   const fileInputRef = React.useRef<HTMLInputElement>(null);
+  const noteButtonRef = React.useRef<HTMLButtonElement>(null);
 
   const importFile = useImportFileSource(workspaceId);
   const importWebsite = useImportWebsiteSource(workspaceId);
@@ -217,6 +219,7 @@ export function ImportSourceModal({
       setNoteOpen(false);
       setNoteTitle("");
       setNoteContent("");
+      setNoteFormat("TEXT");
       setIsDragOver(false);
     }
     onOpenChange(nextOpen);
@@ -359,6 +362,74 @@ export function ImportSourceModal({
     );
   }
 
+  if (noteOpen) {
+    return (
+      <Modal isOpen={isOpen} onOpenChange={handleOpenChange}>
+        <ModalHeader title="Add note" />
+        <ModalBody>
+          <form id="import-note-form" onSubmit={handleSaveNote} className="flex flex-col gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-body-2-medium text-text-secondary">Format</span>
+              <SegmentedControl
+                aria-label="Note format"
+                selectedKeys={[noteFormat]}
+                onSelectionChange={(keys) => {
+                  const next = [...(keys as Set<string>)][0];
+                  if (next === "TEXT" || next === "MARKDOWN") {
+                    setNoteFormat(next);
+                  }
+                }}
+              >
+                <SegmentedControlItem id="TEXT">Plain text</SegmentedControlItem>
+                <SegmentedControlItem id="MARKDOWN">
+                  Markdown
+                </SegmentedControlItem>
+              </SegmentedControl>
+            </div>
+
+            <Input
+              size="small"
+              label="Title"
+              placeholder="e.g. Meeting notes"
+              autoFocus
+              isRequired
+              value={noteTitle}
+              onChange={setNoteTitle}
+              maxLength={200}
+            />
+
+            <Textarea
+              label="Content"
+              placeholder={noteFormat === "MARKDOWN" ? "Paste Markdown…" : "Paste plain text…"}
+              rows={6}
+              value={noteContent}
+              onChange={setNoteContent}
+            />
+
+          </form>
+        </ModalBody>
+        <ModalFooter>
+          <Button
+            variant="secondary"
+            onClick={() => {
+              setNoteOpen(false);
+              requestAnimationFrame(() => noteButtonRef.current?.focus());
+            }}
+          >
+            Cancel
+          </Button>
+          <Button
+            type="submit"
+            form="import-note-form"
+            disabled={importText.isPending || !noteTitle.trim() || !noteContent.trim()}
+          >
+            Add note
+          </Button>
+        </ModalFooter>
+      </Modal>
+    );
+  }
+
   return (
     <Modal size="lg" isOpen={isOpen} onOpenChange={handleOpenChange}>
       <ModalHeader
@@ -394,7 +465,7 @@ export function ImportSourceModal({
                 variant="ghost"
                 size="xs"
                 iconOnly
-                leadingIcon={RiCloseLine}
+                leadingIcon={Cancel01Icon}
                 aria-label="Remove staged file"
                 onClick={() => {
                   setStagedFile(null);
@@ -474,7 +545,7 @@ export function ImportSourceModal({
               )}
             >
               <span className="mb-2.5 flex size-10 items-center justify-center rounded-xl bg-file-upload-icon-background text-file-upload-icon-foreground shadow-2xs transition-colors group-hover:text-file-upload-icon-foreground-hover">
-                <RiUploadCloud2Line className="size-5" aria-hidden />
+                <CloudUploadIcon className="size-5" aria-hidden />
               </span>
               <p className="text-body-2-medium text-text-primary">
                 Drop file to upload, or{" "}
@@ -529,10 +600,10 @@ export function ImportSourceModal({
                 label="Web page or YouTube link"
                 leadingIcon={
                   urlClassification?.type === "youtube"
-                    ? RiYoutubeLine
+                    ? YoutubeIcon
                     : urlClassification?.type === "website"
-                      ? RiGlobalLine
-                      : RiLink
+                      ? Globe02Icon
+                      : Link04Icon
                 }
                 placeholder="https://..."
                 value={linkInput}
@@ -561,91 +632,19 @@ export function ImportSourceModal({
           ) : null}
         </form>
 
-        {/* 3. Raw Text / Markdown Note */}
-        {!noteOpen ? (
-          <div className="flex justify-center border-t border-separator-border pt-3">
-            <Button
-              type="button"
-              variant="ghost"
-              size="small"
-              leadingIcon={RiStickyNoteLine}
-              onClick={() => setNoteOpen(true)}
-            >
-              Paste text or Markdown
-            </Button>
-          </div>
-        ) : (
-          <form
-            onSubmit={handleSaveNote}
-            className="flex flex-col gap-3 rounded-2xl bg-background-secondary-default p-4"
-          >
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-body-2-semibold text-text-primary">
-                Raw text note
-              </span>
-              <SegmentedControl
-                aria-label="Note format"
-                selectedKeys={[noteFormat]}
-                onSelectionChange={(keys) => {
-                  const next = [...(keys as Set<string>)][0];
-                  if (next === "TEXT" || next === "MARKDOWN") {
-                    setNoteFormat(next);
-                  }
-                }}
-              >
-                <SegmentedControlItem id="TEXT">Plain text</SegmentedControlItem>
-                <SegmentedControlItem id="MARKDOWN">
-                  Markdown
-                </SegmentedControlItem>
-              </SegmentedControl>
-            </div>
-
-            <Input
-              size="small"
-              label="Title"
-              placeholder="Meeting notes, excerpt, or summary..."
-              isRequired
-              value={noteTitle}
-              onChange={setNoteTitle}
-              maxLength={200}
-            />
-
-            <Textarea
-              label="Content"
-              placeholder="Type or paste Markdown or plain text..."
-              rows={4}
-              value={noteContent}
-              onChange={setNoteContent}
-            />
-
-            <div className="flex items-center justify-end gap-2">
-              <Button
-                type="button"
-                variant="ghost"
-                size="small"
-                onClick={() => setNoteOpen(false)}
-              >
-                Cancel
-              </Button>
-              <Button
-                type="submit"
-                size="small"
-                disabled={importText.isPending || !noteTitle.trim() || !noteContent.trim()}
-              >
-                Save note
-              </Button>
-            </div>
-          </form>
-        )}
+        <Button
+          ref={noteButtonRef}
+          variant="secondary"
+          leadingIcon={ClipboardPasteIcon}
+          className="self-start"
+          onClick={() => setNoteOpen(true)}
+        >
+          Paste text or Markdown
+        </Button>
       </ModalBody>
 
       <ModalFooter>
-        <Button
-          type="button"
-          variant="ghost"
-          size="small"
-          onClick={() => handleOpenChange(false)}
-        >
+        <Button variant="secondary" onClick={() => handleOpenChange(false)}>
           Close
         </Button>
       </ModalFooter>

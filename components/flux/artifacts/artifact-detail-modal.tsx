@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { RiPencilLine } from "@remixicon/react";
+import { PencilEdit02Icon } from "@/components/foundations/icons";
 
 import type { LearningArtifact } from "@/lib/api";
 import { formatDate } from "@/lib/utils";
@@ -177,7 +177,7 @@ export function ArtifactDetailModal({
             <Button
               variant="ghost"
               size="small"
-              leadingIcon={RiPencilLine}
+              leadingIcon={PencilEdit02Icon}
               onClick={() => onRename(artifact)}
             >
               Rename

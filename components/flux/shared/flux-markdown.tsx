@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { RiCheckLine, RiFileCopyLine } from "@remixicon/react";
+import { Tick02Icon, Copy01Icon } from "@/components/foundations/icons";
 import type { PrismTheme } from "prism-react-renderer";
 import ReactMarkdown, { type Components } from "react-markdown";
 import type { Root, Element, ElementContent } from "hast";
@@ -75,7 +75,7 @@ function FluxCodeBlock({
           type="button"
           variant="ghost"
           size="xs"
-          leadingIcon={copied ? RiCheckLine : RiFileCopyLine}
+          leadingIcon={copied ? Tick02Icon : Copy01Icon}
           aria-label={copied ? "Code copied" : "Copy code"}
           onClick={() => void handleCopy()}
         >

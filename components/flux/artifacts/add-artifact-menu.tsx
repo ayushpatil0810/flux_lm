@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { RiAddLine } from "@remixicon/react";
+import { Add01Icon } from "@/components/foundations/icons";
 import { buttonStyles } from "@/components/base/buttons/button";
 import {
   Dropdown,
@@ -38,7 +38,7 @@ export function AddArtifactMenu({
           iconOnly && buttonStyles.iconOnlySize.small,
         )}
       >
-        <RiAddLine className={buttonStyles.icon.small} aria-hidden />
+        <Add01Icon className={buttonStyles.icon.small} aria-hidden />
         {!iconOnly && (
           <>
             <span className={buttonStyles.label.small}>Add artifact</span>

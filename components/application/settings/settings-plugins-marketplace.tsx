@@ -3,7 +3,7 @@
 import { useTemplateCopy } from "@/components/foundations/template-copy/template-copy";
 
 import { useState } from "react";
-import { RiCheckLine } from "@remixicon/react";
+import { Tick02Icon } from "@/components/foundations/icons";
 import { Button } from "@/components/base/buttons/button";
 import { Modal, ModalBody, ModalFooter, ModalHeader } from "@/components/base/modal/modal";
 import { SearchField } from "@/components/base/search-field/search-field";
@@ -48,7 +48,7 @@ function MarketplaceRow({
       </div>
       {installed ? (
         <span className="inline-flex h-8 shrink-0 items-center gap-1 px-1 text-body-2-medium text-text-secondary">
-          <RiCheckLine className="size-4 shrink-0 text-state-success-text" aria-hidden />
+          <Tick02Icon className="size-4 shrink-0 text-state-success-text" aria-hidden />
           Installed
         </span>
       ) : (

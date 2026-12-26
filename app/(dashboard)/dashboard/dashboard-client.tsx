@@ -4,16 +4,16 @@ import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
-  RiAddLine,
-  RiArrowRightLine,
-  RiDeleteBinLine,
-  RiEditLine,
-  RiFolder3Line,
-  RiFolderOpenLine,
-  RiFolderAddLine,
-  RiMoreLine,
-  RiSearchLine,
-} from "@remixicon/react";
+  Add01Icon,
+  ArrowRight02Icon,
+  Delete02Icon,
+  Edit02Icon,
+  Folder01Icon,
+  FolderOpenIcon,
+  FolderAddIcon,
+  MoreHorizontalIcon,
+  Search01Icon,
+} from "@/components/foundations/icons";
 
 import type { Workspace } from "@/lib/api";
 import { getErrorMessage } from "@/lib/api";
@@ -65,11 +65,11 @@ function WorkspaceCard({
       <div className="flex flex-col gap-4">
         <div className="flex items-start justify-between gap-3">
           <span className="grid size-10 shrink-0 place-items-center rounded-2lg bg-accent-50 text-accent-600">
-            <RiFolder3Line
+            <Folder01Icon
               className="col-start-1 row-start-1 size-5 group-hover:opacity-0 group-focus-within:opacity-0 motion-safe:transition-opacity motion-safe:duration-100"
               aria-hidden
             />
-            <RiFolderOpenLine
+            <FolderOpenIcon
               className="col-start-1 row-start-1 size-5 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 motion-safe:transition-opacity motion-safe:duration-100"
               aria-hidden
             />
@@ -81,7 +81,7 @@ function WorkspaceCard({
                 aria-label={`Options for ${workspace.title}`}
                 className="flex size-8 items-center justify-center rounded-lg text-foreground-icon-tertiary transition-colors hover:bg-background-secondary-hover hover:text-foreground-icon-primary"
               >
-                <RiMoreLine className="size-4" aria-hidden />
+                <MoreHorizontalIcon className="size-4" aria-hidden />
               </DropdownTrigger>
               <DropdownPopover
                 aria-label={`${workspace.title} actions`}
@@ -95,7 +95,7 @@ function WorkspaceCard({
                     router.push(`/workspace/${workspace.id}`);
                   }}
                 >
-                  <RiArrowRightLine
+                  <ArrowRight02Icon
                     className="size-4 shrink-0 text-foreground-icon-secondary"
                     aria-hidden
                   />
@@ -107,7 +107,7 @@ function WorkspaceCard({
                     onEdit();
                   }}
                 >
-                  <RiEditLine
+                  <Edit02Icon
                     className="size-4 shrink-0 text-foreground-icon-secondary"
                     aria-hidden
                   />
@@ -121,7 +121,7 @@ function WorkspaceCard({
                   }}
                   className="text-text-error-primary"
                 >
-                  <RiDeleteBinLine className="size-4 shrink-0" aria-hidden />
+                  <Delete02Icon className="size-4 shrink-0" aria-hidden />
                   <span>Delete</span>
                 </DropdownItem>
               </DropdownPopover>
@@ -159,7 +159,7 @@ function WorkspaceCard({
         ) : (
           <span className="inline-flex items-center gap-1 text-caption-1-semibold text-text-secondary transition-colors group-hover:text-text-primary">
             Open
-            <RiArrowRightLine className="size-3.5" aria-hidden />
+            <ArrowRight02Icon className="size-3.5" aria-hidden />
           </span>
         )}
       </div>
@@ -255,7 +255,7 @@ export function DashboardClient({
         </div>
 
         <Button
-          leadingIcon={RiAddLine}
+          leadingIcon={Add01Icon}
           onClick={() => setCreateOpen(true)}
           className="self-start sm:self-auto"
         >
@@ -283,12 +283,12 @@ export function DashboardClient({
       {/* Content */}
       {totalCount === 0 ? (
         <EmptyState
-          icon={RiFolderAddLine}
+          icon={FolderAddIcon}
           title="No workspaces yet"
           description="Create your first workspace to organize sources, chat with your documents, and generate study artifacts."
           action={
             <Button
-              leadingIcon={RiAddLine}
+              leadingIcon={Add01Icon}
               onClick={() => setCreateOpen(true)}
             >
               Create workspace
@@ -297,7 +297,7 @@ export function DashboardClient({
         />
       ) : visibleWorkspaces.length === 0 ? (
         <EmptyState
-          icon={RiSearchLine}
+          icon={Search01Icon}
           title="No workspaces found"
           description={`No workspaces matched "${searchQuery}".`}
           action={
@@ -306,7 +306,7 @@ export function DashboardClient({
                 Clear search
               </Button>
               <Button
-                leadingIcon={RiAddLine}
+                leadingIcon={Add01Icon}
                 onClick={() => setCreateOpen(true)}
               >
                 New workspace

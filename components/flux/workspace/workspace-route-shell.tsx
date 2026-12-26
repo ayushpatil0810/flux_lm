@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { RiArrowLeftLine, RiFolderForbidLine } from "@remixicon/react";
+import { ArrowLeft02Icon, FolderOffIcon } from "@/components/foundations/icons";
 
 import { ApiClientError, getErrorMessage } from "@/lib/api";
 import { useWorkspace } from "@/hooks/use-workspaces";
@@ -39,12 +39,12 @@ export function WorkspaceGate({ children }: { children: React.ReactNode }) {
         <div className="w-full max-w-md">
           {notFound ? (
             <EmptyState
-              icon={RiFolderForbidLine}
+              icon={FolderOffIcon}
               title="Workspace not found"
               description="It may have been deleted, or the link is wrong."
               action={
                 <Link href="/dashboard">
-                  <Button leadingIcon={RiArrowLeftLine}>
+                  <Button leadingIcon={ArrowLeft02Icon}>
                     Back to workspaces
                   </Button>
                 </Link>

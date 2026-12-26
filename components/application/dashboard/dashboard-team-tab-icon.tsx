@@ -1,10 +1,10 @@
 import type { SVGProps } from "react";
 
 /**
- * The Team tab's glyph in the sidebar: a filled office building. It is not a
- * Remix icon; the path is copied 1:1 from the Board UI Figma file (sidebars,
+ * The Team tab's glyph in the sidebar: a filled office building. It is a
+ * custom mark; the path is copied 1:1 from the Board UI Figma file (sidebars,
  * node 5319:15998). Renders `currentColor` and sizes with `size-*`, like the
- * Remix icon components.
+ * Hugeicons components.
  */
 export function TeamTabIcon(props: SVGProps<SVGSVGElement>) {
   return (

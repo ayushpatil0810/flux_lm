@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { RiExternalLinkLine, RiPencilLine } from "@remixicon/react";
+import { ArrowUpRight01Icon, PencilEdit02Icon } from "@/components/foundations/icons";
 
 import type { Source, SourceStatus } from "@/lib/api";
 import { formatDate } from "@/lib/utils";
@@ -101,7 +101,7 @@ export function SourceDetailModal({
                       className="inline-flex items-center gap-1 break-all text-accent-600 hover:underline"
                     >
                       <span>{displayUrl(source.url)}</span>
-                      <RiExternalLinkLine className="size-3.5 shrink-0" aria-hidden />
+                      <ArrowUpRight01Icon className="size-3.5 shrink-0" aria-hidden />
                     </a>
                   </dd>
                 </div>
@@ -150,7 +150,7 @@ export function SourceDetailModal({
             <Button
               variant="ghost"
               size="small"
-              leadingIcon={RiPencilLine}
+              leadingIcon={PencilEdit02Icon}
               onClick={() => onRename(source)}
             >
               Rename

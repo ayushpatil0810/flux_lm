@@ -1,11 +1,7 @@
 "use client";
 
 import * as React from "react";
-import {
-  RiBrainLine,
-  RiFolderLine,
-  RiSettings3Line,
-} from "@remixicon/react";
+import { BrainIcon, Folder01Icon, Settings02Icon } from "@/components/foundations/icons";
 
 import { useUpdateWorkspace } from "@/hooks/use-workspaces";
 import { Button } from "@/components/base/buttons/button";
@@ -59,7 +55,7 @@ export function WorkspaceTopbar({
 
   const centerPill = (
     <div className="flex h-10 min-w-0 max-w-full items-center gap-1.5 rounded-full border border-border-button-default bg-background-primary-default/85 px-3 py-1 shadow-xs backdrop-blur-md transition-colors sm:h-11 sm:max-w-sm sm:gap-2 sm:px-3.5 md:max-w-md">
-      <RiFolderLine
+      <Folder01Icon
         className="hidden size-4 shrink-0 text-foreground-icon-secondary xs:block"
         aria-hidden
       />
@@ -109,7 +105,7 @@ export function WorkspaceTopbar({
           variant="ghost"
           size="small"
           iconOnly
-          leadingIcon={RiBrainLine}
+          leadingIcon={BrainIcon}
           aria-label="Memories"
           onClick={onOpenMemories}
           className="hidden rounded-full sm:inline-flex"
@@ -122,7 +118,7 @@ export function WorkspaceTopbar({
           variant="ghost"
           size="small"
           iconOnly
-          leadingIcon={RiSettings3Line}
+          leadingIcon={Settings02Icon}
           aria-label="Workspace settings"
           onClick={onOpenSettings}
           className="rounded-full"

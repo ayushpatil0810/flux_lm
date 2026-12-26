@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { RiArrowLeftSLine, RiArrowRightSLine } from "@remixicon/react";
+import { ArrowLeft01Icon, ArrowRight01Icon } from "@/components/foundations/icons";
 
 import type { Source } from "@/lib/api";
 import { Button } from "@/components/base/buttons/button";
@@ -164,7 +164,7 @@ export function PptSlideView({ source }: { source: Source }) {
               <Button
                 variant="secondary"
                 size="xs"
-                leadingIcon={RiArrowLeftSLine}
+                leadingIcon={ArrowLeft01Icon}
                 disabled={currentSlideIdx === 0}
                 onClick={() => setCurrentSlideIdx((prev) => Math.max(0, prev - 1))}
               >
@@ -176,7 +176,7 @@ export function PptSlideView({ source }: { source: Source }) {
               <Button
                 variant="secondary"
                 size="xs"
-                trailingIcon={RiArrowRightSLine}
+                trailingIcon={ArrowRight01Icon}
                 disabled={currentSlideIdx === slides.length - 1}
                 onClick={() =>
                   setCurrentSlideIdx((prev) =>

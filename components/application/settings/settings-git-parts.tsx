@@ -3,7 +3,7 @@
 import { useTemplateCopy } from "@/components/foundations/template-copy/template-copy";
 
 import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
-import { RiLinkM } from "@remixicon/react";
+import { Link01Icon } from "@/components/foundations/icons";
 import { SettingsSectionLabel } from "./settings-rows";
 import { StatusDot } from "@/components/base/badges/status-dot";
 import { Button } from "@/components/base/buttons/button";
@@ -315,7 +315,7 @@ export function GitProviderRow({
         <Button
           variant="secondary"
           size="small"
-          leadingIcon={RiLinkM}
+          leadingIcon={Link01Icon}
           className="col-start-2 row-start-1 shrink-0 justify-self-end @md:col-start-3 @md:row-span-2"
           disabled={connection === "connecting"}
           aria-label={`Connect your ${localize(provider.name)} account`}

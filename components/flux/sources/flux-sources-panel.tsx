@@ -2,15 +2,15 @@
 
 import * as React from "react";
 import {
-  RiAddLine,
-  RiArrowLeftLine,
-  RiDeleteBinLine,
-  RiExternalLinkLine,
-  RiEyeLine,
-  RiMoreFill,
-  RiPencilLine,
-  RiSideBarLine,
-} from "@remixicon/react";
+  Add01Icon,
+  ArrowLeft02Icon,
+  Delete02Icon,
+  ArrowUpRight01Icon,
+  ViewIcon,
+  MoreHorizontalIcon,
+  PencilEdit02Icon,
+  PanelLeftIcon,
+} from "@/components/foundations/icons";
 
 import { useQuery } from "@tanstack/react-query";
 import { apiFetch, endpoints, queryKeys, getErrorMessage, type Source } from "@/lib/api";
@@ -162,7 +162,7 @@ export function FluxSourcesPanel({
               <Button
                 variant="ghost"
                 size="xs"
-                leadingIcon={RiArrowLeftLine}
+                leadingIcon={ArrowLeft02Icon}
                 onClick={() => setPreviewSource(null)}
                 aria-label="Back to sources"
               >
@@ -195,7 +195,7 @@ export function FluxSourcesPanel({
                   title="Open link"
                   className="flex size-7 items-center justify-center rounded-md text-foreground-icon-secondary transition-colors hover:bg-background-secondary-hover hover:text-foreground-icon-primary"
                 >
-                  <RiExternalLinkLine className="size-4" aria-hidden />
+                  <ArrowUpRight01Icon className="size-4" aria-hidden />
                 </a>
               ) : activeSource.metadata?.storageKey ? (
                 <a
@@ -206,7 +206,7 @@ export function FluxSourcesPanel({
                   title="Open file"
                   className="flex size-7 items-center justify-center rounded-md text-foreground-icon-secondary transition-colors hover:bg-background-secondary-hover hover:text-foreground-icon-primary"
                 >
-                  <RiExternalLinkLine className="size-4" aria-hidden />
+                  <ArrowUpRight01Icon className="size-4" aria-hidden />
                 </a>
               ) : null}
 
@@ -218,7 +218,7 @@ export function FluxSourcesPanel({
                   aria-label={`Options for ${activeSource.title}`}
                   className="flex size-7 items-center justify-center rounded-md text-foreground-icon-secondary transition-colors hover:bg-background-secondary-hover hover:text-foreground-icon-primary"
                 >
-                  <RiMoreFill className="size-4" aria-hidden />
+                  <MoreHorizontalIcon className="size-4" aria-hidden />
                 </DropdownTrigger>
                 <DropdownPopover
                   aria-label="Source actions"
@@ -232,7 +232,7 @@ export function FluxSourcesPanel({
                       setDetailSource(activeSource);
                     }}
                   >
-                    <RiEyeLine className="size-4 shrink-0" aria-hidden />
+                    <ViewIcon className="size-4 shrink-0" aria-hidden />
                     <span>View details</span>
                   </DropdownItem>
                   <DropdownItem
@@ -241,7 +241,7 @@ export function FluxSourcesPanel({
                       setRenameSource(activeSource);
                     }}
                   >
-                    <RiPencilLine className="size-4 shrink-0" aria-hidden />
+                    <PencilEdit02Icon className="size-4 shrink-0" aria-hidden />
                     <span>Rename</span>
                   </DropdownItem>
                   <DropdownDivider />
@@ -252,7 +252,7 @@ export function FluxSourcesPanel({
                       setDeleteTarget(activeSource);
                     }}
                   >
-                    <RiDeleteBinLine className="size-4 shrink-0" aria-hidden />
+                    <Delete02Icon className="size-4 shrink-0" aria-hidden />
                     <span>Delete</span>
                   </DropdownItem>
                 </DropdownPopover>
@@ -349,7 +349,7 @@ export function FluxSourcesPanel({
                       rel="noreferrer"
                       className="mb-3 inline-flex max-w-full items-center gap-1.5 font-mono text-caption-1-medium text-accent-600 hover:underline"
                     >
-                      <RiExternalLinkLine
+                      <ArrowUpRight01Icon
                         className="size-3.5 shrink-0"
                         aria-hidden
                       />
@@ -374,7 +374,7 @@ export function FluxSourcesPanel({
           <div className="flex shrink-0 items-center justify-between gap-1">
             <Button
               size="small"
-              leadingIcon={RiAddLine}
+              leadingIcon={Add01Icon}
               onClick={() => setImportDialogOpen(true)}
             >
               Add source
@@ -386,7 +386,7 @@ export function FluxSourcesPanel({
                   variant="ghost"
                   size="xs"
                   iconOnly
-                  leadingIcon={RiSideBarLine}
+                  leadingIcon={PanelLeftIcon}
                   aria-label="Collapse sources panel"
                   onClick={onCollapse}
                   className="size-7 shrink-0 rounded-md"
@@ -551,7 +551,7 @@ function SourceRow({
             aria-label={`Options for ${source.title}`}
             className="flex size-6 shrink-0 items-center justify-center rounded-md text-foreground-icon-tertiary opacity-0 transition-opacity pointer-coarse:opacity-100 group-hover:opacity-100 group-focus-within:opacity-100 aria-expanded:opacity-100 hover:bg-background-primary-default hover:text-foreground-icon-primary data-[pressed]:opacity-100"
           >
-            <RiMoreFill className="size-3.5" aria-hidden />
+            <MoreHorizontalIcon className="size-3.5" aria-hidden />
           </DropdownTrigger>
 
           <DropdownPopover
@@ -566,7 +566,7 @@ function SourceRow({
                 onDetails();
               }}
             >
-              <RiEyeLine className="size-4 shrink-0" aria-hidden />
+              <ViewIcon className="size-4 shrink-0" aria-hidden />
               <span>View details</span>
             </DropdownItem>
             <DropdownItem
@@ -575,7 +575,7 @@ function SourceRow({
                 onRename();
               }}
             >
-              <RiPencilLine className="size-4 shrink-0" aria-hidden />
+              <PencilEdit02Icon className="size-4 shrink-0" aria-hidden />
               <span>Rename</span>
             </DropdownItem>
             <DropdownDivider />
@@ -586,7 +586,7 @@ function SourceRow({
                 onDelete();
               }}
             >
-              <RiDeleteBinLine className="size-4 shrink-0" aria-hidden />
+              <Delete02Icon className="size-4 shrink-0" aria-hidden />
               <span>Delete</span>
             </DropdownItem>
           </DropdownPopover>

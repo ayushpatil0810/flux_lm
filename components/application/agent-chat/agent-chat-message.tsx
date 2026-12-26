@@ -2,7 +2,12 @@
 
 import { useTemplateCopy } from "@/components/foundations/template-copy/template-copy";
 
-import { RiCheckLine, RiFileCopyLine, RiVolumeMuteLine, RiVolumeUpLine } from "@remixicon/react";
+import {
+  Tick02Icon,
+  Copy01Icon,
+  VolumeMute01Icon,
+  VolumeHighIcon,
+} from "@/components/foundations/icons";
 import { motion, useReducedMotion } from "motion/react";
 import { memo, useEffect, useMemo, useState, type ReactNode } from "react";
 
@@ -165,14 +170,14 @@ function MessageActions({ text, at, hidden }: { text: string; at?: number; hidde
       )}
     >
       <ActionButton label={copied ? "Copied" : "Copy message"} onClick={copy}>
-        {copied ? <RiCheckLine className="size-4" aria-hidden /> : <RiFileCopyLine className="size-4" aria-hidden />}
+        {copied ? <Tick02Icon className="size-4" aria-hidden /> : <Copy01Icon className="size-4" aria-hidden />}
       </ActionButton>
 
       <ActionButton label={speaking ? "Stop reading aloud" : "Read aloud"} onClick={toggleSpeech}>
         {speaking ? (
-          <RiVolumeMuteLine className="size-4" aria-hidden />
+          <VolumeMute01Icon className="size-4" aria-hidden />
         ) : (
-          <RiVolumeUpLine className="size-4" aria-hidden />
+          <VolumeHighIcon className="size-4" aria-hidden />
         )}
       </ActionButton>
 

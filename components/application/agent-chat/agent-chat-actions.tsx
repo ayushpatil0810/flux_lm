@@ -2,7 +2,7 @@
 
 import { useTemplateCopy } from "@/components/foundations/template-copy/template-copy";
 
-import { RiCheckLine, RiMoreFill, RiUploadLine } from "@remixicon/react";
+import { Tick02Icon, MoreHorizontalIcon, Upload02Icon } from "@/components/foundations/icons";
 import { useEffect, useState } from "react";
 
 import {
@@ -85,9 +85,9 @@ export function AgentChatActions({
         className={ACTION_BUTTON}
       >
         {shared ? (
-          <RiCheckLine className="size-[18px] shrink-0" aria-hidden />
+          <Tick02Icon className="size-[18px] shrink-0" aria-hidden />
         ) : (
-          <RiUploadLine className="size-[18px] shrink-0" aria-hidden />
+          <Upload02Icon className="size-[18px] shrink-0" aria-hidden />
         )}
       </button>
 
@@ -97,7 +97,7 @@ export function AgentChatActions({
           isDisabled={disabled}
           className={cx(ACTION_BUTTON, menuOpen && "bg-background-primary-hover text-text-primary")}
         >
-          <RiMoreFill className="size-[18px] shrink-0" aria-hidden />
+          <MoreHorizontalIcon className="size-[18px] shrink-0" aria-hidden />
         </DropdownTrigger>
 
         <DropdownPopover

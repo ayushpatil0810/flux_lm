@@ -1,26 +1,26 @@
 import * as React from "react";
 import {
-  RiArticleLine,
-  RiCheckboxCircleLine,
-  RiFileTextLine,
-  RiMindMap,
-  RiQuestionAnswerLine,
-  RiStackLine,
-} from "@remixicon/react";
+  News01Icon,
+  CheckmarkCircle02Icon,
+  File02Icon,
+  WorkflowCircle01Icon,
+  BubbleChatQuestionIcon,
+  Layers01Icon,
+} from "@/components/foundations/icons";
 
 import type { ArtifactType } from "@/lib/api";
 import { cx } from "@/utils/cx";
 
 export const ARTIFACT_TYPE_ICONS: Record<
   ArtifactType,
-  typeof RiFileTextLine
+  typeof File02Icon
 > = {
-  SUMMARY: RiFileTextLine,
-  TAKEAWAYS: RiCheckboxCircleLine,
-  FLASHCARDS: RiStackLine,
-  QUIZ: RiQuestionAnswerLine,
-  MINDMAP: RiMindMap,
-  REPORT: RiArticleLine,
+  SUMMARY: File02Icon,
+  TAKEAWAYS: CheckmarkCircle02Icon,
+  FLASHCARDS: Layers01Icon,
+  QUIZ: BubbleChatQuestionIcon,
+  MINDMAP: WorkflowCircle01Icon,
+  REPORT: News01Icon,
 };
 
 export const ARTIFACT_TYPE_LABELS: Record<ArtifactType, string> = {

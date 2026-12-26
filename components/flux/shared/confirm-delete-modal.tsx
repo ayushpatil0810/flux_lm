@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { RiDeleteBinLine } from "@remixicon/react";
+import { Delete02Icon } from "@/components/foundations/icons";
 import { AlertDialog } from "@/components/base/modal/modal";
 
 export interface ConfirmDeleteModalProps {
@@ -30,7 +30,7 @@ export function ConfirmDeleteModal({
       isOpen={isOpen}
       onOpenChange={onOpenChange}
       variant="danger"
-      icon={RiDeleteBinLine}
+      icon={Delete02Icon}
       title={title}
       description={description}
       confirmLabel={confirmLabel}

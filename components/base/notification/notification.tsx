@@ -17,11 +17,11 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import {
-  RiCheckboxCircleFill,
-  RiErrorWarningFill,
-  RiInformationFill,
-  RiNotification3Fill,
-} from "@remixicon/react";
+  CheckmarkCircle02Icon,
+  AlertCircleIcon,
+  InformationCircleIcon,
+  Notification03Icon,
+} from "@/components/foundations/icons";
 import { AnimatePresence, motion } from "motion/react";
 import { Avatar, type AvatarProps } from "@/components/base/avatar/avatar";
 import { Button, type ButtonProps } from "@/components/base/buttons/button";
@@ -116,10 +116,10 @@ export interface NotificationViewportProps
 }
 
 const STATUS_ICON: Record<NotificationStatus, IconComponent> = {
-  neutral: RiNotification3Fill,
-  information: RiInformationFill,
-  success: RiCheckboxCircleFill,
-  error: RiErrorWarningFill,
+  neutral: Notification03Icon,
+  information: InformationCircleIcon,
+  success: CheckmarkCircle02Icon,
+  error: AlertCircleIcon,
 };
 
 const styles = sortCx({

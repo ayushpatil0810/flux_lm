@@ -4,7 +4,7 @@ import { useTemplateCopy, useTemplateLanguageSelector } from "@/components/found
 
 import { useDirection } from "@/components/foundations/direction/direction";
 import { useEffect, useState, type ComponentType, type ReactNode } from "react";
-import { RiAddFill, RiEqualizer3Line } from "@remixicon/react";
+import { Add01Icon, SlidersHorizontalIcon } from "@/components/foundations/icons";
 import {
   Button as AriaButton,
   Dialog as AriaDialog,
@@ -103,13 +103,13 @@ export function AccountMenuContent({ onSelect }: { onSelect: () => void }) {
       {/* Actions — 6px from the divider, the panel's edges and each other;
           the buttons' 8px radius stays concentric in the 14px panel. */}
       <div className="flex w-full items-center gap-1.5 p-0.5">
-        <Button variant="secondary" size="small" leadingIcon={RiAddFill} className="flex-1" onClick={onSelect}>
+        <Button variant="secondary" size="small" leadingIcon={Add01Icon} className="flex-1" onClick={onSelect}>
           Add user
         </Button>
         <Button
           variant="secondary"
           size="small"
-          leadingIcon={RiEqualizer3Line}
+          leadingIcon={SlidersHorizontalIcon}
           className="flex-1"
           onClick={onSelect}
         >

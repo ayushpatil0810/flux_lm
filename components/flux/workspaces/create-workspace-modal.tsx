@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { RiFolderAddLine } from "@remixicon/react";
+import { FolderAddIcon } from "@/components/foundations/icons";
 
 import { getErrorMessage, getFieldErrors, type Workspace } from "@/lib/api";
 import { useCreateWorkspace } from "@/hooks/use-workspaces";
@@ -84,7 +84,7 @@ export function CreateWorkspaceModal({
       {({ close }) => (
         <>
           <ModalHeader
-            icon={RiFolderAddLine}
+            icon={FolderAddIcon}
             title="New workspace"
             description="Group sources, conversations, and generated study artifacts."
           />

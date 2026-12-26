@@ -3,7 +3,7 @@
 import { useTemplateCopy } from "@/components/foundations/template-copy/template-copy";
 
 import { useState, type ReactNode } from "react";
-import { RiAddLine, RiMoreFill } from "@remixicon/react";
+import { Add01Icon, MoreHorizontalIcon } from "@/components/foundations/icons";
 import { Chip } from "@/components/base/badges/chip";
 import { Button } from "@/components/base/buttons/button";
 import { PillTab, PillTabList } from "@/components/base/tabs/pill-tab";
@@ -160,7 +160,7 @@ function ServerMenu({ name }: { name: string }) {
           isOpen && "bg-background-secondary-hover",
         )}
       >
-        <RiMoreFill className="size-4 shrink-0" aria-hidden />
+        <MoreHorizontalIcon className="size-4 shrink-0" aria-hidden />
       </DropdownTrigger>
       <DropdownPopover aria-label={`Actions for ${name}`} placement="bottom end" variant="compact" className="w-[180px]">
         <DropdownGroup>
@@ -275,7 +275,7 @@ function NewServerRow() {
           "transition-colors duration-150 ease group-hover:bg-background-tertiary-hover",
         )}
       >
-        <RiAddLine className="size-5 shrink-0 text-foreground-icon-secondary" aria-hidden />
+        <Add01Icon className="size-5 shrink-0 text-foreground-icon-secondary" aria-hidden />
       </span>
       <span className="flex min-w-0 flex-col">
         <span className="text-body-medium whitespace-nowrap text-text-primary">New MCP Server</span>

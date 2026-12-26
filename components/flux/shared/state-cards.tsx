@@ -1,7 +1,7 @@
 "use client";
 
 import type { ComponentType, ReactNode } from "react";
-import { RiErrorWarningLine, RiRefreshLine } from "@remixicon/react";
+import { AlertCircleIcon, RefreshIcon } from "@/components/foundations/icons";
 import { Button } from "@/components/base/buttons/button";
 import { Spinner } from "@/components/base/spinner/spinner";
 import { cx } from "@/utils/cx";
@@ -52,7 +52,7 @@ export function ErrorState({
       )}
     >
       <span className="flex size-10 items-center justify-center rounded-full bg-notification-error-background text-notification-error-foreground">
-        <RiErrorWarningLine className="size-5" aria-hidden />
+        <AlertCircleIcon className="size-5" aria-hidden />
       </span>
       <div className="flex flex-col gap-1">
         <p className="text-body-medium text-text-primary">{title}</p>
@@ -66,7 +66,7 @@ export function ErrorState({
         <Button
           variant="secondary"
           size="small"
-          leadingIcon={RiRefreshLine}
+          leadingIcon={RefreshIcon}
           onClick={onRetry}
         >
           Try again

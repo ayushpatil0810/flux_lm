@@ -116,7 +116,7 @@ This project uses BoardUI (React + Tailwind CSS v4, source-owned components unde
 - Internal vertical scroll regions must soften the top edge with a progressive blur and surface fade once scrolled, rather than sharply clipping content. Keep headers outside the scroll region. Use a stationary, `pointer-events-none`, `aria-hidden` overlay in a relative wrapper: a 24px masked 1px backdrop blur, a 16px masked 4px backdrop blur, and a gradient from the enclosing semantic surface token to transparent. Ramp each layer's opacity from 0 to 1 over the first 24px of scrolling; keep it invisible at scrollTop 0. Apply opacity to the individual layers, never the overlay parent (a translucent parent creates a backdrop root and can break blur at normal browser zoom). Verify top/reset, overflow, light/dark mode, and 100% zoom; preserve keyboard scrolling and do not blur the whole content area. The `scroll-fade` registry item ships this recipe as `ScrollFade` + `useScrollFade` (`@/components/foundations/scroll-fade/scroll-fade`); reuse it rather than rebuilding the layers.
 
 - Merge classes with `cx()` from `@/utils/cx` (tailwind-merge aware of BoardUI's composite text styles). No string concatenation, no plain `clsx`.
-- Icons come from `@remixicon/react`, passed as component references (`leadingIcon={RiAddLine}`), not rendered elements.
+- Pass Hugeicons components from `@/components/foundations/icons` to BoardUI icon slots (for example, `leadingIcon={Add01Icon}`). Use `HugeiconsIcon` for glyphs rendered directly.
 - Form components build on `react-aria-components`; extend the installed BoardUI form components rather than raw `<input>`/`<select>`.
 - Focus states: `outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring`.
 

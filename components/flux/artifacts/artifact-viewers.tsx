@@ -3,13 +3,13 @@
 import * as React from "react";
 import dynamic from "next/dynamic";
 import {
-  RiArrowLeftLine,
-  RiArrowRightLine,
-  RiCheckLine,
-  RiCloseLine,
-  RiListCheck2,
-  RiMindMap,
-} from "@remixicon/react";
+  ArrowLeft02Icon,
+  ArrowRight02Icon,
+  Tick02Icon,
+  Cancel01Icon,
+  Task01Icon,
+  WorkflowCircle01Icon,
+} from "@/components/foundations/icons";
 
 import type { LearningArtifact, LearningArtifactContent } from "@/lib/api";
 import { Button } from "@/components/base/buttons/button";
@@ -402,7 +402,7 @@ function FlashcardsViewer({
         <Button
           variant="secondary"
           size="small"
-          leadingIcon={RiArrowLeftLine}
+          leadingIcon={ArrowLeft02Icon}
           onClick={() => go(-1)}
         >
           Previous
@@ -428,7 +428,7 @@ function FlashcardsViewer({
         <Button
           variant="secondary"
           size="small"
-          trailingIcon={RiArrowRightLine}
+          trailingIcon={ArrowRight02Icon}
           onClick={() => go(1)}
         >
           Next
@@ -630,13 +630,13 @@ function QuizViewer({
                       <span className="min-w-0 flex-1">{option}</span>
                       {answered && isCorrect ? (
                         <span className="inline-flex shrink-0 items-center gap-1 text-caption-1-semibold text-state-success-text">
-                          <RiCheckLine className="size-4" aria-hidden />
+                          <Tick02Icon className="size-4" aria-hidden />
                           Correct
                         </span>
                       ) : null}
                       {answered && isChosen && !isCorrect ? (
                         <span className="inline-flex shrink-0 items-center gap-1 text-caption-1-semibold text-text-error-primary">
-                          <RiCloseLine className="size-4" aria-hidden />
+                          <Cancel01Icon className="size-4" aria-hidden />
                           Your answer
                         </span>
                       ) : null}
@@ -802,11 +802,11 @@ function MindmapViewer({
           }}
         >
           <SegmentedControlItem id="flow" className="gap-1.5">
-            <RiMindMap className="size-3.5" aria-hidden />
+            <WorkflowCircle01Icon className="size-3.5" aria-hidden />
             <span>Diagram</span>
           </SegmentedControlItem>
           <SegmentedControlItem id="tree" className="gap-1.5">
-            <RiListCheck2 className="size-3.5" aria-hidden />
+            <Task01Icon className="size-3.5" aria-hidden />
             <span>Outline</span>
           </SegmentedControlItem>
         </SegmentedControl>

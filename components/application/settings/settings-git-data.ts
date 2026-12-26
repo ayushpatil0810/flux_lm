@@ -1,5 +1,5 @@
 import type { ComponentType } from "react";
-import { RiGithubFill } from "@remixicon/react";
+import { GithubIcon } from "@/components/foundations/icons";
 import type { SocialProvider } from "@/components/base/social-button/social-providers";
 
 /**
@@ -10,7 +10,7 @@ import type { SocialProvider } from "@/components/base/social-button/social-prov
 type IconComponent = ComponentType<{ className?: string; "aria-hidden"?: boolean | "true" | "false" }>;
 
 /**
- * A full-colour mark from the free social-button item, or a Remix glyph in
+ * A full-colour mark from the free social-button item, or a Hugeicons glyph in
  * the icon colour (GitHub's mark is near-black, so a glyph keeps it visible
  * in dark mode).
  */
@@ -35,7 +35,7 @@ export const GIT_PROVIDERS: GitProvider[] = [
   {
     id: "github",
     name: "GitHub",
-    logo: { icon: RiGithubFill },
+    logo: { icon: GithubIcon },
     pitch: "Push branches and open pull requests on GitHub.",
     account: "acme-dev",
     repositories: 12,

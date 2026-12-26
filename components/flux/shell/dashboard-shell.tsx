@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { RiBrainLine, RiCloseLine, RiSearchLine } from "@remixicon/react";
+import { BrainIcon, Cancel01Icon, Search01Icon } from "@/components/foundations/icons";
 
 import { Button } from "@/components/base/buttons/button";
 import { Kbd } from "@/components/base/kbd/kbd";
@@ -56,7 +56,7 @@ function DashboardShellInner({ children }: { children: React.ReactNode }) {
 
   const searchPill = (
     <div className="group relative flex h-10 w-full max-w-[210px] items-center rounded-full border border-border-button-default bg-background-primary-default/85 px-3 shadow-xs backdrop-blur-md transition-colors focus-within:border-border-focus-ring focus-within:ring-2 focus-within:ring-border-focus-ring/25 xs:max-w-[260px] sm:h-11 sm:max-w-sm md:max-w-md">
-      <RiSearchLine
+      <Search01Icon
         className="size-4 shrink-0 text-foreground-icon-tertiary transition-colors group-focus-within:text-accent-600"
         aria-hidden
       />
@@ -82,7 +82,7 @@ function DashboardShellInner({ children }: { children: React.ReactNode }) {
           aria-label="Clear search"
           className="absolute end-2.5 flex size-5 cursor-pointer items-center justify-center rounded-full text-foreground-icon-tertiary transition-colors hover:bg-background-secondary-hover hover:text-foreground-icon-primary"
         >
-          <RiCloseLine className="size-3.5" aria-hidden />
+          <Cancel01Icon className="size-3.5" aria-hidden />
         </button>
       ) : (
         <Kbd className="pointer-events-none absolute end-2.5 hidden sm:inline-flex">
@@ -98,7 +98,7 @@ function DashboardShellInner({ children }: { children: React.ReactNode }) {
         variant="ghost"
         size="small"
         iconOnly
-        leadingIcon={RiBrainLine}
+        leadingIcon={BrainIcon}
         aria-label="Memories"
         onClick={() => setMemoriesOpen(true)}
         className="rounded-full"

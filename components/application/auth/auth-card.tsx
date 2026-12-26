@@ -2,7 +2,7 @@
 
 import type { FormEvent, ReactNode } from "react";
 import { useState } from "react";
-import { RiMailCheckLine } from "@remixicon/react";
+import { MailValidation01Icon } from "@/components/foundations/icons";
 import { Button } from "@/components/base/buttons/button";
 import { Checkbox } from "@/components/base/checkbox/checkbox";
 import { Divider } from "@/components/base/divider/divider";
@@ -308,7 +308,7 @@ export function AuthCard({
   const mark =
     logo ??
     (verify ? (
-      <RiMailCheckLine className="size-8 text-foreground-icon-primary" aria-hidden />
+      <MailValidation01Icon className="size-8 text-foreground-icon-primary" aria-hidden />
     ) : null);
 
   const body = (

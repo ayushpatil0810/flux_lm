@@ -1,7 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { RiAddLine, RiCheckLine, RiFileCodeLine, RiFolderOpenLine, RiRestartLine } from "@remixicon/react";
+import {
+  Add01Icon,
+  Tick02Icon,
+  DocumentCodeIcon,
+  FolderOpenIcon,
+  RotateClockwiseIcon,
+} from "@/components/foundations/icons";
 import { useSettingsModal } from "./settings-modal-context";
 import { SettingsCard, SettingsRow, SettingsSectionLabel } from "./settings-rows";
 import { StatusDot } from "@/components/base/badges/status-dot";
@@ -228,7 +234,7 @@ export function SettingsDeveloper() {
             <Button
               variant="secondary"
               size="small"
-              leadingIcon={logsOpened ? RiCheckLine : RiFolderOpenLine}
+              leadingIcon={logsOpened ? Tick02Icon : FolderOpenIcon}
               onClick={openLogs}
             >
               {logsOpened ? "Opened" : "Open folder"}
@@ -238,7 +244,7 @@ export function SettingsDeveloper() {
             </span>
           </DeveloperRow>
           <DeveloperRow label="Config file" description="Edit it for options this page does not cover.">
-            <DeveloperCopyField value={DEVELOPER_CONFIG_PATH} icon={RiFileCodeLine} label="Copy config file path" />
+            <DeveloperCopyField value={DEVELOPER_CONFIG_PATH} icon={DocumentCodeIcon} label="Copy config file path" />
           </DeveloperRow>
         </SettingsCard>
       </div>
@@ -253,7 +259,7 @@ export function SettingsDeveloper() {
               <Button
                 variant="secondary"
                 size="small"
-                leadingIcon={RiAddLine}
+                leadingIcon={Add01Icon}
                 className="shrink-0"
                 onClick={() => openTokenDialog(null)}
               >
@@ -281,7 +287,7 @@ export function SettingsDeveloper() {
             label="Reset all settings"
             description="Every desktop app setting goes back to its default."
           >
-            <Button variant="danger" size="small" leadingIcon={RiRestartLine} onClick={() => setResetOpen(true)}>
+            <Button variant="danger" size="small" leadingIcon={RotateClockwiseIcon} onClick={() => setResetOpen(true)}>
               Reset
             </Button>
           </DeveloperRow>

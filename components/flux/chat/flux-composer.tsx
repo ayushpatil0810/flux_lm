@@ -2,14 +2,14 @@
 
 import * as React from "react";
 import {
-  RiAddLine,
-  RiArrowUpLine,
-  RiBookOpenLine,
-  RiCheckLine,
-  RiGlobalLine,
-  RiSparklingLine,
-  RiStopFill,
-} from "@remixicon/react";
+  Add01Icon,
+  ArrowUp02Icon,
+  BookOpen01Icon,
+  Tick02Icon,
+  Globe02Icon,
+  AiSparklesIcon,
+  StopIcon,
+} from "@/components/foundations/icons";
 
 import { Button } from "@/components/base/buttons/button";
 import { Checkbox } from "@/components/base/checkbox/checkbox";
@@ -125,7 +125,7 @@ export function FluxComposer({
             title="Add source"
             className="bg-ai-chat-composer-add-background text-foreground-icon-primary ease hover:bg-ai-chat-composer-add-hover-background focus-visible:ring-border-focus-ring flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors duration-150 focus-visible:ring-2 focus-visible:outline-none"
           >
-            <RiAddLine className="size-5" aria-hidden />
+            <Add01Icon className="size-5" aria-hidden />
           </button>
 
           <label className="sr-only" htmlFor="flux-composer-input">
@@ -154,7 +154,7 @@ export function FluxComposer({
                 aria-label="Stop generating"
                 className="bg-background-secondary-default text-foreground-icon-secondary hover:bg-background-secondary-hover focus-visible:ring-border-focus-ring flex size-9 cursor-pointer items-center justify-center rounded-full transition-colors focus-visible:ring-2 focus-visible:outline-none"
               >
-                <RiStopFill className="size-5" aria-hidden />
+                <StopIcon className="size-5" aria-hidden />
               </button>
             ) : (
               <button
@@ -163,7 +163,7 @@ export function FluxComposer({
                 disabled={!canSend}
                 className="bg-button-primary focus-visible:ring-border-focus-ring flex size-9 cursor-pointer items-center justify-center rounded-full text-white transition-opacity focus-visible:ring-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-40"
               >
-                <RiArrowUpLine className="size-5" aria-hidden />
+                <ArrowUp02Icon className="size-5" aria-hidden />
               </button>
             )}
           </div>
@@ -177,7 +177,7 @@ export function FluxComposer({
               aria-label={`Model: ${MODEL_LABELS[model]}`}
               className="text-body-2-medium text-text-secondary hover:bg-background-secondary-hover hover:text-text-primary focus-visible:ring-border-focus-ring flex h-6 cursor-pointer items-center gap-1 rounded-md px-1 transition-colors focus-visible:ring-2 focus-visible:outline-none"
             >
-              <RiSparklingLine
+              <AiSparklesIcon
                 className="text-foreground-icon-secondary size-3.5 shrink-0"
                 aria-hidden
               />
@@ -205,7 +205,7 @@ export function FluxComposer({
                       setModelOpen(false);
                     }}
                   >
-                    <RiSparklingLine
+                    <AiSparklesIcon
                       className="text-foreground-icon-secondary size-4 shrink-0"
                       aria-hidden
                     />
@@ -213,7 +213,7 @@ export function FluxComposer({
                       {MODEL_LABELS[entry]}
                     </span>
                     {selected ? (
-                      <RiCheckLine
+                      <Tick02Icon
                         className="text-accent-600 size-4 shrink-0"
                         aria-hidden
                       />
@@ -237,7 +237,7 @@ export function FluxComposer({
                   : "text-text-secondary hover:bg-background-secondary-hover hover:text-text-primary",
               )}
             >
-              <RiGlobalLine
+              <Globe02Icon
                 className={cx(
                   "size-3.5 shrink-0",
                   webSearch
@@ -256,7 +256,7 @@ export function FluxComposer({
             <Button
               variant="ghost"
               size="xs"
-              leadingIcon={RiBookOpenLine}
+              leadingIcon={BookOpen01Icon}
               trailingIcon={ChevronDownSmall}
               aria-label="Choose chat sources"
               className={cx(

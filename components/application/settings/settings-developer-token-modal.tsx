@@ -3,7 +3,7 @@
 import { useTemplateCopy } from "@/components/foundations/template-copy/template-copy";
 
 import { useRef, useState } from "react";
-import { RiEyeOffLine } from "@remixicon/react";
+import { ViewOffIcon } from "@/components/foundations/icons";
 import { Button } from "@/components/base/buttons/button";
 import { Input } from "@/components/base/input/input";
 import { Modal, ModalBody, ModalFooter, ModalHeader } from "@/components/base/modal/modal";
@@ -178,7 +178,7 @@ export function DeveloperTokenModal({
               <div className="flex flex-col gap-4">
                 <Notification
                   status="information"
-                  icon={RiEyeOffLine}
+                  icon={ViewOffIcon}
                   dismissible={false}
                   title="You won't see this token again"
                   description="Copy it now. If it gets lost, regenerate it from the list."

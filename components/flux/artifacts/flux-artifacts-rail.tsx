@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { RiSideBarLine, RiSparklingLine } from "@remixicon/react";
+import { PanelRightIcon, AiSparklesIcon } from "@/components/foundations/icons";
 
 import type { ArtifactType } from "@/lib/api";
 import { useArtifacts } from "@/hooks/use-artifacts";
@@ -39,7 +39,7 @@ export function FluxArtifactsRail({
             variant="ghost"
             size="small"
             iconOnly
-            leadingIcon={RiSideBarLine}
+            leadingIcon={PanelRightIcon}
             aria-label="Expand artifacts panel"
             onClick={onExpand}
           />
@@ -79,7 +79,7 @@ export function FluxArtifactsRail({
                 variant="ghost"
                 size="small"
                 iconOnly
-                leadingIcon={RiSparklingLine}
+                leadingIcon={AiSparklesIcon}
                 aria-label={`Browse ${artifactCount} generated artifacts`}
                 onClick={onExpand}
               />

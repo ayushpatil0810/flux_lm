@@ -4,7 +4,7 @@ import { useTemplateCopy } from "@/components/foundations/template-copy/template
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { RiArrowRightSLine, RiCheckLine, RiDownload2Line } from "@remixicon/react";
+import { ArrowRight01Icon, Tick02Icon, Download02Icon } from "@/components/foundations/icons";
 import { Chip } from "@/components/base/badges/chip";
 import { Button } from "@/components/base/buttons/button";
 import { Meter } from "@/components/base/meter/meter";
@@ -183,7 +183,7 @@ export function SettingsBilling({
               )}
             >
               View all invoices
-              <RiArrowRightSLine className="size-4 shrink-0 rtl:rotate-180" aria-hidden />
+              <ArrowRight01Icon className="size-4 shrink-0 rtl:rotate-180" aria-hidden />
             </Link>
           )}
         </div>
@@ -259,7 +259,7 @@ function InvoiceRow({ invoice }: { invoice: Invoice }) {
     timer.current = setTimeout(() => setDownloaded(false), 2000);
   };
 
-  const Icon = downloaded ? RiCheckLine : RiDownload2Line;
+  const Icon = downloaded ? Tick02Icon : Download02Icon;
 
   return localize((
     <div className="flex min-h-[52px] w-full items-center gap-3 border-b border-separator-border py-2.5 pe-2.5 last:border-b-0">

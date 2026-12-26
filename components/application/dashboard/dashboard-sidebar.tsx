@@ -17,28 +17,28 @@ import {
   type ReactNode,
 } from "react";
 import {
-  RiAddFill,
-  RiAsterisk,
-  RiBankLine,
-  RiCalendarLine,
-  RiChatAiLine,
-  RiChatSmile3Fill,
-  RiCloseLine,
-  RiCustomerServiceLine,
-  RiFolderLine,
-  RiFolderOpenLine,
-  RiGuideLine,
-  RiHome7Fill,
-  RiHomeLine,
-  RiImageAiLine,
-  RiKanbanView2,
-  RiMegaphoneLine,
-  RiRobot2Line,
-  RiSearchLine,
-  RiSettings4Line,
-  RiSideBarFill,
-  RiUserSmileLine,
-} from "@remixicon/react";
+  Add01Icon,
+  AsteriskIcon,
+  BankIcon,
+  Calendar03Icon,
+  AiChat02Icon,
+  SmileIcon,
+  Cancel01Icon,
+  CustomerSupportIcon,
+  Folder01Icon,
+  FolderOpenIcon,
+  CompassIcon,
+  Home03Icon,
+  Home01Icon,
+  AiImageIcon,
+  KanbanIcon,
+  Megaphone01Icon,
+  Robot01Icon,
+  Search01Icon,
+  Settings02Icon,
+  PanelLeftIcon,
+  UserCircleIcon,
+} from "@/components/foundations/icons";
 import { Button as AriaButton } from "react-aria-components";
 import { SettingsModal } from "@/components/application/settings/settings-modal";
 import { Counter } from "@/components/base/badges/counter";
@@ -218,34 +218,34 @@ export interface DashboardNavSection {
 export type DashboardNavKey = string;
 
 const DASHBOARD_ROWS: DashboardNavItem[] = [
-  { key: "home", label: "Home", icon: RiHomeLine, href: "/templates/dashboard", badge: 152 },
-  { key: "project-board", label: "Project board", icon: RiKanbanView2, href: "/templates/project-board" },
-  { key: "marketing", label: "Marketing", icon: RiMegaphoneLine, href: "/templates/marketing" },
-  { key: "calendar", label: "Calendar", icon: RiCalendarLine, href: "/templates/calendar" },
-  { key: "finance", label: "Finance", icon: RiBankLine, href: "/templates/finance" },
-  { key: "medical", label: "Medical Report", icon: RiAsterisk, href: "/templates/medical-profile" },
+  { key: "home", label: "Home", icon: Home01Icon, href: "/templates/dashboard", badge: 152 },
+  { key: "project-board", label: "Project board", icon: KanbanIcon, href: "/templates/project-board" },
+  { key: "marketing", label: "Marketing", icon: Megaphone01Icon, href: "/templates/marketing" },
+  { key: "calendar", label: "Calendar", icon: Calendar03Icon, href: "/templates/calendar" },
+  { key: "finance", label: "Finance", icon: BankIcon, href: "/templates/finance" },
+  { key: "medical", label: "Medical Report", icon: AsteriskIcon, href: "/templates/medical-profile" },
 ];
 
 const AI_ROWS: DashboardNavItem[] = [
-  { key: "ai-chat", label: "AI Chat", icon: RiChatAiLine, href: "/templates/ai-chat" },
-  { key: "ai-image", label: "AI Image Generation", icon: RiImageAiLine, href: "/templates/ai-image-generation" },
+  { key: "ai-chat", label: "AI Chat", icon: AiChat02Icon, href: "/templates/ai-chat" },
+  { key: "ai-image", label: "AI Image Generation", icon: AiImageIcon, href: "/templates/ai-image-generation" },
 ];
 
 const PROFILE_ROW: DashboardNavItem = {
   key: "profile",
   label: "Profile",
-  icon: RiUserSmileLine,
+  icon: UserCircleIcon,
   href: "/templates/ai-profile",
 };
 
 /** The Chat tab's own rows (Figma node 5319:15987). New agent starts on the AI chat screen. */
 const CHAT_ROWS: DashboardNavItem[] = [
-  { key: "new-agent", label: "New agent", icon: RiAddFill, href: "/templates/ai-chat" },
-  { key: "automations", label: "Automations", icon: RiRobot2Line },
-  { key: "customize", label: "Customize", icon: RiGuideLine },
+  { key: "new-agent", label: "New agent", icon: Add01Icon, href: "/templates/ai-chat" },
+  { key: "automations", label: "Automations", icon: Robot01Icon },
+  { key: "customize", label: "Customize", icon: CompassIcon },
 ];
 
-const FOLDER = { icon: RiFolderLine, openIcon: RiFolderOpenLine };
+const FOLDER = { icon: Folder01Icon, openIcon: FolderOpenIcon };
 
 /**
  * An emoji in a row icon's place, the way Notion marks a page: the same 20px
@@ -345,14 +345,14 @@ export interface DashboardNavTab {
 const HOME_TAB: DashboardNavTab = {
   key: "home",
   label: "Home",
-  icon: RiHome7Fill,
+  icon: Home03Icon,
   items: [...DASHBOARD_ROWS, PROFILE_ROW],
 };
 
 const CHAT_TAB: DashboardNavTab = {
   key: "chat",
   label: "Chat",
-  icon: RiChatSmile3Fill,
+  icon: SmileIcon,
   header: "none",
   items: CHAT_ROWS,
   sections: [{ key: "recents", title: "Recents", items: REPOSITORY_ROWS }],
@@ -970,7 +970,7 @@ function NavTabPanels({
 }
 
 /**
- * The collapse control's glyph (Figma node 5319:16187): Remix side-bar-fill in
+ * The collapse control's glyph (Figma node 5319:16187): the sidebar icon in
  * the tertiary icon grey, pressed into the panel by a 1px highlight under it
  * and a 1px shade inside its top edge. CSS has no inner shadow for a glyph, so
  * both come from one SVG filter. The shade is a raw Figma value, 8% black, no
@@ -997,7 +997,7 @@ function CollapseGlyph({ className }: { className?: string }) {
           </feMerge>
         </filter>
       </svg>
-      <RiSideBarFill className={className} style={{ filter: `url(#${filterId})` }} aria-hidden />
+      <PanelLeftIcon className={className} style={{ filter: `url(#${filterId})` }} aria-hidden />
     </>
   );
 }
@@ -1159,7 +1159,7 @@ function SidebarBody({
     <nav className="flex w-full flex-col gap-1">
       {matches("Support") && (
         <NavItem
-          icon={RiCustomerServiceLine}
+          icon={CustomerSupportIcon}
           label="Support"
           href={supportHref}
           isSelected={selected === "support"}
@@ -1168,7 +1168,7 @@ function SidebarBody({
       )}
       {matches("Settings") && (
         <NavItem
-          icon={RiSettings4Line}
+          icon={Settings02Icon}
           label="Settings"
           collapsed={collapsed}
           onClick={() => setSettingsOpen(true)}
@@ -1303,7 +1303,7 @@ function SidebarBody({
                   onClick={activateSearch}
                   className="flex size-5 shrink-0 cursor-pointer items-center justify-center text-foreground-icon-secondary"
                 >
-                  <RiSearchLine className="size-5" aria-hidden />
+                  <Search01Icon className="size-5" aria-hidden />
                 </button>
                 <input
                   ref={searchInputRef}
@@ -1344,7 +1344,7 @@ function SidebarBody({
                 onClick={onClose}
                 className="relative z-10 cursor-pointer text-foreground-icon-secondary"
               >
-                <RiCloseLine className="size-5" aria-hidden />
+                <Cancel01Icon className="size-5" aria-hidden />
               </button>
             ) : (
               <button
@@ -1387,7 +1387,7 @@ function SidebarBody({
                 ref={searchFieldRef}
                 className="flex w-full items-center gap-2 rounded-full bg-background-tertiary-default py-2 pe-2.5 ps-2 ring-2 ring-inset ring-border-button-active transition-[background-color,box-shadow] duration-[var(--input-transition-ms)] ease"
               >
-                <RiSearchLine className="size-5 shrink-0 text-foreground-icon-secondary" aria-hidden />
+                <Search01Icon className="size-5 shrink-0 text-foreground-icon-secondary" aria-hidden />
                 <input
                   ref={searchInputRef}
                   type="search"
@@ -1426,7 +1426,7 @@ function SidebarBody({
                 )}
               >
                 <span className={cx("flex min-w-0 items-center gap-2", !collapsed && "flex-1")}>
-                  <RiSearchLine className="size-5 shrink-0 text-foreground-icon-secondary" aria-hidden />
+                  <Search01Icon className="size-5 shrink-0 text-foreground-icon-secondary" aria-hidden />
                   <Collapsible collapsed={collapsed}>
                     <span className="text-body-medium whitespace-nowrap text-text-secondary">
                       Quick Search

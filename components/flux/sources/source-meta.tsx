@@ -1,15 +1,15 @@
 import * as React from "react";
 import {
-  RiFileExcel2Line,
-  RiFilePdf2Line,
-  RiFileTextLine,
-  RiFileWordLine,
-  RiGlobalLine,
-  RiMarkdownLine,
-  RiSlideshowLine,
-  RiStickyNoteLine,
-  RiYoutubeLine,
-} from "@remixicon/react";
+  Xls01Icon,
+  Pdf01Icon,
+  File02Icon,
+  Doc01Icon,
+  Globe02Icon,
+  TextSquareIcon,
+  Presentation01Icon,
+  Note01Icon,
+  YoutubeIcon,
+} from "@/components/foundations/icons";
 
 import type { Source, SourceType } from "@/lib/api";
 import { cx } from "@/utils/cx";
@@ -76,56 +76,56 @@ export function SourceTypeIcon({
   switch (format) {
     case "pdf":
       return (
-        <RiFilePdf2Line
+        <Pdf01Icon
           className={cx("size-4.5 shrink-0 text-text-error-primary", className)}
           aria-hidden
         />
       );
     case "website":
       return (
-        <RiGlobalLine
+        <Globe02Icon
           className={cx("size-4.5 shrink-0 text-accent-600", className)}
           aria-hidden
         />
       );
     case "youtube":
       return (
-        <RiYoutubeLine
+        <YoutubeIcon
           className={cx("size-4.5 shrink-0 text-text-error-primary", className)}
           aria-hidden
         />
       );
     case "docx":
       return (
-        <RiFileWordLine
+        <Doc01Icon
           className={cx("size-4.5 shrink-0 text-accent-600", className)}
           aria-hidden
         />
       );
     case "xlsx":
       return (
-        <RiFileExcel2Line
+        <Xls01Icon
           className={cx("size-4.5 shrink-0 text-state-success-text", className)}
           aria-hidden
         />
       );
     case "pptx":
       return (
-        <RiSlideshowLine
+        <Presentation01Icon
           className={cx("size-4.5 shrink-0 text-chart-4", className)}
           aria-hidden
         />
       );
     case "md":
       return (
-        <RiMarkdownLine
+        <TextSquareIcon
           className={cx("size-4.5 shrink-0 text-chart-5", className)}
           aria-hidden
         />
       );
     default:
       return (
-        <RiStickyNoteLine
+        <Note01Icon
           className={cx("size-4.5 shrink-0 text-foreground-icon-secondary", className)}
           aria-hidden
         />
@@ -133,4 +133,4 @@ export function SourceTypeIcon({
   }
 }
 
-export { RiFileTextLine };
+export { File02Icon };

@@ -3,7 +3,12 @@
 import { useTemplateCopy } from "@/components/foundations/template-copy/template-copy";
 
 import { useId, useState, type FormEvent } from "react";
-import { RiBankCardLine, RiCheckboxCircleFill, RiLockLine, RiMastercardFill, RiVisaFill } from "@remixicon/react";
+import {
+  CreditCardIcon,
+  CheckmarkCircle02Icon,
+  SquareLock02Icon,
+  MasterCardIcon,
+} from "@/components/foundations/icons";
 import { Chip } from "@/components/base/badges/chip";
 import { Button } from "@/components/base/buttons/button";
 import { Input } from "@/components/base/input/input";
@@ -169,7 +174,7 @@ function ChangePlanContent({
             <ul className="grid grid-cols-1 gap-x-4 gap-y-1.5 sm:grid-cols-2">
               {plan.features.map((feature) => (
                 <li key={feature} className="flex items-start gap-1.5 text-body-2-regular text-text-primary">
-                  <RiCheckboxCircleFill className="mt-px size-4 shrink-0 text-foreground-icon-tertiary" aria-hidden />
+                  <CheckmarkCircle02Icon className="mt-px size-4 shrink-0 text-foreground-icon-tertiary" aria-hidden />
                   {feature}
                 </li>
               ))}
@@ -230,11 +235,11 @@ export function PaymentMethodModal({ isOpen, onOpenChange, ...props }: PaymentMe
 
 type CardField = "number" | "expiry" | "cvc" | "name";
 
-const BRAND_FIELD_ICONS: Record<CardBrand, typeof RiBankCardLine> = {
-  visa: RiVisaFill,
-  mastercard: RiMastercardFill,
-  amex: RiBankCardLine,
-  card: RiBankCardLine,
+const BRAND_FIELD_ICONS: Record<CardBrand, typeof CreditCardIcon> = {
+  visa: CreditCardIcon,
+  mastercard: MasterCardIcon,
+  amex: CreditCardIcon,
+  card: CreditCardIcon,
 };
 
 /** "4242424242424242" → "4242 4242 4242 4242" (American Express groups 4-6-5). */
@@ -365,7 +370,7 @@ function PaymentMethodForm({
             errorMessage={localize(errors.name)}
           />
           <p className="flex items-start gap-1.5 text-body-2-regular text-text-secondary">
-            <RiLockLine className="mt-px size-4 shrink-0 text-foreground-icon-tertiary" aria-hidden />
+            <SquareLock02Icon className="mt-px size-4 shrink-0 text-foreground-icon-tertiary" aria-hidden />
             Card details go straight to the payment processor. Only the last four digits are kept here.
           </p>
         </form>

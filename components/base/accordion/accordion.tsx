@@ -10,7 +10,7 @@ import {
   Heading as AriaHeading,
 } from "react-aria-components";
 import type { DisclosureGroupProps as AriaDisclosureGroupProps, DisclosureProps as AriaDisclosureProps } from "react-aria-components";
-import { RiAddLine, RiArrowDownSLine } from "@remixicon/react";
+import { Add01Icon, ArrowDown01Icon } from "@/components/foundations/icons";
 import { cx, sortCx } from "@/utils/cx";
 
 /**
@@ -97,7 +97,7 @@ export interface AccordionItemProps extends Omit<AriaDisclosureProps, "className
   title: ReactNode;
   /** Supporting line under the title, e.g. a summary of the settings inside. */
   description?: ReactNode;
-  /** Remix Icon before the title. */
+  /** Hugeicons before the title. */
   icon?: IconComponent;
   /** Heading level of the title. Default 3. */
   headingLevel?: 2 | 3 | 4 | 5 | 6;
@@ -115,7 +115,7 @@ export function AccordionItem({
   ...props
 }: AccordionItemProps) {
   const { variant, indicator } = useContext(AccordionContext);
-  const Indicator = indicator === "plus" ? RiAddLine : RiArrowDownSLine;
+  const Indicator = indicator === "plus" ? Add01Icon : ArrowDown01Icon;
 
   return (
     <AriaDisclosure

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { RiKey2Line, RiMailLine } from "@remixicon/react";
+import { Key01Icon, Mail01Icon } from "@/components/foundations/icons";
 import { useSettingsModal } from "./settings-modal-context";
 import { SettingsCard, SettingsRow, SettingsSectionLabel } from "./settings-rows";
 import { Input } from "@/components/base/input/input";
@@ -160,7 +160,7 @@ export function SettingsGit() {
               type="email"
               size="small"
               autoComplete="email"
-              leadingIcon={RiMailLine}
+              leadingIcon={Mail01Icon}
               className={FIELD}
               {...email.inputProps}
             />
@@ -227,7 +227,7 @@ export function SettingsGit() {
                 triggerClassName={SELECT_TRIGGER}
                 renderValue={({ selectedText }) => (
                   <span className="flex min-w-0 items-center gap-1">
-                    <RiKey2Line className="size-4 shrink-0 text-foreground-icon-secondary" aria-hidden />
+                    <Key01Icon className="size-4 shrink-0 text-foreground-icon-secondary" aria-hidden />
                     <span dir="ltr" className="truncate">
                       {selectedText}
                     </span>
