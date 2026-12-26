@@ -11,9 +11,9 @@ export default function DashboardGroupLayout({
 }) {
   return (
     <BoardUiProviders>
-      <Suspense fallback={<DashboardLoading />}>
-        <DashboardShell>{children}</DashboardShell>
-      </Suspense>
+      <DashboardShell>
+        <Suspense fallback={<DashboardLoading />}>{children}</Suspense>
+      </DashboardShell>
     </BoardUiProviders>
   );
 }

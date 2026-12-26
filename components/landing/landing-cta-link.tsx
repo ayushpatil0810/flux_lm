@@ -6,22 +6,16 @@ import { authClient } from "@/lib/auth-client";
 import { cx } from "@/utils/cx";
 
 interface LandingPrimaryCtaProps {
-  initialIsLoggedIn?: boolean;
   variant?: "primary" | "inverted";
   className?: string;
 }
 
 export function LandingPrimaryCta({
-  initialIsLoggedIn,
   variant = "primary",
   className,
 }: LandingPrimaryCtaProps) {
   const { data: session } = authClient.useSession();
-  const isLoggedIn = session?.user
-    ? true
-    : session === null
-      ? false
-      : !!initialIsLoggedIn;
+  const isLoggedIn = Boolean(session?.user);
 
   const isInverted = variant === "inverted";
 

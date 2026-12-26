@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
-import { headers } from "next/headers";
 import {
   Bookmark02Icon,
   BrainIcon,
@@ -15,7 +13,6 @@ import {
   YoutubeIcon,
 } from "@/components/foundations/icons";
 
-import { auth } from "@/server/auth";
 import { LandingTopbar } from "@/components/shell/landing-topbar";
 import { LandingFooter } from "@/components/shell/landing-footer";
 import { LandingPrimaryCta } from "@/components/landing/landing-cta-link";
@@ -83,7 +80,7 @@ const FORMAT_SPECS = [
   },
 ] as const;
 
-function HeroSection({ isLoggedIn }: { isLoggedIn?: boolean }) {
+function HeroSection() {
   return (
     <section className="px-4 pt-8 pb-16 sm:px-6 sm:pt-12 sm:pb-24">
       <HeroStickerArc>
@@ -103,7 +100,7 @@ function HeroSection({ isLoggedIn }: { isLoggedIn?: boolean }) {
           className="flux-hero-enter mt-7 flex flex-wrap items-center justify-center gap-3"
           style={{ animationDelay: "180ms" }}
         >
-          <LandingPrimaryCta initialIsLoggedIn={isLoggedIn} />
+          <LandingPrimaryCta />
           <a
             href="#how-it-works"
             className="inline-flex h-11 items-center justify-center rounded-full px-4 text-body-medium text-text-secondary transition-colors hover:bg-background-secondary-default hover:text-text-primary focus-visible:ring-2 focus-visible:ring-border-focus-ring focus-visible:outline-none"
@@ -277,35 +274,20 @@ function FormatsAndErgonomicsSection() {
   );
 }
 
-function LandingPageShell({ isLoggedIn }: { isLoggedIn?: boolean }) {
+export default function Home() {
   return (
     <div className="flux-landing flex min-h-dvh flex-col bg-background-full text-text-primary">
-      <LandingTopbar isLoggedIn={isLoggedIn} />
+      <LandingTopbar />
       <main className="flex-1">
-        <HeroSection isLoggedIn={isLoggedIn} />
+        <HeroSection />
         <VerificationSection />
         <ArtifactsSection />
         <FormatsAndErgonomicsSection />
         <ScrollReveal>
-          <ClosingBand isLoggedIn={isLoggedIn} />
+          <ClosingBand />
         </ScrollReveal>
       </main>
       <LandingFooter />
     </div>
-  );
-}
-
-async function LandingContent() {
-  const session = await auth.api.getSession({
-    headers: await headers(),
-  });
-  return <LandingPageShell isLoggedIn={!!session?.user} />;
-}
-
-export default function Home() {
-  return (
-    <Suspense fallback={<LandingPageShell />}>
-      <LandingContent />
-    </Suspense>
   );
 }

@@ -1,7 +1,7 @@
 import { LandingPrimaryCta } from "@/components/landing/landing-cta-link";
 import { ClosingStickers } from "@/components/landing/source-stickers";
 
-export function ClosingBand({ isLoggedIn }: { isLoggedIn?: boolean }) {
+export function ClosingBand() {
   return (
     <section className="px-4 py-16 sm:px-6 sm:py-24">
       <div className="relative isolate mx-auto max-w-6xl overflow-hidden rounded-3xl bg-closing-band-background px-6 py-16 text-center shadow-[var(--shadow-closing-band)] ring-1 ring-closing-band-border sm:px-12 sm:py-20">
@@ -32,10 +32,7 @@ export function ClosingBand({ isLoggedIn }: { isLoggedIn?: boolean }) {
             email.
           </p>
           <div className="mt-8 flex justify-center">
-            <LandingPrimaryCta
-              initialIsLoggedIn={isLoggedIn}
-              variant="inverted"
-            />
+            <LandingPrimaryCta variant="inverted" />
           </div>
         </div>
       </div>

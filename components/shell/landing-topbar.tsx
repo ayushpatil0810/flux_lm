@@ -8,10 +8,6 @@ import { ThemeToggle } from "@/components/application/theme/theme-toggle";
 import { FluxUserMenu } from "@/components/flux/shell/flux-user-menu";
 import { FluxLogo } from "@/components/foundations/logo/flux-logo";
 
-interface LandingTopbarProps {
-  isLoggedIn?: boolean;
-}
-
 const navLinks = [
   { href: "#how-it-works", label: "How it works" },
   { href: "#study-tools", label: "Study tools" },
@@ -24,15 +20,9 @@ const navPrimaryCtaClass =
 /**
  * Centered floating glass pill navigation for the landing page.
  */
-export function LandingTopbar({
-  isLoggedIn: initialIsLoggedIn,
-}: LandingTopbarProps = {}) {
+export function LandingTopbar() {
   const { data: session } = authClient.useSession();
-  const authenticated = session?.user
-    ? true
-    : session === null
-      ? false
-      : !!initialIsLoggedIn;
+  const authenticated = Boolean(session?.user);
 
   return (
     <header className="sticky top-0 z-40 w-full px-4 pt-3 pb-2 sm:px-6 sm:pt-4">
