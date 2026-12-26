@@ -13,7 +13,6 @@ import {
   RiVolumeMuteLine,
   RiVolumeUpLine,
 } from "@remixicon/react";
-import { motion, useReducedMotion } from "motion/react";
 
 import { useImportTextSource } from "@/hooks/use-sources";
 import { useWorkspaceContext } from "@/components/flux/workspace/workspace-context";
@@ -229,20 +228,13 @@ const TranscriptMessage = React.memo(function TranscriptMessage({
   createdAt,
   onOpenSource,
 }: TranscriptMessageProps) {
-  const reduceMotion = useReducedMotion();
-
   if (role === "USER") {
     return (
-      <motion.article
-        initial={createdAt || reduceMotion ? false : { opacity: 0, y: 6 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: reduceMotion ? 0 : 0.18 }}
-        className="flex w-full justify-end"
-      >
+      <article className={cx("flex w-full justify-end", !createdAt && "flux-sent")}>
         <p className="bg-accent-600 text-body-regular text-text-white shadow-card ms-auto flex w-fit max-w-[82%] flex-col rounded-2xl px-3.5 py-2.5 text-start break-words whitespace-pre-wrap sm:max-w-[75%]">
           {content}
         </p>
-      </motion.article>
+      </article>
     );
   }
 

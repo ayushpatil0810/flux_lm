@@ -9,6 +9,7 @@ import {
   RiDeleteBinLine,
   RiEditLine,
   RiFolder3Line,
+  RiFolderOpenLine,
   RiFolderAddLine,
   RiMoreLine,
   RiSearchLine,
@@ -63,8 +64,15 @@ function WorkspaceCard({
     <article className="group relative flex flex-col justify-between gap-6 rounded-3xl border border-border-button-default bg-background-primary-default p-5 shadow-card transition-colors duration-150 hover:border-border-button-hover hover:bg-background-primary-hover">
       <div className="flex flex-col gap-4">
         <div className="flex items-start justify-between gap-3">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-2lg bg-accent-50 text-accent-600">
-            <RiFolder3Line className="size-5" aria-hidden />
+          <span className="grid size-10 shrink-0 place-items-center rounded-2lg bg-accent-50 text-accent-600">
+            <RiFolder3Line
+              className="col-start-1 row-start-1 size-5 group-hover:opacity-0 group-focus-within:opacity-0 motion-safe:transition-opacity motion-safe:duration-100"
+              aria-hidden
+            />
+            <RiFolderOpenLine
+              className="col-start-1 row-start-1 size-5 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 motion-safe:transition-opacity motion-safe:duration-100"
+              aria-hidden
+            />
           </span>
 
           <div className="relative z-20">

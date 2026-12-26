@@ -15,6 +15,7 @@ import {
 import { useQuery } from "@tanstack/react-query";
 import { apiFetch, endpoints, queryKeys, getErrorMessage, type Source } from "@/lib/api";
 import { useDeleteSource, useSources } from "@/hooks/use-sources";
+import { usePanelMotion } from "@/hooks/use-panel-motion";
 import { Button } from "@/components/base/buttons/button";
 import {
   Dropdown,
@@ -83,6 +84,7 @@ export function FluxSourcesPanel({
   const [textView, setTextView] = React.useState<Source | null>(null);
   const viewMode = previewSource && textView === previewSource ? "text" : "preview";
 
+  const view = usePanelMotion(Boolean(previewSource));
   const listFade = useScrollFade();
   const textFade = useScrollFade();
   const resetFade = textFade.reset;
@@ -151,7 +153,7 @@ export function FluxSourcesPanel({
   }
 
   return (
-    <div className="flex h-full min-h-0 flex-col p-3">
+    <div ref={view} className="flex h-full min-h-0 flex-col p-3">
       {activeSource ? (
         <>
           {/* Source Preview Header */}

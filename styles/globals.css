@@ -118,6 +118,55 @@ body:has(.flux-workspace) :is([role="dialog"], [role="alertdialog"]) {
   --color-button-ghost-disabled: transparent;
 }
 
+/* Only the open fraction transitions. Dragging and saved widths apply immediately. */
+@property --flux-open {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.flux-panel {
+  --rail-width: 60px;
+  --panel-min: 240px;
+  width: calc(var(--rail-width) + (var(--panel-width) - var(--rail-width)) * var(--flux-open, 0));
+  min-width: calc(var(--rail-width) + (var(--panel-min) - var(--rail-width)) * var(--flux-open, 0));
+}
+
+.flux-panel[data-panel="sources"] {
+  --rail-width: 62px;
+  --panel-min: 232px;
+}
+
+.flux-panel[data-open="true"] {
+  --flux-open: 1;
+}
+
+.flux-panel[data-open="true"] > .flux-panel-content {
+  width: 100%;
+  min-width: var(--panel-min);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flux-panel {
+    transition: --flux-open 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .flux-panel[data-open="true"] {
+    transition-duration: 230ms;
+  }
+
+  .flux-sent {
+    animation: flux-send 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes flux-send {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+}
+
 .flux-map-controls {
   --xy-controls-button-background-color: var(--color-background-secondary-default);
   --xy-controls-button-background-color-hover: var(--color-background-secondary-hover);

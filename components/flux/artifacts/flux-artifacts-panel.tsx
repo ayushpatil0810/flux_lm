@@ -21,6 +21,7 @@ import {
   useArtifacts,
   useDeleteArtifact,
 } from "@/hooks/use-artifacts";
+import { usePanelMotion } from "@/hooks/use-panel-motion";
 import { Button } from "@/components/base/buttons/button";
 import { AddArtifactMenu } from "@/components/flux/artifacts/add-artifact-menu";
 import {
@@ -92,6 +93,7 @@ export function FluxArtifactsPanel({
     React.useState<LearningArtifact | null>(null);
   const [previewMenuOpen, setPreviewMenuOpen] = React.useState(false);
 
+  const view = usePanelMotion(Boolean(previewArtifactId));
   const listFade = useScrollFade();
   const viewerFade = useScrollFade();
 
@@ -130,7 +132,7 @@ export function FluxArtifactsPanel({
   }
 
   return (
-    <div className="flex h-full min-h-0 flex-col p-3">
+    <div ref={view} className="flex h-full min-h-0 flex-col p-3">
       {activeArtifact ? (
         <>
           {/* Preview Header */}

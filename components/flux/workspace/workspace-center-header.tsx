@@ -45,7 +45,7 @@ export function WorkspaceCenterHeader({
       className={cx(
         "absolute inset-x-0 top-0 z-10 flex h-12 items-center justify-between gap-2 border-b px-4 pt-[5px] transition-colors duration-150",
         scrolledUnder
-          ? "border-separator-border bg-background-secondary-default/80 backdrop-blur-xl"
+          ? "border-separator-border bg-background-secondary-default"
           : "border-transparent bg-transparent",
       )}
     >
