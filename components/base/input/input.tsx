@@ -255,7 +255,7 @@ InputBase.displayName = "InputBase";
 /*  Input (composed)                                                           */
 /* -------------------------------------------------------------------------- */
 
-export interface InputProps
+interface InputProps
   extends Omit<TextFieldProps, "children">,
     Pick<
       InputBaseProps,

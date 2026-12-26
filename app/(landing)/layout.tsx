@@ -1,10 +1,10 @@
-import "@/app/globals.css";
-import { LegacyUiProviders } from "@/components/providers";
+import "@/styles/globals.css";
+import { BoardUiProviders } from "@/components/providers";
 
 export default function LandingLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  return <LegacyUiProviders>{children}</LegacyUiProviders>;
+  return <BoardUiProviders>{children}</BoardUiProviders>;
 }

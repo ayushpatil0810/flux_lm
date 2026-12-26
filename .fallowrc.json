@@ -1,11 +1,9 @@
 {
   "$schema": "https://fallow.tools/schema/config.json",
   "entry": [
-    "components/ui/**",
     "tests/**/*.test.ts"
   ],
   "ignoreDependencies": [
-    "pino-pretty",
-    "shadcn"
+    "pino-pretty"
   ]
 }

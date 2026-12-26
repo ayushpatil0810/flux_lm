@@ -43,11 +43,11 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: "Flux | AI Research Assistant",
+    default: "Flux | Think deeper with everything you read",
     template: "%s | Flux",
   },
   description:
-    "Intelligent knowledge workspace for your PDFs, notes, and web sources.",
+    "Put your PDFs, Word docs, spreadsheets, slide decks, web articles, and YouTube videos in one workspace. Ask questions in plain English and see the exact page or moment behind every answer.",
   icons: {
     icon: [{ url: "/icon.png", type: "image/png" }],
     apple: [{ url: "/icon.png", type: "image/png" }],

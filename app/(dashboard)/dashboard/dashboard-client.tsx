@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -10,9 +9,10 @@ import {
   ArrowRight02Icon,
   Delete02Icon,
   Edit02Icon,
+  File02Icon,
   Folder01Icon,
   FolderOpenIcon,
-  FolderAddIcon,
+  Layers01Icon,
   MoreHorizontalIcon,
   Search01Icon,
 } from "@/components/foundations/icons";
@@ -34,14 +34,76 @@ import { EmptyState } from "@/components/flux/shared/state-cards";
 import { useDashboardSearch } from "@/components/flux/shell/dashboard-search-context";
 import { CreateWorkspaceModal } from "@/components/flux/workspaces/create-workspace-modal";
 import { EditWorkspaceModal } from "@/components/flux/workspaces/edit-workspace-modal";
+import {
+  ExcelGlyph,
+  PdfGlyph,
+  WordGlyph,
+  YouTubeGlyph,
+} from "@/components/landing/source-stickers";
+import { cx } from "@/utils/cx";
 
 const subscribe = () => () => {};
+
+type SortMode = "recent" | "name";
+
+const FOLDER_TONES = [
+  "bg-status-blue-background text-status-blue-text",
+  "bg-status-lime-background text-status-lime-text",
+  "bg-status-purple-background text-status-purple-text",
+  "bg-status-orange-background text-status-orange-text",
+  "bg-status-cyan-background text-status-cyan-text",
+  "bg-status-rose-background text-status-rose-text",
+] as const;
+
+function getFolderTone(id: string) {
+  let hash = 0;
+  for (let i = 0; i < id.length; i++) {
+    hash = (hash * 31 + id.charCodeAt(i)) >>> 0;
+  }
+  return FOLDER_TONES[hash % FOLDER_TONES.length];
+}
 
 function getGreeting() {
   const hour = new Date().getHours();
   if (hour < 12) return "Good morning";
   if (hour < 17) return "Good afternoon";
   return "Good evening";
+}
+
+function formatUpdatedDate(iso: string) {
+  return new Date(iso).toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+function GlossyPrimaryButton({
+  onClick,
+  children,
+  className,
+}: {
+  onClick: () => void;
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={cx(
+        "group/pixel relative isolate inline-flex h-10 shrink-0 cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-full bg-accent-600 px-4 text-body-2-medium font-medium whitespace-nowrap text-text-white outline-none select-none shadow-[var(--shadow-button-primary)] ring-1 ring-button-primary-ring transition-[scale,box-shadow] duration-150 ease-out hover:shadow-[var(--shadow-button-primary-hover)] active:scale-[0.985] active:shadow-[var(--shadow-button-primary-active)] motion-reduce:transition-none motion-reduce:active:scale-100 focus-visible:ring-3 focus-visible:ring-accent-600/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background-full [text-shadow:0_1px_1px_color-mix(in_srgb,var(--color-accent-950)_35%,transparent)]",
+        className,
+      )}
+    >
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 rounded-[inherit] bg-[linear-gradient(180deg,rgb(255_255_255/0.12),transparent_45%,color-mix(in_srgb,var(--color-accent-950)_18%,transparent))]"
+      />
+      <Add01Icon className="size-4 shrink-0" aria-hidden />
+      <span>{children}</span>
+    </button>
+  );
 }
 
 function WorkspaceCard({
@@ -56,24 +118,26 @@ function WorkspaceCard({
   const router = useRouter();
   const [menuOpen, setMenuOpen] = React.useState(false);
 
+  const sourceCount = workspace.sourceCount ?? 0;
+  const artifactCount = workspace.artifactCount ?? 0;
+  const folderTone = getFolderTone(workspace.id);
+
   return (
-    <article className="group relative flex min-h-44 flex-col justify-between gap-6 rounded-3xl border border-text-white/15 bg-accent-800 p-4 text-text-white shadow-sm sm:min-h-48 sm:p-5">
-      <Image
-        src="/workspace-card-bg.jpg"
-        alt=""
-        fill
-        sizes="(min-width: 1152px) 352px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-        className="pointer-events-none rounded-3xl object-cover"
-      />
+    <article className="group relative flex min-h-[184px] flex-col justify-between gap-5 rounded-3xl border border-border-button-default bg-background-primary-default p-5 shadow-card transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:border-border-button-hover hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0">
       <div className="flex flex-col gap-4">
-        <div className="relative flex items-start justify-between gap-3">
-          <span className="grid size-8 shrink-0 place-items-center">
+        <div className="flex items-start justify-between gap-3">
+          <span
+            className={cx(
+              "grid size-11 shrink-0 place-items-center rounded-2xl",
+              folderTone,
+            )}
+          >
             <Folder01Icon
-              className="col-start-1 row-start-1 size-7 group-hover:opacity-0 group-focus-within:opacity-0 motion-safe:transition-opacity motion-safe:duration-100"
+              className="col-start-1 row-start-1 size-5 group-hover:opacity-0 group-focus-within:opacity-0 motion-safe:transition-opacity motion-safe:duration-150"
               aria-hidden
             />
             <FolderOpenIcon
-              className="col-start-1 row-start-1 size-7 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 motion-safe:transition-opacity motion-safe:duration-100"
+              className="col-start-1 row-start-1 size-5 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 motion-safe:transition-opacity motion-safe:duration-150"
               aria-hidden
             />
           </span>
@@ -82,7 +146,7 @@ function WorkspaceCard({
             <Dropdown isOpen={menuOpen} onOpenChange={setMenuOpen}>
               <DropdownTrigger
                 aria-label={`Options for ${workspace.title}`}
-                className="flex size-8 items-center justify-center rounded-lg text-text-white/80 transition-colors hover:bg-text-white/15 hover:text-text-white"
+                className="flex size-8 items-center justify-center rounded-xl text-foreground-icon-secondary transition-colors hover:bg-background-secondary-hover hover:text-foreground-icon-primary"
               >
                 <MoreHorizontalIcon className="size-4" aria-hidden />
               </DropdownTrigger>
@@ -133,33 +197,64 @@ function WorkspaceCard({
         </div>
 
         <div className="flex flex-col gap-1">
-          <h2 className="truncate text-lg font-semibold tracking-tight text-text-white">
+          <h2 className="truncate text-headline-semibold text-text-primary">
             <Link
               href={`/workspace/${workspace.id}`}
               className="outline-none after:absolute after:inset-0 after:z-10 after:rounded-3xl focus-visible:after:ring-2 focus-visible:after:ring-border-focus-ring"
             >
-              <span className="relative">{workspace.title}</span>
+              <span>{workspace.title}</span>
             </Link>
           </h2>
-          <p className="relative line-clamp-2 text-body-2-regular text-text-white/85">
-            {workspace.description || "No description provided."}
+          <p
+            className={cx(
+              "line-clamp-2 text-body-2-regular",
+              workspace.description ? "text-text-secondary" : "text-text-tertiary",
+            )}
+          >
+            {workspace.description || "No description yet"}
           </p>
         </div>
       </div>
 
-      <div className="relative flex items-center justify-between gap-2 text-caption-1-medium">
-        <time dateTime={workspace.createdAt} className="text-text-white/75">
-          {new Date(workspace.createdAt).toLocaleDateString("en-US", {
-            month: "short",
-            day: "numeric",
-            year: "numeric",
-            timeZone: "UTC",
-          })}
-        </time>
-        <span aria-hidden className="inline-flex items-center gap-1 text-text-white">
-          Open
-          <ArrowRight01Icon className="size-3.5 rtl:rotate-180" />
-        </span>
+      <div className="flex items-center justify-between gap-3 border-t border-separator-border pt-3.5 text-caption-1-medium">
+        <div className="flex min-w-0 items-center gap-3 text-text-secondary">
+          {sourceCount === 0 && artifactCount === 0 ? (
+            <span className="text-text-tertiary">Empty</span>
+          ) : (
+            <>
+              <span className="inline-flex items-center gap-1 whitespace-nowrap">
+                <File02Icon
+                  className="size-3.5 shrink-0 text-foreground-icon-tertiary"
+                  aria-hidden
+                />
+                <span>
+                  {sourceCount} {sourceCount === 1 ? "file" : "files"}
+                </span>
+              </span>
+              {artifactCount > 0 ? (
+                <span className="inline-flex items-center gap-1 whitespace-nowrap">
+                  <Layers01Icon
+                    className="size-3.5 shrink-0 text-foreground-icon-tertiary"
+                    aria-hidden
+                  />
+                  <span>
+                    {artifactCount} {artifactCount === 1 ? "tool" : "tools"}
+                  </span>
+                </span>
+              ) : null}
+            </>
+          )}
+        </div>
+
+        <div className="flex shrink-0 items-center gap-1.5 text-text-tertiary">
+          <time dateTime={workspace.updatedAt}>
+            {formatUpdatedDate(workspace.updatedAt)}
+          </time>
+          <ArrowRight01Icon
+            className="size-3.5 shrink-0 text-foreground-icon-tertiary transition-transform duration-150 ease-out group-hover:translate-x-0.5 group-hover:text-text-primary motion-reduce:transition-none rtl:rotate-180 rtl:group-hover:-translate-x-0.5"
+            aria-hidden
+          />
+        </div>
       </div>
     </article>
   );
@@ -176,13 +271,18 @@ export function DashboardClient({
   const deleteWorkspace = useDeleteWorkspace();
 
   const { searchQuery, setSearchQuery, searchInputRef } = useDashboardSearch();
+  const [sortMode, setSortMode] = React.useState<SortMode>("recent");
   const [createOpen, setCreateOpen] = React.useState(false);
   const [editTarget, setEditTarget] = React.useState<Workspace | null>(null);
   const [deleteTarget, setDeleteTarget] = React.useState<Workspace | null>(
     null,
   );
 
-  const greeting = React.useSyncExternalStore(subscribe, getGreeting, () => "Welcome back");
+  const greeting = React.useSyncExternalStore(
+    subscribe,
+    getGreeting,
+    () => "Welcome back",
+  );
 
   const visibleWorkspaces = React.useMemo(() => {
     if (!workspaces) return [];
@@ -197,8 +297,23 @@ export function DashboardClient({
         })
       : workspaces;
 
-    return [...filtered].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
-  }, [workspaces, searchQuery]);
+    return [...filtered].sort((a, b) =>
+      sortMode === "name"
+        ? a.title.localeCompare(b.title)
+        : b.updatedAt.localeCompare(a.updatedAt),
+    );
+  }, [workspaces, searchQuery, sortMode]);
+
+  const totalCount = workspaces?.length ?? 0;
+  const totalSources = React.useMemo(
+    () => (workspaces ?? []).reduce((sum, ws) => sum + (ws.sourceCount ?? 0), 0),
+    [workspaces],
+  );
+  const totalArtifacts = React.useMemo(
+    () =>
+      (workspaces ?? []).reduce((sum, ws) => sum + (ws.artifactCount ?? 0), 0),
+    [workspaces],
+  );
 
   async function confirmDelete() {
     if (!deleteTarget) return;
@@ -216,38 +331,102 @@ export function DashboardClient({
     }
   }
 
-  const totalCount = workspaces?.length ?? 0;
-
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 pt-8 pb-8 sm:gap-8 sm:px-6 sm:pt-12 md:px-8 md:pt-16">
-      <header className="flex flex-col gap-2">
-        <h1 className="text-2xl font-semibold tracking-tight text-text-primary sm:text-3xl md:text-4xl">
-          {greeting}
-          {firstName && <>, <span className="text-text-accent">{firstName}</span></>}
-        </h1>
-        {totalCount > 0 && (
-          <p className="text-body-regular text-text-secondary">
-            {searchQuery.trim()
-              ? `Showing ${visibleWorkspaces.length} of ${totalCount} workspace${totalCount === 1 ? "" : "s"}`
-              : `${totalCount} workspace${totalCount === 1 ? "" : "s"}`}
-          </p>
-        )}
+    <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 pt-8 pb-12 sm:gap-8 sm:px-6 sm:pt-12 md:px-8 md:pt-14">
+      <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-1.5">
+          <h1 className="font-display text-display-4-semibold tracking-[-0.025em] text-text-primary sm:text-display-3-semibold">
+            {greeting}
+            {firstName ? `, ${firstName}` : ""}
+          </h1>
+          {totalCount > 0 ? (
+            <p className="text-body-regular text-text-secondary">
+              {searchQuery.trim()
+                ? `Showing ${visibleWorkspaces.length} of ${totalCount} ${totalCount === 1 ? "workspace" : "workspaces"}`
+                : [
+                    `${totalCount} ${totalCount === 1 ? "workspace" : "workspaces"}`,
+                    totalSources > 0
+                      ? `${totalSources} ${totalSources === 1 ? "file" : "files"}`
+                      : null,
+                    totalArtifacts > 0
+                      ? `${totalArtifacts} ${totalArtifacts === 1 ? "study tool" : "study tools"}`
+                      : null,
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")}
+            </p>
+          ) : null}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2.5">
+          {totalCount > 1 ? (
+            <div
+              role="group"
+              aria-label="Sort workspaces"
+              className="inline-flex h-10 items-center gap-1 rounded-full bg-segmented-control-background p-1 ring-1 ring-separator-border"
+            >
+              {(
+                [
+                  { id: "recent", label: "Recent" },
+                  { id: "name", label: "Name" },
+                ] as const
+              ).map((option) => (
+                <button
+                  key={option.id}
+                  type="button"
+                  aria-pressed={sortMode === option.id}
+                  onClick={() => setSortMode(option.id)}
+                  className={cx(
+                    "cursor-pointer rounded-full px-3 py-1 text-caption-1-medium transition-colors focus-visible:ring-2 focus-visible:ring-border-focus-ring focus-visible:outline-none",
+                    sortMode === option.id
+                      ? "bg-segmented-control-selected-background text-text-primary shadow-2xs"
+                      : "text-text-secondary hover:text-text-primary",
+                  )}
+                >
+                  {option.label}
+                </button>
+              ))}
+            </div>
+          ) : null}
+
+          {totalCount > 0 ? (
+            <GlossyPrimaryButton onClick={() => setCreateOpen(true)}>
+              New workspace
+            </GlossyPrimaryButton>
+          ) : null}
+        </div>
       </header>
 
       {totalCount === 0 ? (
-        <EmptyState
-          icon={FolderAddIcon}
-          title="Your desk is clear"
-          description="Create your first workspace to organize sources, chat with your documents, and generate study artifacts."
-          action={
-            <Button
-              leadingIcon={Add01Icon}
-              onClick={() => setCreateOpen(true)}
-            >
+        <div className="flex flex-col items-center justify-center rounded-3xl border border-border-button-default bg-background-primary-default px-6 py-14 text-center shadow-card sm:py-16">
+          <div className="mb-6 flex items-center justify-center -space-x-2">
+            <div className="-rotate-12 inline-flex items-center justify-center rounded-2xl border border-border-button-default bg-background-primary-default p-2.5 shadow-md ring-2 ring-background-primary-default">
+              <PdfGlyph />
+            </div>
+            <div className="-translate-y-2 rotate-3 inline-flex items-center justify-center rounded-2xl border border-border-button-default bg-background-primary-default p-2.5 shadow-md ring-2 ring-background-primary-default">
+              <YouTubeGlyph />
+            </div>
+            <div className="translate-y-0.5 -rotate-6 inline-flex items-center justify-center rounded-2xl border border-border-button-default bg-background-primary-default p-2.5 shadow-md ring-2 ring-background-primary-default">
+              <WordGlyph />
+            </div>
+            <div className="rotate-12 inline-flex items-center justify-center rounded-2xl border border-border-button-default bg-background-primary-default p-2.5 shadow-md ring-2 ring-background-primary-default">
+              <ExcelGlyph />
+            </div>
+          </div>
+
+          <h2 className="font-display text-title-1-semibold tracking-[-0.02em] text-text-primary">
+            Start your first workspace
+          </h2>
+          <p className="mt-2 max-w-md text-body-regular text-text-secondary">
+            Drop in PDFs, Word docs, videos, or links to ask questions and
+            create study tools.
+          </p>
+          <div className="mt-6">
+            <GlossyPrimaryButton onClick={() => setCreateOpen(true)}>
               Create workspace
-            </Button>
-          }
-        />
+            </GlossyPrimaryButton>
+          </div>
+        </div>
       ) : visibleWorkspaces.length === 0 ? (
         <EmptyState
           icon={Search01Icon}
@@ -264,29 +443,14 @@ export function DashboardClient({
               >
                 Clear search
               </Button>
-              <Button
-                leadingIcon={Add01Icon}
-                onClick={() => setCreateOpen(true)}
-              >
+              <GlossyPrimaryButton onClick={() => setCreateOpen(true)}>
                 New workspace
-              </Button>
+              </GlossyPrimaryButton>
             </div>
           }
         />
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
-          {!searchQuery.trim() && (
-            <button
-              type="button"
-              onClick={() => setCreateOpen(true)}
-              className="group flex min-h-44 cursor-pointer flex-col items-start justify-between rounded-3xl border-2 border-dashed border-border-button-hover bg-background-full/65 p-4 text-start shadow-sm transition-colors hover:border-text-secondary hover:bg-background-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring sm:min-h-48 sm:p-5"
-            >
-              <span className="grid size-10 place-items-center rounded-2xl border border-border-button-hover bg-background-secondary-default text-foreground-icon-primary shadow-xs sm:size-11">
-                <Add01Icon className="size-5" strokeWidth={2.2} />
-              </span>
-              <span className="text-lg font-semibold tracking-tight text-text-primary">New Workspace</span>
-            </button>
-          )}
           {visibleWorkspaces.map((ws) => (
             <WorkspaceCard
               key={ws.id}
@@ -298,7 +462,6 @@ export function DashboardClient({
         </div>
       )}
 
-      {/* Modals */}
       <CreateWorkspaceModal isOpen={createOpen} onOpenChange={setCreateOpen} />
       <EditWorkspaceModal
         workspace={editTarget}

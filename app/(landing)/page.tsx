@@ -1,152 +1,297 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { HugeiconsIcon } from "@hugeicons/react";
-import {
-  ArrowRight01Icon,
-  BookOpen01Icon,
-  Layers01Icon,
-  SparkleIcon,
-} from "@hugeicons/core-free-icons";
-import { CanvasText} from "@/components/ui/canvas-text";
 import { Suspense } from "react";
 import { headers } from "next/headers";
+import {
+  Bookmark02Icon,
+  BrainIcon,
+  Doc01Icon,
+  Globe02Icon,
+  Layers01Icon,
+  Note01Icon,
+  Pdf01Icon,
+  Presentation01Icon,
+  TextSquareIcon,
+  Xls01Icon,
+  YoutubeIcon,
+} from "@/components/foundations/icons";
+
 import { auth } from "@/server/auth";
 import { LandingTopbar } from "@/components/shell/landing-topbar";
 import { LandingFooter } from "@/components/shell/landing-footer";
-import { HeroCta, FinalCtaButton } from "@/components/shell/landing-cta";
-import { WorkspaceDemo } from "@/components/landing/workspace-demo/workspace-demo";
+import { LandingPrimaryCta } from "@/components/landing/landing-cta-link";
+import { HeroStickerArc } from "@/components/landing/source-stickers";
+import { WorkspaceShowcase } from "@/components/landing/workspace-showcase";
+import { ResearchPipelineGraphic } from "@/components/landing/research-pipeline-graphic";
+import { ArtifactsShowcase } from "@/components/landing/artifacts-showcase";
+import { ClosingBand } from "@/components/landing/closing-band";
+import { ScrollReveal } from "@/components/landing/scroll-reveal";
 
 export const metadata: Metadata = {
-  title: { absolute: "Flux | AI Research Assistant" },
+  title: { absolute: "Flux | Think deeper with everything you read" },
   description:
-    "Your research and thinking partner, grounded in the information you trust.",
+    "Put your PDFs, Word docs, spreadsheets, slide decks, web articles, and YouTube videos in one workspace. Ask questions in plain English and see the exact page or moment behind every answer.",
 };
 
-const USE_CASES = [
+const FORMAT_SPECS = [
   {
-    icon: BookOpen01Icon,
-    title: "Power study",
-    body: "Upload lecture recordings, textbook chapters, and research papers. Ask Flux to explain complex concepts in simple terms, provide real-world examples, and reinforce your understanding.",
-    outcome: "Learn faster and deeper.",
+    icon: Pdf01Icon,
+    color: "text-text-error-primary",
+    name: "PDFs",
+    detail: "Opens right to the exact page you need.",
   },
   {
-    icon: Layers01Icon,
-    title: "Organize your thinking",
-    body: "Upload your source material and let Flux create a polished presentation outline, complete with key talking points and supporting evidence.",
-    outcome: "Present with confidence.",
+    icon: Doc01Icon,
+    color: "text-text-accent",
+    name: "Word documents",
+    detail: "Keeps headings, lists, and tables easy to read.",
   },
   {
-    icon: SparkleIcon,
-    title: "Spark new ideas",
-    body: "Upload brainstorming notes, market research, and competitor research. Ask Flux to identify trends, generate new product ideas, and uncover hidden opportunities.",
-    outcome: "Unlock your creative potential.",
+    icon: Xls01Icon,
+    color: "text-state-success-text",
+    name: "Excel spreadsheets",
+    detail: "Browse sheets, search rows, and copy data in one click.",
+  },
+  {
+    icon: Presentation01Icon,
+    color: "text-status-orange-text",
+    name: "PowerPoint slides",
+    detail: "Flip through one slide at a time or read the whole deck.",
+  },
+  {
+    icon: YoutubeIcon,
+    color: "text-text-error-primary",
+    name: "YouTube videos",
+    detail: "Read along with the transcript and jump to the exact moment.",
+  },
+  {
+    icon: Globe02Icon,
+    color: "text-text-accent",
+    name: "Web articles",
+    detail: "Saves just the article, without ads or clutter.",
+  },
+  {
+    icon: TextSquareIcon,
+    color: "text-status-purple-text",
+    name: "Notes & Markdown",
+    detail: "Keep formatted outlines, drafts, and meeting notes together.",
+  },
+  {
+    icon: Note01Icon,
+    color: "text-foreground-icon-secondary",
+    name: "Pasted text",
+    detail: "Drop in quick notes or save favorite answers right back in.",
   },
 ] as const;
 
-function Hero({ isLoggedIn }: { isLoggedIn?: boolean }) {
+function HeroSection({ isLoggedIn }: { isLoggedIn?: boolean }) {
   return (
-    <section className="relative flex flex-col items-center px-4 pt-12 text-center sm:px-6 sm:pt-16">
-      <div className="mx-auto flex w-full max-w-4xl flex-col items-center">
-        <p className="font-mono text-xs font-medium uppercase tracking-wider text-primary">
-          Your AI-Powered Research Partner
-        </p>
-
-        <h1 className="font-heading mt-4 text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold tracking-tight text-foreground text-balance">
-          <CanvasText
-          text="Understand Anything"
-          backgroundClassName="bg-blue-600 dark:bg-blue-700"
-          colors={[
-            "rgba(0, 153, 255, 1)",
-            "rgba(0, 153, 255, 0.9)",
-            "rgba(0, 153, 255, 0.8)",
-            "rgba(0, 153, 255, 0.7)",
-            "rgba(0, 153, 255, 0.6)",
-            "rgba(0, 153, 255, 0.5)",
-            "rgba(0, 153, 255, 0.4)",
-            "rgba(0, 153, 255, 0.3)",
-            "rgba(0, 153, 255, 0.2)",
-            "rgba(0, 153, 255, 0.1)",
-          ]}
-          lineGap={4}
-          animationDuration={20}
-        />
+    <section className="px-4 pt-8 pb-16 sm:px-6 sm:pt-12 sm:pb-24">
+      <HeroStickerArc>
+        <h1 className="flux-hero-enter font-display text-display-3-semibold tracking-[-0.03em] text-balance text-text-primary sm:text-display-2-semibold lg:text-display-1-semibold">
+          Everything you read, finally connected.
         </h1>
 
-        <p className="font-inter font-normal mt-4 sm:mt-5 max-w-2xl text-sm sm:text-xl leading-relaxed text-muted-foreground text-balance">
-          Your research and thinking partner, grounded in the information you
-          trust.
+        <p
+          className="flux-hero-enter mt-4 max-w-lg text-headline-regular leading-relaxed text-balance text-text-secondary"
+          style={{ animationDelay: "90ms" }}
+        >
+          Keep your files, videos, and links together. Get cited answers and
+          study tools in seconds.
         </p>
 
-        <div className="mt-8 flex items-center justify-center">
-          <HeroCta initialIsLoggedIn={isLoggedIn} />
+        <div
+          className="flux-hero-enter mt-7 flex flex-wrap items-center justify-center gap-3"
+          style={{ animationDelay: "180ms" }}
+        >
+          <LandingPrimaryCta initialIsLoggedIn={isLoggedIn} />
+          <a
+            href="#how-it-works"
+            className="inline-flex h-11 items-center justify-center rounded-full px-4 text-body-medium text-text-secondary transition-colors hover:bg-background-secondary-default hover:text-text-primary focus-visible:ring-2 focus-visible:ring-border-focus-ring focus-visible:outline-none"
+          >
+            See how it works
+          </a>
         </div>
+      </HeroStickerArc>
+
+      <div
+        className="flux-hero-enter mt-12 sm:mt-14 lg:mt-16"
+        style={{ animationDelay: "260ms" }}
+      >
+        <WorkspaceShowcase />
       </div>
-      <WorkspaceDemo />
     </section>
   );
 }
 
-function UseCases() {
+function VerificationSection() {
   return (
-    <section id="use-cases" className="scroll-mt-16 py-16 sm:py-24 border-t border-border/40">
-      <div className="mx-auto w-full max-w-5xl px-4 sm:px-6">
-        <div className="max-w-xl">
-          <p className="font-mono text-xs font-medium uppercase tracking-wider text-primary">
-            Workflows
-          </p>
-          <h2 className="font-heading mt-2 text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-foreground">
-            How you can use Flux
+    <section
+      id="how-it-works"
+      className="scroll-mt-24 border-t border-separator-border px-4 py-16 sm:px-6 sm:py-24"
+    >
+      <ScrollReveal className="mx-auto max-w-5xl">
+        <div className="mx-auto max-w-2xl text-center">
+          <h2 className="font-display text-display-4-semibold tracking-[-0.025em] text-balance text-text-primary sm:text-display-3-semibold">
+            Every answer points back to your files.
           </h2>
+          <p className="mt-3 text-body-regular text-balance text-text-secondary">
+            Click any file to see how Flux pulls the exact quote and links
+            straight to it.
+          </p>
         </div>
 
-        <div className="mt-8 sm:mt-12 grid gap-8 sm:gap-10 sm:grid-cols-3">
-          {USE_CASES.map((item) => (
-            <div
-              key={item.title}
-              className="flex flex-col justify-between"
-            >
-              <div>
-                <HugeiconsIcon
-                  icon={item.icon}
-                  strokeWidth={1.5}
-                  className="size-8 text-foreground"
-                />
-                <h3 className="font-heading mt-5 text-xl font-semibold tracking-tight text-foreground">
-                  {item.title}
-                </h3>
-                <p className="font-inter font-normal mt-3 text-sm leading-relaxed text-muted-foreground">
-                  {item.body}
-                </p>
-              </div>
+        <div className="mt-10">
+          <ResearchPipelineGraphic />
+        </div>
+      </ScrollReveal>
+    </section>
+  );
+}
 
-              <div className="mt-6 pt-2">
-                <p className="font-heading text-xs font-semibold text-primary">
-                  {item.outcome}
-                </p>
+function ArtifactsSection() {
+  return (
+    <section
+      id="study-tools"
+      className="scroll-mt-24 border-t border-separator-border px-4 py-16 sm:px-6 sm:py-24"
+    >
+      <ScrollReveal className="mx-auto max-w-6xl">
+        <div className="max-w-2xl">
+          <h2 className="font-display text-display-4-semibold tracking-[-0.025em] text-balance text-text-primary sm:text-display-3-semibold">
+            Six ways to remember what you read.
+          </h2>
+          <p className="mt-3 text-body-regular leading-relaxed text-text-secondary">
+            Pick the files you want to study and let Flux build clean notes,
+            practice questions, or visual maps right beside your chat.
+          </p>
+        </div>
+
+        <div className="mt-10">
+          <ArtifactsShowcase />
+        </div>
+      </ScrollReveal>
+    </section>
+  );
+}
+
+function FormatsAndErgonomicsSection() {
+  return (
+    <section
+      id="formats"
+      className="scroll-mt-24 border-t border-separator-border px-4 py-16 sm:px-6 sm:py-24"
+    >
+      <ScrollReveal className="mx-auto grid max-w-6xl gap-14 lg:grid-cols-12 lg:gap-12">
+        <div className="lg:col-span-7">
+          <h2 className="font-display text-title-1-semibold tracking-[-0.02em] text-text-primary sm:text-display-4-semibold">
+            Everything you read, in one place
+          </h2>
+          <p className="mt-3 max-w-prose text-body-regular text-text-secondary">
+            Open and read every file right next to your chat, without bouncing
+            between five different apps.
+          </p>
+
+          <ul className="mt-8 grid divide-y divide-separator-border border-y border-separator-border sm:grid-cols-2 sm:gap-x-8">
+            {FORMAT_SPECS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <li key={item.name} className="flex items-start gap-3 py-4">
+                  <Icon
+                    className={`mt-0.5 size-5 shrink-0 ${item.color}`}
+                    aria-hidden
+                  />
+                  <div className="min-w-0">
+                    <p className="text-body-medium text-text-primary">
+                      {item.name}
+                    </p>
+                    <p className="mt-0.5 text-body-2-regular leading-relaxed text-text-secondary">
+                      {item.detail}
+                    </p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+
+        <div className="lg:col-span-5">
+          <h2 className="font-display text-title-1-semibold tracking-[-0.02em] text-text-primary sm:text-display-4-semibold">
+            Made for real focus
+          </h2>
+          <p className="mt-3 text-body-regular text-text-secondary">
+            Simple tools that stay out of your way until you need them.
+          </p>
+
+          <dl className="mt-8 divide-y divide-separator-border border-y border-separator-border">
+            <div className="flex items-start gap-3.5 py-5">
+              <BrainIcon
+                className="mt-0.5 size-5 shrink-0 text-foreground-icon-secondary"
+                aria-hidden
+              />
+              <div>
+                <dt className="text-body-medium text-text-primary">
+                  Remembers what matters to you
+                </dt>
+                <dd className="mt-1 text-body-2-regular leading-relaxed text-text-secondary">
+                  View, edit, or delete what Flux remembers about your
+                  preferences anytime. It steps aside whenever you focus on
+                  specific files.
+                </dd>
               </div>
             </div>
-          ))}
+
+            <div className="flex items-start gap-3.5 py-5">
+              <Layers01Icon
+                className="mt-0.5 size-5 shrink-0 text-foreground-icon-secondary"
+                aria-hidden
+              />
+              <div>
+                <dt className="text-body-medium text-text-primary">
+                  Ask across everything at once
+                </dt>
+                <dd className="mt-1 text-body-2-regular leading-relaxed text-text-secondary">
+                  Compare a PDF, a YouTube talk, and a spreadsheet in one
+                  question, or focus on a single file when you want a tighter
+                  answer.
+                </dd>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3.5 py-5">
+              <Bookmark02Icon
+                className="mt-0.5 size-5 shrink-0 text-foreground-icon-secondary"
+                aria-hidden
+              />
+              <div>
+                <dt className="text-body-medium text-text-primary">
+                  Turn great replies into notes
+                </dt>
+                <dd className="mt-1 text-body-2-regular leading-relaxed text-text-secondary">
+                  Save any helpful answer back into your workspace as a note,
+                  with all its source links neatly attached.
+                </dd>
+              </div>
+            </div>
+          </dl>
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }
 
-function FinalCta({ isLoggedIn }: { isLoggedIn?: boolean }) {
+function LandingPageShell({ isLoggedIn }: { isLoggedIn?: boolean }) {
   return (
-    <section className="py-20 sm:py-28 border-t border-border/40">
-      <div className="mx-auto max-w-3xl px-4 sm:px-6 text-center">
-        <h2 className="font-heading text-2xl sm:text-4xl font-semibold tracking-tight text-foreground">
-          Ready to understand anything?
-        </h2>
-        <p className="font-inter font-normal mt-3 text-xs sm:text-base text-muted-foreground leading-relaxed">
-          Create your first workspace and start learning faster and deeper.
-        </p>
-        <div className="mt-7 flex justify-center">
-          <FinalCtaButton initialIsLoggedIn={isLoggedIn} />
-        </div>
-      </div>
-    </section>
+    <div className="flux-landing flex min-h-dvh flex-col bg-background-full text-text-primary">
+      <LandingTopbar isLoggedIn={isLoggedIn} />
+      <main className="flex-1">
+        <HeroSection isLoggedIn={isLoggedIn} />
+        <VerificationSection />
+        <ArtifactsSection />
+        <FormatsAndErgonomicsSection />
+        <ScrollReveal>
+          <ClosingBand isLoggedIn={isLoggedIn} />
+        </ScrollReveal>
+      </main>
+      <LandingFooter />
+    </div>
   );
 }
 
@@ -154,36 +299,12 @@ async function LandingContent() {
   const session = await auth.api.getSession({
     headers: await headers(),
   });
-  const isLoggedIn = !!session?.user;
-
-  return (
-    <div className="min-h-dvh flex flex-col bg-background selection:bg-primary/20 selection:text-primary">
-      <LandingTopbar isLoggedIn={isLoggedIn} />
-      <main className="flex-1">
-        <Hero isLoggedIn={isLoggedIn} />
-        <UseCases />
-        <FinalCta isLoggedIn={isLoggedIn} />
-      </main>
-      <LandingFooter />
-    </div>
-  );
+  return <LandingPageShell isLoggedIn={!!session?.user} />;
 }
 
 export default function Home() {
   return (
-    <Suspense
-      fallback={
-        <div className="min-h-dvh flex flex-col bg-background selection:bg-primary/20 selection:text-primary">
-          <LandingTopbar />
-          <main className="flex-1">
-            <Hero />
-            <UseCases />
-            <FinalCta />
-          </main>
-          <LandingFooter />
-        </div>
-      }
-    >
+    <Suspense fallback={<LandingPageShell />}>
       <LandingContent />
     </Suspense>
   );

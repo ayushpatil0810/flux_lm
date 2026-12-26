@@ -69,10 +69,7 @@ export function WorkspaceView({ workspaceId }: WorkspaceViewProps) {
               onCollapse={() => setLeftOpen(false)}
             />
           ) : (
-            <FluxSourcesRail
-              workspaceId={workspaceId}
-              onExpand={() => setLeftOpen(true)}
-            />
+            <FluxSourcesRail onExpand={() => setLeftOpen(true)} />
           )}
         </WorkspacePanel>
 

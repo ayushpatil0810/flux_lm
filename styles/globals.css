@@ -96,12 +96,29 @@ html {
   color-scheme: light;
   background-color: var(--color-background-full);
 }
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
 html.dark {
   color-scheme: dark;
 }
 body {
   background-color: var(--color-background-full);
   color: var(--color-text-primary);
+}
+html:has(.flux-landing),
+body:has(.flux-landing) {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+html:has(.flux-landing)::-webkit-scrollbar,
+body:has(.flux-landing)::-webkit-scrollbar {
+  display: none;
+}
+::selection {
+  background-color: color-mix(in srgb, var(--color-accent-600) 22%, transparent);
 }
 
 .flux-dashboard {
@@ -1131,5 +1148,210 @@ input[type="search"]::-webkit-search-cancel-button {
   .landing-showcase-card:has(:focus-visible)::after {
     border-color: var(--color-border-button-hover);
     box-shadow: inset 0 0 0 2px var(--color-border-button-hover);
+  }
+}
+
+/* Landing page motion (GPU-composited, reduced-motion safe). */
+@keyframes flux-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes flux-arc-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.55) translateY(14px);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.06) translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes flux-arc-line {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flux-hero-enter {
+    animation: flux-fade-up 550ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .flux-arc-pop {
+    animation: flux-arc-pop 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .flux-arc-line {
+    animation: flux-arc-line 650ms ease-out both;
+  }
+
+  .flux-reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 560ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .flux-reveal[data-revealed="true"] {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Solid matte editorial stationery themes for flashcards, quizzes & mind maps. */
+:root {
+  --flux-branch-0: #2667ff;
+  --flux-branch-1: #9a5b08;
+  --flux-branch-2: #146c43;
+  --flux-branch-3: #b8332a;
+  --flux-branch-4: #5b3cc4;
+  --flux-branch-5: #0f6875;
+  --fc-correct-bg: #e1f5ea;
+  --fc-correct-border: #238654;
+  --fc-wrong-bg: #fde8e6;
+  --fc-wrong-border: #c93b32;
+}
+
+.dark {
+  --flux-branch-0: #6b9cff;
+  --flux-branch-1: #e5b254;
+  --flux-branch-2: #5ec996;
+  --flux-branch-3: #eb8278;
+  --flux-branch-4: #aa96f0;
+  --flux-branch-5: #5ec2d0;
+  --fc-correct-bg: #162b21;
+  --fc-correct-border: #3a9467;
+  --fc-wrong-bg: #2e1918;
+  --fc-wrong-border: #c95249;
+}
+
+.flux-fc-theme-0 {
+  --fc-bg: #dce8ff;
+  --fc-bg-back: #ffffff;
+  --fc-border: #b6ceff;
+  --fc-accent: #2667ff;
+  --fc-accent-soft: #c5daff;
+  --fc-accent-alt: #5b8eff;
+}
+.flux-fc-theme-1 {
+  --fc-bg: #faecc8;
+  --fc-bg-back: #ffffff;
+  --fc-border: #ebd193;
+  --fc-accent: #9a5b08;
+  --fc-accent-soft: #f2dda4;
+  --fc-accent-alt: #d69324;
+}
+.flux-fc-theme-2 {
+  --fc-bg: #d9f0e4;
+  --fc-bg-back: #ffffff;
+  --fc-border: #b2dec8;
+  --fc-accent: #146c43;
+  --fc-accent-soft: #bfe5d1;
+  --fc-accent-alt: #2e9a67;
+}
+.flux-fc-theme-3 {
+  --fc-bg: #fbe0dc;
+  --fc-bg-back: #ffffff;
+  --fc-border: #f2bdb6;
+  --fc-accent: #b8332a;
+  --fc-accent-soft: #f6c9c2;
+  --fc-accent-alt: #de6358;
+}
+.flux-fc-theme-4 {
+  --fc-bg: #e8e1f8;
+  --fc-bg-back: #ffffff;
+  --fc-border: #cdc0ee;
+  --fc-accent: #5b3cc4;
+  --fc-accent-soft: #d7ccf2;
+  --fc-accent-alt: #8468db;
+}
+.flux-fc-theme-5 {
+  --fc-bg: #d6edf0;
+  --fc-bg-back: #ffffff;
+  --fc-border: #add8de;
+  --fc-accent: #0f6875;
+  --fc-accent-soft: #bce2e8;
+  --fc-accent-alt: #2d95a4;
+}
+
+.dark .flux-fc-theme-0 {
+  --fc-bg: #17233d;
+  --fc-bg-back: #1b1b1e;
+  --fc-border: #273a61;
+  --fc-accent: #6b9cff;
+  --fc-accent-soft: #223459;
+  --fc-accent-alt: #3b6fd9;
+}
+.dark .flux-fc-theme-1 {
+  --fc-bg: #2e2416;
+  --fc-bg-back: #1b1b1e;
+  --fc-border: #4a3a22;
+  --fc-accent: #e5b254;
+  --fc-accent-soft: #40321d;
+  --fc-accent-alt: #b88428;
+}
+.dark .flux-fc-theme-2 {
+  --fc-bg: #152b22;
+  --fc-bg-back: #1b1b1e;
+  --fc-border: #234537;
+  --fc-accent: #5ec996;
+  --fc-accent-soft: #1e3d30;
+  --fc-accent-alt: #2e8f63;
+}
+.dark .flux-fc-theme-3 {
+  --fc-bg: #311c1b;
+  --fc-bg-back: #1b1b1e;
+  --fc-border: #4f2d2b;
+  --fc-accent: #eb8278;
+  --fc-accent-soft: #442624;
+  --fc-accent-alt: #c2554b;
+}
+.dark .flux-fc-theme-4 {
+  --fc-bg: #231d36;
+  --fc-bg-back: #1b1b1e;
+  --fc-border: #3a3059;
+  --fc-accent: #aa96f0;
+  --fc-accent-soft: #31294d;
+  --fc-accent-alt: #7760c7;
+}
+.dark .flux-fc-theme-5 {
+  --fc-bg: #142a2e;
+  --fc-bg-back: #1b1b1e;
+  --fc-border: #22444a;
+  --fc-accent: #5ec2d0;
+  --fc-accent-soft: #1d3c42;
+  --fc-accent-alt: #2e8c99;
+}
+
+@keyframes flux-fc-slide {
+  from {
+    opacity: 0.7;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flux-fc-enter {
+    animation: flux-fc-slide 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 }

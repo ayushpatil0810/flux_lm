@@ -19,9 +19,21 @@ import {
  */
 export async function getUserWorkspaces(userId: string) {
   return await db
-    .select()
+    .select({
+      id: workspace.id,
+      userId: workspace.userId,
+      title: workspace.title,
+      description: workspace.description,
+      icon: workspace.icon,
+      defaultModel: workspace.defaultModel,
+      createdAt: workspace.createdAt,
+      updatedAt: workspace.updatedAt,
+      sourceCount: sql<number>`(select count(*)::int from ${source} where ${source.workspaceId} = ${workspace.id})`,
+      artifactCount: sql<number>`(select count(*)::int from ${learningArtifact} where ${learningArtifact.workspaceId} = ${workspace.id})`,
+    })
     .from(workspace)
-    .where(eq(workspace.userId, userId));
+    .where(eq(workspace.userId, userId))
+    .orderBy(desc(workspace.updatedAt));
 }
 
 /**

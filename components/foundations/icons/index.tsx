@@ -33,7 +33,6 @@ import {
   Layers01Icon as layers01,
   Link04Icon as link04,
   Logout01Icon as logout01,
-  MailValidation01Icon as mailValidation01,
   MaximizeScreenIcon as maximizeScreen,
   MinimizeScreenIcon as minimizeScreen,
   Moon02Icon as moon02,
@@ -115,7 +114,6 @@ export const InformationCircleIcon = /* @__PURE__ */ createIcon(informationCircl
 export const Layers01Icon = /* @__PURE__ */ createIcon(layers01);
 export const Link04Icon = /* @__PURE__ */ createIcon(link04);
 export const Logout01Icon = /* @__PURE__ */ createIcon(logout01);
-export const MailValidation01Icon = /* @__PURE__ */ createIcon(mailValidation01);
 export const MaximizeScreenIcon = /* @__PURE__ */ createIcon(maximizeScreen);
 export const MinimizeScreenIcon = /* @__PURE__ */ createIcon(minimizeScreen);
 export const Moon02Icon = /* @__PURE__ */ createIcon(moon02);

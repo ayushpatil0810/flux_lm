@@ -53,6 +53,9 @@
                "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
                "Noto Color Emoji";
 
+  --font-display: var(--font-schibsted), var(--font-inter), ui-sans-serif,
+                  system-ui, sans-serif;
+
   /* Monospace ramp for code blocks. Loaded via next/font in app/layout.tsx
    * (--font-mono-source → JetBrains Mono). Figma's spec uses IBM Plex Mono;
    * JetBrains Mono is the closest already-bundled face. */
@@ -486,39 +489,52 @@
   --color-map-bar:                var(--color-accent-200);
   --color-map-bar-hover:          var(--color-accent-300);
   --color-map-bar-now:            var(--color-accent-500);
+  --color-closing-band-background: var(--color-accent-600);
+  --color-closing-band-border: var(--color-button-primary-ring);
+  --color-closing-band-heading: var(--color-text-white);
+  --color-closing-band-body: rgb(255 255 255 / 0.88);
+  --color-closing-band-pattern: rgb(255 255 255 / 0.14);
+  --shadow-closing-band: var(--shadow-button-primary);
+  --color-closing-cta-background: var(--color-text-white);
+  --color-closing-cta-hover: rgb(255 255 255 / 0.94);
+  --color-closing-cta-text: var(--color-accent-700);
+  --color-closing-cta-ring: transparent;
+  --shadow-closing-cta: var(--shadow-sm);
+  --shadow-closing-cta-hover: var(--shadow-sm);
+  --gradient-closing-cta-sheen: none;
 }
 
 .dark {
   /* Foreground */
-  --color-foreground-full:            var(--color-neutral-700);
-  --color-foreground-icon-primary:    var(--color-neutral-50);
+  --color-foreground-full:            #3f3f46;
+  --color-foreground-icon-primary:    #f5f5f7;
   --color-foreground-icon-hover:      var(--color-white);
   --color-foreground-icon-error:      var(--color-red-400);
-  --color-foreground-icon-secondary:  var(--color-neutral-400);
-  --color-foreground-icon-tertiary:   var(--color-neutral-500);
-  --color-foreground-icon-quaternary: var(--color-neutral-700);
-  --color-foreground-icon-disabled:   var(--color-neutral-800);
-  --color-foreground-disabled:        var(--color-neutral-700);
+  --color-foreground-icon-secondary:  #a1a1aa;
+  --color-foreground-icon-tertiary:   #71717a;
+  --color-foreground-icon-quaternary: #3f3f46;
+  --color-foreground-icon-disabled:   #2e2e33;
+  --color-foreground-disabled:        #3f3f46;
   --color-foreground-disabled-danger: var(--color-red-400);
-  --color-input-disabled-foreground:  var(--color-neutral-600);
-  --color-icon-button-disabled-foreground: var(--color-neutral-500);
-  --color-button-primary-disabled-foreground: var(--color-neutral-500);
+  --color-input-disabled-foreground:  #52525b;
+  --color-icon-button-disabled-foreground: #63636b;
+  --color-button-primary-disabled-foreground: #63636b;
 
   /* Text */
-  --color-text-primary:     var(--color-neutral-50);
-  --color-text-secondary:   var(--color-neutral-400);
-  --color-text-tertiary:    color-mix(in srgb, var(--color-neutral-400) 60%, var(--color-neutral-500));
-  --color-text-placeholder: var(--color-neutral-500);
+  --color-text-primary:     #f5f5f7;
+  --color-text-secondary:   #a1a1aa;
+  --color-text-tertiary:    #71717a;
+  --color-text-placeholder: #63636b;
   --color-text-accent:        var(--color-accent-400);
   --color-text-accent-active: var(--color-accent-300);
-  --color-text-disabled: var(--color-neutral-800);
+  --color-text-disabled: #3f3f46;
   --color-text-error-primary: var(--color-red-400);
   --color-text-destructive: color-mix(in srgb, var(--color-red-500) 80%, var(--color-neutral-500));
-  --color-input-disabled-text: color-mix(in srgb, var(--color-neutral-500) 40%, transparent);
+  --color-input-disabled-text: rgb(113 113 122 / 0.45);
 
-  /* Background */
-  --color-background-full:              var(--color-neutral-925);
-  --color-ticket-detail-surface: var(--color-neutral-925);
+  /* Background — true neutral carbon/graphite elevation ladder */
+  --color-background-full:              #0b0b0c;
+  --color-ticket-detail-surface: #0b0b0c;
   --color-ticket-detail-low-background: color-mix(in srgb, var(--color-indigo-950) 60%, transparent);
   --color-ticket-detail-low-hover: color-mix(in srgb, var(--color-indigo-950) 80%, transparent);
   --color-ticket-detail-medium-hover: color-mix(in srgb, var(--color-yellow-950) 80%, transparent);
@@ -527,76 +543,94 @@
   --color-ticket-detail-low-text: var(--color-indigo-300);
   --color-ticket-detail-resource-background: color-mix(in srgb, var(--color-blue-950) 60%, transparent);
   --color-ticket-detail-resource-text: var(--color-blue-300);
-  --color-project-board-empty-panel: color-mix(in srgb, var(--color-neutral-800) 60%, transparent);
-  --color-project-board-empty-front: color-mix(in srgb, var(--color-neutral-800) 75%, var(--color-neutral-700));
-  --color-project-board-empty-middle: var(--color-neutral-700);
-  --color-project-board-empty-back: color-mix(in srgb, var(--color-neutral-600) 35%, var(--color-neutral-700));
-  --color-project-board-empty-detail: var(--color-neutral-500);
-  --color-background-primary-default:   var(--color-neutral-800);
-  --color-background-inner-default:     color-mix(in srgb, var(--color-neutral-800) 60%, transparent);
-  --color-background-primary-hover:     color-mix(in srgb, var(--color-neutral-700) 60%, transparent);
-  --color-background-primary-active:    var(--color-neutral-800);
-  --color-background-primary-disabled:  var(--color-neutral-800);
-  --color-input-disabled-background:    color-mix(in srgb, var(--color-neutral-800) 30%, transparent);
+  --color-project-board-empty-panel: rgb(27 27 30 / 0.65);
+  --color-project-board-empty-front: #252529;
+  --color-project-board-empty-middle: #2f2f34;
+  --color-project-board-empty-back: #1f1f23;
+  --color-project-board-empty-detail: #71717a;
+  --color-background-primary-default:   #1b1b1e;
+  --color-background-inner-default:     rgb(27 27 30 / 0.65);
+  --color-background-primary-hover:     #232327;
+  --color-background-primary-active:    #1f1f23;
+  --color-background-primary-disabled:  #161618;
+  --color-input-disabled-background:    rgb(27 27 30 / 0.45);
   --color-switch-off-chip-start:        var(--color-background-tertiary-default);
   --color-switch-off-chip-end:          var(--color-background-tertiary-default);
-  --color-background-secondary-default: var(--color-neutral-900);
-  --color-background-secondary-hover:   var(--color-neutral-800);
-  --color-background-tertiary-default:  var(--color-neutral-800);
-  --color-background-tertiary-hover:    var(--color-neutral-700);
+  --color-background-secondary-default: #131315;
+  --color-background-secondary-hover:   #19191c;
+  --color-background-tertiary-default:  #252529;
+  --color-background-tertiary-hover:    #2f2f34;
   --color-background-tertiary-error:    color-mix(in srgb, var(--color-red-950) 60%, transparent);
-  --color-background-quaternary-default: var(--color-neutral-700);
-  --color-background-quaternary-hover:   var(--color-neutral-600);
-  --color-background-recent-hire-role:  color-mix(in srgb, var(--color-neutral-900) 60%, transparent);
+  --color-background-quaternary-default: #323237;
+  --color-background-quaternary-hover:   #3d3d43;
+  --color-background-recent-hire-role:  rgb(19 19 21 / 0.65);
   --color-avatar-neutral-background:    var(--color-background-primary-default);
-  --color-file-upload-icon-background:  var(--color-neutral-600);
-  --color-file-upload-icon-foreground:  var(--color-neutral-400);
-  --color-file-upload-icon-foreground-hover: var(--color-neutral-300);
-  --color-stat-card-icon-background:    var(--color-neutral-800);
-  --color-segmented-control-background:          var(--color-neutral-925);
-  --color-segmented-control-selected-background: var(--color-neutral-800);
-  --color-theme-toggle-sidebar-background:       var(--color-neutral-800);
-  --color-theme-toggle-sidebar-selected-background: var(--color-neutral-700);
-  --color-ai-chat-composer-add-background:       var(--color-neutral-700);
-  --color-ai-chat-composer-add-hover-background: var(--color-neutral-600);
-  --color-composer-panel-tab-background:         color-mix(in srgb, var(--color-neutral-700) 50%, transparent);
-  --color-composer-panel-add-background:         var(--color-neutral-700);
-  --color-composer-panel-add-hover-background:   var(--color-neutral-600);
-  --color-composer-panel-tile-border:            color-mix(in srgb, var(--color-white) 14%, transparent);
-  --color-composer-panel-rail-background:        color-mix(in srgb, var(--color-neutral-900) 50%, transparent);
-  --color-questionnaire-key-background:          var(--color-neutral-700);
-  --color-questionnaire-key-hover-background:    var(--color-neutral-600);
+  --color-file-upload-icon-background:  #2a2a2f;
+  --color-file-upload-icon-foreground:  #a1a1aa;
+  --color-file-upload-icon-foreground-hover: #e4e4e7;
+  --color-stat-card-icon-background:    #232327;
+  --color-segmented-control-background:          #0d0d0f;
+  --color-segmented-control-selected-background: #1f1f23;
+  --color-theme-toggle-sidebar-background:       #1b1b1e;
+  --color-theme-toggle-sidebar-selected-background: #28282d;
+  --color-ai-chat-composer-add-background:       #252529;
+  --color-ai-chat-composer-add-hover-background: #2f2f34;
+  --color-composer-panel-tab-background:         rgb(255 255 255 / 0.06);
+  --color-composer-panel-add-background:         #252529;
+  --color-composer-panel-add-hover-background:   #2f2f34;
+  --color-composer-panel-tile-border:            rgb(255 255 255 / 0.12);
+  --color-composer-panel-rail-background:        rgb(19 19 21 / 0.65);
+  --color-questionnaire-key-background:          #252529;
+  --color-questionnaire-key-hover-background:    #2f2f34;
   --color-agent-progress-ring:                     color-mix(in srgb, var(--color-white) 50%, transparent);
-  --color-button-ghost-background:                var(--color-accent-900);
-  --color-button-ghost-hover:                     var(--color-accent-800);
-  --color-button-ghost-active:                    var(--color-accent-700);
-  --color-button-ghost-disabled:                  var(--color-neutral-800);
+  --color-button-ghost-background:                color-mix(in srgb, var(--color-accent-600) 18%, transparent);
+  --color-button-ghost-hover:                     color-mix(in srgb, var(--color-accent-600) 28%, transparent);
+  --color-button-ghost-active:                    color-mix(in srgb, var(--color-accent-600) 36%, transparent);
+  --color-button-ghost-disabled:                  #1b1b1e;
   --color-button-ghost-foreground:                var(--color-accent-300);
-  --color-button-ghost-disabled-foreground:       var(--color-neutral-600);
-  --color-dropdown-item-hover-background:        color-mix(in srgb, var(--color-neutral-700) 60%, transparent);
-  --color-kbd-background:                        var(--color-neutral-700);
-  --color-kbd-subtle-background:                 var(--color-neutral-700);
-  --color-kbd-foreground:                        var(--color-neutral-400);
+  --color-button-ghost-disabled-foreground:       #52525b;
+  --color-dropdown-item-hover-background:        rgb(255 255 255 / 0.07);
+  --color-kbd-background:                        #232327;
+  --color-kbd-subtle-background:                 #1f1f23;
+  --color-kbd-foreground:                        #a1a1aa;
   --color-docs-file-chip-background:             color-mix(in srgb, var(--color-purple-950) 50%, transparent);
   --color-docs-file-chip-border:                 var(--color-purple-800);
   --color-docs-file-chip-foreground:             var(--color-purple-400);
   --color-docs-code-background:                  var(--color-background-full);
-  --color-docs-install-rail:                     color-mix(in srgb, var(--color-neutral-800) 60%, transparent);
+  --color-docs-install-rail:                     rgb(27 27 30 / 0.65);
 
-  /* Dark surfaces absorb low-alpha shadows more readily than white ones.
-   * Preserve the light-mode geometry and raise only the black alpha: tighter
-   * contact shadows stay crisp, while higher elevations receive a restrained
-   * ambient layer without introducing a grey glow. */
-  --shadow-2xs: 0 1px rgb(0 0 0 / 0.16);
-  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.18);
-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.12), 0 1px 3px 0 rgb(0 0 0 / 0.16);
-  --shadow-md: 0 2px 4px -1px rgb(0 0 0 / 0.12), 0 4px 6px -1px rgb(0 0 0 / 0.18);
-  --shadow-lg: 0 4px 6px -2px rgb(0 0 0 / 0.10), 0 10px 15px -3px rgb(0 0 0 / 0.18);
-  --shadow-xl: 0 10px 10px -5px rgb(0 0 0 / 0.08), 0 20px 25px -5px rgb(0 0 0 / 0.20);
-  --shadow-card: 0 1px 1px 0 rgb(0 0 0 / 0.14);
+  /* Dark elevation shadows with subtle top-edge specular highlights so
+   * floating pills, cards, and popovers separate crisply from obsidian. */
+  --shadow-2xs:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.04),
+    0 1px 2px 0 rgb(0 0 0 / 0.35);
+  --shadow-xs:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.05),
+    0 1px 3px 0 rgb(0 0 0 / 0.42);
+  --shadow-sm:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.06),
+    0 2px 6px -1px rgb(0 0 0 / 0.45),
+    0 1px 2px 0 rgb(0 0 0 / 0.35);
+  --shadow-md:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.07),
+    0 6px 16px -4px rgb(0 0 0 / 0.55),
+    0 2px 4px -1px rgb(0 0 0 / 0.40);
+  --shadow-lg:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.07),
+    0 12px 28px -6px rgb(0 0 0 / 0.62),
+    0 4px 8px -2px rgb(0 0 0 / 0.42);
+  --shadow-xl:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.08),
+    0 20px 40px -10px rgb(0 0 0 / 0.68),
+    0 8px 16px -4px rgb(0 0 0 / 0.45);
+  --shadow-card:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.06),
+    0 2px 8px -2px rgb(0 0 0 / 0.45),
+    0 1px 2px 0 rgb(0 0 0 / 0.35);
   --shadow-dropdown:
-    0 1px 1px 0 rgb(0 0 0 / 0.14),
-    0 4px 4px 0 rgb(0 0 0 / 0.10);
+    inset 0 1px 0 0 rgb(255 255 255 / 0.08),
+    0 10px 24px -4px rgb(0 0 0 / 0.60),
+    0 2px 6px 0 rgb(0 0 0 / 0.40);
   --shadow-sidebar:
     0 1px 0 0 rgb(0 0 0 / 0.10),
     0 1px 12px 0 rgb(0 0 0 / 0.16),
@@ -609,11 +643,11 @@
     0 1px 0 0 rgb(0 0 0 / 0.08);
 
   /* Badges */
-  --color-badge-neutral-background: var(--color-neutral-800);
-  --color-team-menu-count-background: var(--color-neutral-700);
-  --color-team-menu-count-foreground: var(--color-neutral-400);
-  --color-badge-new-background: var(--color-accent-950);
-  --color-badge-new-text:       var(--color-accent-400);
+  --color-badge-neutral-background: #252529;
+  --color-team-menu-count-background: #252529;
+  --color-team-menu-count-foreground: #a1a1aa;
+  --color-badge-new-background: color-mix(in srgb, var(--color-accent-600) 18%, transparent);
+  --color-badge-new-text:       var(--color-accent-300);
   --color-tab-count-selected-background: color-mix(in srgb, var(--color-accent-800) 60%, transparent);
 
   /* Dark status discs use /800 surfaces with /300 foregrounds so the icon
@@ -624,13 +658,13 @@
   --color-notification-success-foreground:     var(--color-lime-300);
   --color-notification-error-background:       color-mix(in srgb, var(--color-rose-800) 50%, transparent);
   --color-notification-error-foreground:       var(--color-rose-300);
-  --color-notification-center-background:      var(--color-neutral-900);
+  --color-notification-center-background:      #131315;
 
-  /* Borders and separators */
-  --color-border-button-default:   var(--color-neutral-700);
-  --color-border-button-hover:     var(--color-neutral-500);
-  --color-border-button-active:    var(--color-neutral-600);
-  --color-border-button-white:     var(--color-zinc-800);
+  /* Borders and separators — translucent white hairlines */
+  --color-border-button-default:   rgb(255 255 255 / 0.10);
+  --color-border-button-hover:     rgb(255 255 255 / 0.22);
+  --color-border-button-active:    rgb(255 255 255 / 0.16);
+  --color-border-button-white:     rgb(255 255 255 / 0.10);
   --color-border-error-default:    var(--color-red-400);
   --color-border-focus-ring:       var(--color-accent-500);
   --color-border-accent-subtle:    color-mix(in srgb, var(--color-accent-500) 45%, transparent);
@@ -638,16 +672,16 @@
   /* State */
   --color-state-success-text: var(--color-lime-400);
   --color-state-success-base: var(--color-lime-700);
-  --color-border-checkbox-default: var(--color-neutral-700);
-  --color-border-checkbox-hover:   var(--color-neutral-500);
-  --color-border-checkbox-active:  var(--color-neutral-500);
-  --color-border-component-detail-container: var(--color-neutral-800);
-  --color-border-ai-profile-card:             var(--color-neutral-800);
-  --color-border-table:            var(--color-neutral-800);
-  --color-border-button-group:     color-mix(in srgb, var(--color-neutral-600) 60%, transparent);
-  --color-border-sidebar-profile-hover: var(--color-neutral-600);
-  --color-separator-border:        var(--color-neutral-800);
-  --color-separator-border-strong: color-mix(in srgb, var(--color-neutral-700) 60%, transparent);
+  --color-border-checkbox-default: rgb(255 255 255 / 0.18);
+  --color-border-checkbox-hover:   rgb(255 255 255 / 0.32);
+  --color-border-checkbox-active:  rgb(255 255 255 / 0.32);
+  --color-border-component-detail-container: rgb(255 255 255 / 0.08);
+  --color-border-ai-profile-card:             rgb(255 255 255 / 0.08);
+  --color-border-table:            rgb(255 255 255 / 0.08);
+  --color-border-button-group:     rgb(255 255 255 / 0.12);
+  --color-border-sidebar-profile-hover: rgb(255 255 255 / 0.16);
+  --color-separator-border:        rgb(255 255 255 / 0.07);
+  --color-separator-border-strong: rgb(255 255 255 / 0.13);
 
   /* Figma's dark table status pairs. */
   --color-status-lime-background:   color-mix(in srgb, var(--color-lime-950) 60%, transparent);
@@ -672,8 +706,8 @@
   --color-date-range-background:      var(--color-accent-950);
   --color-date-range-edge-background: var(--color-accent-800);
 
-  --color-pill-tab-blue-selected-background: color-mix(in srgb, var(--color-accent-950) 60%, transparent);
-  --color-pill-tab-blue-hover-background: var(--color-neutral-800);
+  --color-pill-tab-blue-selected-background: color-mix(in srgb, var(--color-accent-600) 18%, transparent);
+  --color-pill-tab-blue-hover-background: #232327;
 
   /* Calendar event families share the same dark-mode depth/contrast recipe. */
   --color-calendar-event-blue-background:    var(--color-blue-950);
@@ -695,8 +729,8 @@
   /* Disabled primary CTA: dark, low-emphasis fill with readable muted text. */
   --gradient-button-primary-disabled: linear-gradient(
     180deg,
-    var(--color-neutral-700) 0%,
-    var(--color-neutral-800) 100%
+    #252529 0%,
+    #1b1b1e 100%
   );
   --shadow-button-primary:
     inset 0 1px 0 0 rgb(255 255 255 / 0.3),
@@ -718,25 +752,25 @@
   );
 
   /* Neutral graph structure; categorical and status colors stay unchanged. */
-  --color-chart-track:   var(--color-neutral-800);
-  --color-chart-cursor:  var(--color-neutral-700);
-  --color-chart-neutral: var(--color-neutral-800);
+  --color-chart-track:   #232327;
+  --color-chart-cursor:  #2f2f34;
+  --color-chart-neutral: #252529;
   --color-chart-agents-bar:        var(--color-purple-500);
   --color-chart-agents-bar-active: var(--color-purple-600);
 
   /* Map widgets */
-  --color-map-glass-background:   color-mix(in srgb, var(--color-neutral-900) 80%, transparent);
+  --color-map-glass-background:   rgb(19 19 21 / 0.84);
   --color-map-glass-border:       color-mix(in srgb, var(--color-white) 10%, transparent);
-  --color-map-control-background: color-mix(in srgb, var(--color-neutral-900) 60%, transparent);
+  --color-map-control-background: rgb(19 19 21 / 0.68);
   --color-map-control-foreground: var(--color-neutral-50);
-  --color-map-pin-background:     color-mix(in srgb, var(--color-neutral-900) 60%, transparent);
+  --color-map-pin-background:     rgb(19 19 21 / 0.68);
   --color-map-pin-foreground:     var(--color-white);
   --color-map-pin-edge:           color-mix(in srgb, var(--color-white) 28%, transparent);
   --color-map-action-foreground:  var(--color-accent-300);
   /* The detail panel steps up from dark: the panel deepest, its wells a step
    * lighter, the cards inside them (primary surface) lighter again. */
-  --color-map-panel-background:   var(--color-neutral-925);
-  --color-map-panel-well:         color-mix(in srgb, var(--color-neutral-800) 45%, var(--color-neutral-900));
+  --color-map-panel-background:   #0b0b0c;
+  --color-map-panel-well:         #131315;
   --color-map-panel-border:       color-mix(in srgb, var(--color-white) 8%, transparent);
   --color-map-panel-border-hover: color-mix(in srgb, var(--color-white) 16%, transparent);
   --color-map-panel-rule:         color-mix(in srgb, var(--color-white) 5%, transparent);
@@ -754,6 +788,24 @@
   --color-map-bar:                var(--color-accent-800);
   --color-map-bar-hover:          var(--color-accent-700);
   --color-map-bar-now:            var(--color-accent-500);
+  --color-closing-band-background: #131315;
+  --color-closing-band-border: rgb(255 255 255 / 0.10);
+  --color-closing-band-heading: var(--color-text-primary);
+  --color-closing-band-body: var(--color-text-secondary);
+  --color-closing-band-pattern: rgb(255 255 255 / 0.05);
+  --shadow-closing-band: var(--shadow-lg);
+  --color-closing-cta-background: var(--color-accent-600);
+  --color-closing-cta-hover: var(--color-accent-600);
+  --color-closing-cta-text: var(--color-text-white);
+  --color-closing-cta-ring: var(--color-button-primary-ring);
+  --shadow-closing-cta: var(--shadow-button-primary);
+  --shadow-closing-cta-hover: var(--shadow-button-primary-hover);
+  --gradient-closing-cta-sheen: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.12),
+    transparent 45%,
+    color-mix(in srgb, var(--color-accent-950) 18%, transparent)
+  );
 }
 
 /* Non-default accents (data-accent set by the accent engine) can land on a
@@ -988,6 +1040,15 @@
   --color-map-bar:                var(--color-map-bar);
   --color-map-bar-hover:          var(--color-map-bar-hover);
   --color-map-bar-now:            var(--color-map-bar-now);
+  --color-closing-band-background:    var(--color-closing-band-background);
+  --color-closing-band-border:        var(--color-closing-band-border);
+  --color-closing-band-heading:       var(--color-closing-band-heading);
+  --color-closing-band-body:          var(--color-closing-band-body);
+  --color-closing-band-pattern:       var(--color-closing-band-pattern);
+  --color-closing-cta-background:     var(--color-closing-cta-background);
+  --color-closing-cta-hover:          var(--color-closing-cta-hover);
+  --color-closing-cta-text:           var(--color-closing-cta-text);
+  --color-closing-cta-ring:           var(--color-closing-cta-ring);
 }
 
 /* ---------------------------------------------------------------------------

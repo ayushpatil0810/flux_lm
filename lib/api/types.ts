@@ -40,6 +40,8 @@ export interface Workspace {
   defaultModel: string;
   createdAt: string;
   updatedAt: string;
+  sourceCount?: number;
+  artifactCount?: number;
 }
 
 export interface Source {
