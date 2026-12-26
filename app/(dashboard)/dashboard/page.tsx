@@ -24,5 +24,10 @@ export default async function DashboardPage() {
     updatedAt: ws.updatedAt.toISOString(),
   }));
 
-  return <DashboardClient initialWorkspaces={workspaces} />;
+  return (
+    <DashboardClient
+      initialWorkspaces={workspaces}
+      firstName={session.user.name.trim().split(/\s+/)[0]}
+    />
+  );
 }

@@ -104,6 +104,11 @@ body {
   color: var(--color-text-primary);
 }
 
+.flux-dashboard {
+  --dashboard-background: color-mix(in srgb, var(--color-background-full) 70%, var(--color-background-secondary-hover));
+  background-color: var(--dashboard-background);
+}
+
 /* React Aria portals workspace dialogs outside the panel tree. */
 .flux-workspace,
 body:has(.flux-workspace) :is([role="dialog"], [role="alertdialog"]) {

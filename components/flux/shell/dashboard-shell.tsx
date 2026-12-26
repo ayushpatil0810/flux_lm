@@ -1,11 +1,9 @@
 "use client";
 
 import * as React from "react";
-import { BrainIcon, Cancel01Icon, Search01Icon } from "@/components/foundations/icons";
+import { Cancel01Icon, Search01Icon } from "@/components/foundations/icons";
 
-import { Button } from "@/components/base/buttons/button";
 import { Kbd } from "@/components/base/kbd/kbd";
-import { Tooltip, TooltipTrigger } from "@/components/base/tooltip/tooltip";
 import {
   ScrollFade,
   useScrollFade,
@@ -92,28 +90,12 @@ function DashboardShellInner({ children }: { children: React.ReactNode }) {
     </div>
   );
 
-  const memoriesAction = (
-    <TooltipTrigger delay={300}>
-      <Button
-        variant="ghost"
-        size="small"
-        iconOnly
-        leadingIcon={BrainIcon}
-        aria-label="Memories"
-        onClick={() => setMemoriesOpen(true)}
-        className="rounded-full"
-      />
-      <Tooltip placement="bottom">Memories</Tooltip>
-    </TooltipTrigger>
-  );
-
   return (
-    <div className="flex h-dvh w-full flex-col overflow-hidden bg-background-full">
+    <div className="flux-dashboard flex h-dvh w-full flex-col overflow-hidden">
       <FluxSplitTopbar
         homeHref="/dashboard"
         homeAriaLabel="Flux dashboard"
         centerSlot={searchPill}
-        rightActions={memoriesAction}
         onMemoriesOpen={() => setMemoriesOpen(true)}
       />
 
@@ -127,7 +109,7 @@ function DashboardShellInner({ children }: { children: React.ReactNode }) {
         </main>
         <ScrollFade
           progress={mainFade.progress}
-          surfaceClassName="from-background-full"
+          surfaceClassName="from-(--dashboard-background)"
         />
       </div>
 
