@@ -186,12 +186,8 @@ function GlossyActionButton({
     <button
       type="button"
       onClick={onClick}
-      className="group/pixel relative isolate inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 overflow-hidden rounded-full bg-accent-600 px-4 text-caption-1-semibold text-text-white shadow-[var(--shadow-button-primary)] ring-1 ring-button-primary-ring transition-[scale,box-shadow] duration-150 ease-out hover:shadow-[var(--shadow-button-primary-hover)] active:scale-[0.985] focus-visible:ring-3 focus-visible:ring-accent-600/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background-primary-default focus-visible:outline-none [text-shadow:0_1px_1px_color-mix(in_srgb,var(--color-accent-950)_35%,transparent)]"
+      className="flux-glossy-btn group/pixel inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-full px-4 text-caption-1-semibold ring-1 ring-button-primary-ring focus-visible:ring-3 focus-visible:ring-accent-600/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background-primary-default focus-visible:outline-none"
     >
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 rounded-[inherit] bg-[linear-gradient(180deg,rgb(255_255_255/0.12),transparent_45%,color-mix(in_srgb,var(--color-accent-950)_18%,transparent))]"
-      />
       {children}
     </button>
   );

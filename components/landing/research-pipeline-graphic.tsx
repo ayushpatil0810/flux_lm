@@ -8,6 +8,7 @@ import {
   WordGlyph,
   YouTubeGlyph,
 } from "@/components/landing/source-stickers";
+import { handleTablistKeyDown } from "@/components/landing/tablist-keyboard";
 import { cx } from "@/utils/cx";
 
 interface PipelineSource {
@@ -105,6 +106,7 @@ export function ResearchPipelineGraphic({ className }: { className?: string }) {
         <div
           role="tablist"
           aria-label="Sample source files"
+          onKeyDown={handleTablistKeyDown}
           className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1"
         >
           {PIPELINE_SOURCES.map((src, idx) => {
@@ -114,6 +116,7 @@ export function ResearchPipelineGraphic({ className }: { className?: string }) {
                 key={src.id}
                 type="button"
                 role="tab"
+                tabIndex={isActive ? 0 : -1}
                 aria-selected={isActive}
                 onClick={() => {
                   setActiveIdx(idx);
@@ -167,6 +170,16 @@ export function ResearchPipelineGraphic({ className }: { className?: string }) {
                 />
               );
             })}
+            <path
+              key={`flow-${active.id}`}
+              d={`M 0 ${active.rowY} C 38 ${active.rowY}, 36 132, 72 132`}
+              pathLength={100}
+              stroke="var(--color-accent-200)"
+              strokeWidth={2}
+              strokeLinecap="round"
+              strokeDasharray="14 86"
+              className="flux-flow-dash"
+            />
             <line
               x1="72"
               y1="132"

@@ -15,7 +15,7 @@ const navLinks = [
 ] as const;
 
 const navPrimaryCtaClass =
-  "inline-flex h-8 shrink-0 items-center justify-center rounded-full bg-accent-600 px-3.5 text-caption-1-medium whitespace-nowrap text-text-white shadow-[var(--shadow-button-primary)] ring-1 ring-button-primary-ring transition-[scale,box-shadow] duration-150 ease-out hover:shadow-[var(--shadow-button-primary-hover)] active:scale-[0.985] active:shadow-[var(--shadow-button-primary-active)] motion-reduce:transition-none motion-reduce:active:scale-100 focus-visible:ring-2 focus-visible:ring-border-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background-primary-default focus-visible:outline-none [text-shadow:0_1px_1px_color-mix(in_srgb,var(--color-accent-950)_35%,transparent)]";
+  "flux-glossy-btn inline-flex h-8 shrink-0 items-center justify-center rounded-full px-3.5 text-caption-1-medium whitespace-nowrap ring-1 ring-button-primary-ring focus-visible:ring-2 focus-visible:ring-border-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background-primary-default focus-visible:outline-none";
 
 /**
  * Centered floating glass pill navigation for the landing page.

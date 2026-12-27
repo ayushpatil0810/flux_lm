@@ -480,12 +480,8 @@ export function FlashcardsViewer({
               <button
                 type="button"
                 onClick={reviewMissed}
-                className="relative isolate inline-flex h-10 cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-full bg-accent-600 px-5 text-body-2-medium text-text-white shadow-[var(--shadow-button-primary)] ring-1 ring-button-primary-ring transition-[scale,box-shadow] duration-150 hover:shadow-[var(--shadow-button-primary-hover)] active:scale-[0.985] focus-visible:ring-3 focus-visible:ring-accent-600/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background-primary-default focus-visible:outline-none"
+                className="flux-glossy-btn inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-full px-5 text-body-2-medium ring-1 ring-button-primary-ring focus-visible:ring-3 focus-visible:ring-accent-600/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background-primary-default focus-visible:outline-none"
               >
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 -z-10 rounded-[inherit] bg-[linear-gradient(180deg,rgb(255_255_255/0.12),transparent_45%,color-mix(in_srgb,var(--color-accent-950)_18%,transparent))]"
-                />
                 Review {reviewIds.length} missed
               </button>
             ) : null}
@@ -494,10 +490,10 @@ export function FlashcardsViewer({
               type="button"
               onClick={() => restartAll(masteredAll)}
               className={cx(
-                "inline-flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-full px-5 text-body-2-medium transition-colors focus-visible:ring-2 focus-visible:ring-border-focus-ring focus-visible:outline-none",
+                "inline-flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-full px-5 text-body-2-medium focus-visible:ring-2 focus-visible:ring-border-focus-ring focus-visible:outline-none",
                 masteredAll
-                  ? "relative isolate overflow-hidden bg-accent-600 text-text-white shadow-[var(--shadow-button-primary)] ring-1 ring-button-primary-ring hover:shadow-[var(--shadow-button-primary-hover)]"
-                  : "border border-border-button-default bg-background-secondary-default text-text-primary hover:border-border-button-hover",
+                  ? "flux-glossy-btn ring-1 ring-button-primary-ring"
+                  : "border border-border-button-default bg-background-secondary-default text-text-primary transition-colors hover:border-border-button-hover",
               )}
             >
               {masteredAll ? <ShuffleGlyph /> : <RefreshIcon className="size-3.5" aria-hidden />}

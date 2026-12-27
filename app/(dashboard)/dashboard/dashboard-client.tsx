@@ -92,15 +92,14 @@ function GlossyPrimaryButton({
       type="button"
       onClick={onClick}
       className={cx(
-        "group/pixel relative isolate inline-flex h-10 shrink-0 cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-full bg-accent-600 px-4 text-body-2-medium font-medium whitespace-nowrap text-text-white outline-none select-none shadow-[var(--shadow-button-primary)] ring-1 ring-button-primary-ring transition-[scale,box-shadow] duration-150 ease-out hover:shadow-[var(--shadow-button-primary-hover)] active:scale-[0.985] active:shadow-[var(--shadow-button-primary-active)] motion-reduce:transition-none motion-reduce:active:scale-100 focus-visible:ring-3 focus-visible:ring-accent-600/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background-full [text-shadow:0_1px_1px_color-mix(in_srgb,var(--color-accent-950)_35%,transparent)]",
+        "flux-glossy-btn inline-flex h-10 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full px-4 text-body-2-medium font-medium whitespace-nowrap outline-none select-none ring-1 ring-button-primary-ring focus-visible:ring-3 focus-visible:ring-accent-600/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background-full",
         className,
       )}
     >
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 rounded-[inherit] bg-[linear-gradient(180deg,rgb(255_255_255/0.12),transparent_45%,color-mix(in_srgb,var(--color-accent-950)_18%,transparent))]"
+      <Add01Icon
+        className="size-4 shrink-0"
+        aria-hidden
       />
-      <Add01Icon className="size-4 shrink-0" aria-hidden />
       <span>{children}</span>
     </button>
   );

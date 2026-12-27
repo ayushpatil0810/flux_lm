@@ -1,17 +1,4 @@
 import type { Metadata } from "next";
-import {
-  Bookmark02Icon,
-  BrainIcon,
-  Doc01Icon,
-  Globe02Icon,
-  Layers01Icon,
-  Note01Icon,
-  Pdf01Icon,
-  Presentation01Icon,
-  TextSquareIcon,
-  Xls01Icon,
-  YoutubeIcon,
-} from "@/components/foundations/icons";
 
 import { LandingTopbar } from "@/components/shell/landing-topbar";
 import { LandingFooter } from "@/components/shell/landing-footer";
@@ -20,80 +7,46 @@ import { HeroStickerArc } from "@/components/landing/source-stickers";
 import { WorkspaceShowcase } from "@/components/landing/workspace-showcase";
 import { ResearchPipelineGraphic } from "@/components/landing/research-pipeline-graphic";
 import { ArtifactsShowcase } from "@/components/landing/artifacts-showcase";
+import { FormatsFocusBento } from "@/components/landing/formats-focus-bento";
 import { ClosingBand } from "@/components/landing/closing-band";
+import { ParallaxLayer } from "@/components/landing/parallax-layer";
 import { ScrollReveal } from "@/components/landing/scroll-reveal";
+import { SITE_URL } from "@/lib/site";
+
+const LANDING_DESCRIPTION =
+  "Put your PDFs, Word docs, spreadsheets, slide decks, web articles, and YouTube videos in one workspace. Ask questions in plain English and see the exact page or moment behind every answer.";
 
 export const metadata: Metadata = {
   title: { absolute: "Flux | Think deeper with everything you read" },
-  description:
-    "Put your PDFs, Word docs, spreadsheets, slide decks, web articles, and YouTube videos in one workspace. Ask questions in plain English and see the exact page or moment behind every answer.",
+  description: LANDING_DESCRIPTION,
+  alternates: { canonical: "/" },
 };
 
-const FORMAT_SPECS = [
-  {
-    icon: Pdf01Icon,
-    color: "text-text-error-primary",
-    name: "PDFs",
-    detail: "Opens right to the exact page you need.",
-  },
-  {
-    icon: Doc01Icon,
-    color: "text-text-accent",
-    name: "Word documents",
-    detail: "Keeps headings, lists, and tables easy to read.",
-  },
-  {
-    icon: Xls01Icon,
-    color: "text-state-success-text",
-    name: "Excel spreadsheets",
-    detail: "Browse sheets, search rows, and copy data in one click.",
-  },
-  {
-    icon: Presentation01Icon,
-    color: "text-status-orange-text",
-    name: "PowerPoint slides",
-    detail: "Flip through one slide at a time or read the whole deck.",
-  },
-  {
-    icon: YoutubeIcon,
-    color: "text-text-error-primary",
-    name: "YouTube videos",
-    detail: "Read along with the transcript and jump to the exact moment.",
-  },
-  {
-    icon: Globe02Icon,
-    color: "text-text-accent",
-    name: "Web articles",
-    detail: "Saves just the article, without ads or clutter.",
-  },
-  {
-    icon: TextSquareIcon,
-    color: "text-status-purple-text",
-    name: "Notes & Markdown",
-    detail: "Keep formatted outlines, drafts, and meeting notes together.",
-  },
-  {
-    icon: Note01Icon,
-    color: "text-foreground-icon-secondary",
-    name: "Pasted text",
-    detail: "Drop in quick notes or save favorite answers right back in.",
-  },
-] as const;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Flux",
+  applicationCategory: "EducationalApplication",
+  operatingSystem: "Web",
+  url: SITE_URL,
+  description: LANDING_DESCRIPTION,
+};
 
 function HeroSection() {
   return (
     <section className="px-4 pt-8 pb-16 sm:px-6 sm:pt-12 sm:pb-24">
       <HeroStickerArc>
-        <h1 className="flux-hero-enter font-display text-display-3-semibold tracking-[-0.03em] text-balance text-text-primary sm:text-display-2-semibold lg:text-display-1-semibold">
+        <h1 className="flux-hero-enter font-display text-display-3-semibold text-text-primary sm:text-display-2-semibold lg:text-display-1-semibold tracking-[-0.03em] text-balance">
           Everything you read, finally connected.
         </h1>
 
         <p
-          className="flux-hero-enter mt-4 max-w-lg text-headline-regular leading-relaxed text-balance text-text-secondary"
+          className="flux-hero-enter text-headline-regular text-text-secondary mt-4 max-w-xl leading-relaxed text-balance"
           style={{ animationDelay: "90ms" }}
         >
-          Keep your files, videos, and links together. Get cited answers and
-          study tools in seconds.
+          Bring your PDFs, slides, spreadsheets, videos, and links into one
+          workspace. Ask anything and get answers that cite the exact page or
+          moment.
         </p>
 
         <div
@@ -103,18 +56,27 @@ function HeroSection() {
           <LandingPrimaryCta />
           <a
             href="#how-it-works"
-            className="inline-flex h-11 items-center justify-center rounded-full px-4 text-body-medium text-text-secondary transition-colors hover:bg-background-secondary-default hover:text-text-primary focus-visible:ring-2 focus-visible:ring-border-focus-ring focus-visible:outline-none"
+            className="text-body-medium text-text-secondary hover:bg-background-secondary-default hover:text-text-primary focus-visible:ring-border-focus-ring inline-flex h-11 items-center justify-center rounded-full px-4 transition-colors focus-visible:ring-2 focus-visible:outline-none"
           >
             See how it works
           </a>
         </div>
+
+        <p
+          className="flux-hero-enter text-caption-1-regular text-text-tertiary mt-4"
+          style={{ animationDelay: "220ms" }}
+        >
+          Sign in with Google, GitHub, or email.
+        </p>
       </HeroStickerArc>
 
       <div
         className="flux-hero-enter mt-12 sm:mt-14 lg:mt-16"
-        style={{ animationDelay: "260ms" }}
+        style={{ animationDelay: "300ms" }}
       >
-        <WorkspaceShowcase />
+        <ParallaxLayer offset={-20}>
+          <WorkspaceShowcase />
+        </ParallaxLayer>
       </div>
     </section>
   );
@@ -124,22 +86,22 @@ function VerificationSection() {
   return (
     <section
       id="how-it-works"
-      className="scroll-mt-24 border-t border-separator-border px-4 py-16 sm:px-6 sm:py-24"
+      className="border-separator-border scroll-mt-24 border-t px-4 py-16 sm:px-6 sm:py-24"
     >
       <ScrollReveal className="mx-auto max-w-5xl">
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 className="font-display text-display-4-semibold tracking-[-0.025em] text-balance text-text-primary sm:text-display-3-semibold">
+        <ParallaxLayer offset={10} className="mx-auto max-w-2xl text-center">
+          <h2 className="font-display text-display-4-semibold text-text-primary sm:text-display-3-semibold tracking-[-0.025em] text-balance">
             Every answer points back to your files.
           </h2>
-          <p className="mt-3 text-body-regular text-balance text-text-secondary">
+          <p className="text-body-regular text-text-secondary mt-3 text-balance">
             Click any file to see how Flux pulls the exact quote and links
             straight to it.
           </p>
-        </div>
+        </ParallaxLayer>
 
-        <div className="mt-10">
+        <ParallaxLayer offset={-16} className="mt-10">
           <ResearchPipelineGraphic />
-        </div>
+        </ParallaxLayer>
       </ScrollReveal>
     </section>
   );
@@ -149,22 +111,22 @@ function ArtifactsSection() {
   return (
     <section
       id="study-tools"
-      className="scroll-mt-24 border-t border-separator-border px-4 py-16 sm:px-6 sm:py-24"
+      className="border-separator-border scroll-mt-24 border-t px-4 py-16 sm:px-6 sm:py-24"
     >
       <ScrollReveal className="mx-auto max-w-6xl">
-        <div className="max-w-2xl">
-          <h2 className="font-display text-display-4-semibold tracking-[-0.025em] text-balance text-text-primary sm:text-display-3-semibold">
+        <ParallaxLayer offset={10} className="max-w-2xl">
+          <h2 className="font-display text-display-4-semibold text-text-primary sm:text-display-3-semibold tracking-[-0.025em] text-balance">
             Six ways to remember what you read.
           </h2>
-          <p className="mt-3 text-body-regular leading-relaxed text-text-secondary">
+          <p className="text-body-regular text-text-secondary mt-3 leading-relaxed">
             Pick the files you want to study and let Flux build clean notes,
             practice questions, or visual maps right beside your chat.
           </p>
-        </div>
+        </ParallaxLayer>
 
-        <div className="mt-10">
+        <ParallaxLayer offset={-16} className="mt-10">
           <ArtifactsShowcase />
-        </div>
+        </ParallaxLayer>
       </ScrollReveal>
     </section>
   );
@@ -174,101 +136,22 @@ function FormatsAndErgonomicsSection() {
   return (
     <section
       id="formats"
-      className="scroll-mt-24 border-t border-separator-border px-4 py-16 sm:px-6 sm:py-24"
+      className="border-separator-border scroll-mt-24 border-t px-4 py-16 sm:px-6 sm:py-24"
     >
-      <ScrollReveal className="mx-auto grid max-w-6xl gap-14 lg:grid-cols-12 lg:gap-12">
-        <div className="lg:col-span-7">
-          <h2 className="font-display text-title-1-semibold tracking-[-0.02em] text-text-primary sm:text-display-4-semibold">
-            Everything you read, in one place
+      <ScrollReveal className="mx-auto max-w-6xl">
+        <ParallaxLayer offset={10} className="max-w-2xl">
+          <h2 className="font-display text-display-4-semibold text-text-primary sm:text-display-3-semibold tracking-[-0.025em] text-balance">
+            Works with the files you already have.
           </h2>
-          <p className="mt-3 max-w-prose text-body-regular text-text-secondary">
-            Open and read every file right next to your chat, without bouncing
-            between five different apps.
+          <p className="text-body-regular text-text-secondary mt-3 leading-relaxed">
+            Read every source right beside your chat, stay locked on what
+            matters, and save your best insights in one click.
           </p>
+        </ParallaxLayer>
 
-          <ul className="mt-8 grid divide-y divide-separator-border border-y border-separator-border sm:grid-cols-2 sm:gap-x-8">
-            {FORMAT_SPECS.map((item) => {
-              const Icon = item.icon;
-              return (
-                <li key={item.name} className="flex items-start gap-3 py-4">
-                  <Icon
-                    className={`mt-0.5 size-5 shrink-0 ${item.color}`}
-                    aria-hidden
-                  />
-                  <div className="min-w-0">
-                    <p className="text-body-medium text-text-primary">
-                      {item.name}
-                    </p>
-                    <p className="mt-0.5 text-body-2-regular leading-relaxed text-text-secondary">
-                      {item.detail}
-                    </p>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-
-        <div className="lg:col-span-5">
-          <h2 className="font-display text-title-1-semibold tracking-[-0.02em] text-text-primary sm:text-display-4-semibold">
-            Made for real focus
-          </h2>
-          <p className="mt-3 text-body-regular text-text-secondary">
-            Simple tools that stay out of your way until you need them.
-          </p>
-
-          <dl className="mt-8 divide-y divide-separator-border border-y border-separator-border">
-            <div className="flex items-start gap-3.5 py-5">
-              <BrainIcon
-                className="mt-0.5 size-5 shrink-0 text-foreground-icon-secondary"
-                aria-hidden
-              />
-              <div>
-                <dt className="text-body-medium text-text-primary">
-                  Remembers what matters to you
-                </dt>
-                <dd className="mt-1 text-body-2-regular leading-relaxed text-text-secondary">
-                  View, edit, or delete what Flux remembers about your
-                  preferences anytime. It steps aside whenever you focus on
-                  specific files.
-                </dd>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-3.5 py-5">
-              <Layers01Icon
-                className="mt-0.5 size-5 shrink-0 text-foreground-icon-secondary"
-                aria-hidden
-              />
-              <div>
-                <dt className="text-body-medium text-text-primary">
-                  Ask across everything at once
-                </dt>
-                <dd className="mt-1 text-body-2-regular leading-relaxed text-text-secondary">
-                  Compare a PDF, a YouTube talk, and a spreadsheet in one
-                  question, or focus on a single file when you want a tighter
-                  answer.
-                </dd>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-3.5 py-5">
-              <Bookmark02Icon
-                className="mt-0.5 size-5 shrink-0 text-foreground-icon-secondary"
-                aria-hidden
-              />
-              <div>
-                <dt className="text-body-medium text-text-primary">
-                  Turn great replies into notes
-                </dt>
-                <dd className="mt-1 text-body-2-regular leading-relaxed text-text-secondary">
-                  Save any helpful answer back into your workspace as a note,
-                  with all its source links neatly attached.
-                </dd>
-              </div>
-            </div>
-          </dl>
-        </div>
+        <ParallaxLayer offset={-16} className="mt-10">
+          <FormatsFocusBento />
+        </ParallaxLayer>
       </ScrollReveal>
     </section>
   );
@@ -276,9 +159,21 @@ function FormatsAndErgonomicsSection() {
 
 export default function Home() {
   return (
-    <div className="flux-landing flex min-h-dvh flex-col bg-background-full text-text-primary">
+    <div className="flux-landing bg-background-full text-text-primary flex min-h-dvh flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <a
+        href="#main"
+        className="focus:bg-background-primary-default focus:text-body-2-medium focus:text-text-primary focus:ring-border-focus-ring sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-full focus:px-4 focus:py-2 focus:shadow-md focus:ring-2 focus:outline-none"
+      >
+        Skip to content
+      </a>
       <LandingTopbar />
-      <main className="flex-1">
+      <main id="main" className="flex-1">
         <HeroSection />
         <VerificationSection />
         <ArtifactsSection />

@@ -44,6 +44,12 @@ export function LandingFooter() {
           >
             Study tools
           </a>
+          <a
+            href="#formats"
+            className="rounded-full px-3 py-1.5 text-body-2-medium text-text-secondary transition-colors hover:bg-background-secondary-default hover:text-text-primary focus-visible:ring-2 focus-visible:ring-border-focus-ring focus-visible:outline-none"
+          >
+            What it reads
+          </a>
           <Link
             href="/dashboard"
             className="rounded-full px-3 py-1.5 text-body-2-medium text-text-secondary transition-colors hover:bg-background-secondary-default hover:text-text-primary focus-visible:ring-2 focus-visible:ring-border-focus-ring focus-visible:outline-none"

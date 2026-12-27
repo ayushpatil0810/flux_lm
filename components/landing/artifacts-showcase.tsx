@@ -15,6 +15,7 @@ import {
   QuizViewer,
   type QuizQuestion,
 } from "@/components/flux/artifacts/quiz-viewer";
+import { handleTablistKeyDown } from "@/components/landing/tablist-keyboard";
 import { cx } from "@/utils/cx";
 
 const FRIENDLY_DESCRIPTIONS: Record<ArtifactType, string> = {
@@ -236,6 +237,8 @@ export function ArtifactsShowcase() {
                     key={branch.id}
                     role="button"
                     tabIndex={0}
+                    aria-label={branch.label}
+                    aria-pressed={isActive}
                     onClick={() => setActiveBranch(branch.id)}
                     onKeyDown={(e) => {
                       if (e.key === "Enter" || e.key === " ") {
@@ -243,7 +246,7 @@ export function ArtifactsShowcase() {
                         setActiveBranch(branch.id);
                       }
                     }}
-                    className="cursor-pointer outline-none"
+                    className="flux-map-node cursor-pointer outline-none"
                   >
                     <rect
                       x="250"
@@ -330,6 +333,7 @@ export function ArtifactsShowcase() {
       <div
         role="tablist"
         aria-label="Flux study tools"
+        onKeyDown={handleTablistKeyDown}
         className="divide-y divide-separator-border border-y border-separator-border lg:col-span-5"
       >
         {ARTIFACT_TYPE_ORDER.map((type) => {
@@ -339,6 +343,7 @@ export function ArtifactsShowcase() {
               key={type}
               type="button"
               role="tab"
+              tabIndex={isActive ? 0 : -1}
               aria-selected={isActive}
               onClick={() => setSelected(type)}
               className={cx(

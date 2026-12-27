@@ -183,12 +183,8 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={isBusy}
-              className="group/pixel relative isolate mt-1 inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-full bg-accent-600 px-5 text-body-medium font-medium text-text-white outline-none select-none shadow-[var(--shadow-button-primary)] ring-1 ring-button-primary-ring transition-[scale,box-shadow,opacity] duration-150 ease-out hover:shadow-[var(--shadow-button-primary-hover)] active:scale-[0.985] active:shadow-[var(--shadow-button-primary-active)] motion-reduce:transition-none motion-reduce:active:scale-100 focus-visible:ring-3 focus-visible:ring-accent-600/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background-full disabled:cursor-not-allowed disabled:opacity-60 disabled:active:scale-100 [text-shadow:0_1px_1px_color-mix(in_srgb,var(--color-accent-950)_35%,transparent)]"
+              className="flux-glossy-btn group/pixel mt-1 inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full px-5 text-body-medium font-medium outline-none select-none ring-1 ring-button-primary-ring focus-visible:ring-3 focus-visible:ring-accent-600/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background-full disabled:cursor-not-allowed disabled:opacity-60"
             >
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 -z-10 rounded-[inherit] bg-[linear-gradient(180deg,rgb(255_255_255/0.12),transparent_45%,color-mix(in_srgb,var(--color-accent-950)_18%,transparent))]"
-              />
               <span>
                 {isSubmitting
                   ? isSignUp

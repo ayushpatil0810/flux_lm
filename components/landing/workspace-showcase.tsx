@@ -14,6 +14,7 @@ import {
   YoutubeIcon,
 } from "@/components/foundations/icons";
 import { FluxLogo } from "@/components/foundations/logo/flux-logo";
+import { handleTablistKeyDown } from "@/components/landing/tablist-keyboard";
 import { cx } from "@/utils/cx";
 
 interface DemoSource {
@@ -106,11 +107,13 @@ export function WorkspaceShowcase() {
   const [quizChoice, setQuizChoice] = React.useState<number | null>(null);
   const [mobilePane, setMobilePane] = React.useState<MobilePane>("chat");
   const [pulseAdd, setPulseAdd] = React.useState(false);
+  const [explored, setExplored] = React.useState(false);
 
   const activeSource =
     DEMO_SOURCES.find((src) => src.id === selectedSourceId) ?? DEMO_SOURCES[0];
 
   function openCitation(sourceId: string) {
+    setExplored(true);
     setSelectedSourceId(sourceId);
     setShowPreview(true);
     setMobilePane("sources");
@@ -132,6 +135,7 @@ export function WorkspaceShowcase() {
         onClick={() => openCitation(sourceId)}
         className={cx(
           "mx-0.5 inline-flex h-5 min-w-5 cursor-pointer items-center justify-center rounded-md px-1 align-baseline font-mono text-caption-2-semibold transition-colors focus-visible:ring-2 focus-visible:ring-border-focus-ring focus-visible:outline-none",
+          !explored && !isActive && "flux-cite-hint",
           isActive
             ? "bg-accent-600 text-text-white"
             : "bg-background-tertiary-default text-text-primary hover:bg-badge-new-background hover:text-badge-new-text",
@@ -205,16 +209,15 @@ export function WorkspaceShowcase() {
               setTimeout(() => setPulseAdd(false), 600);
             }}
             className={cx(
-              "relative isolate inline-flex h-8 w-full cursor-pointer items-center justify-between overflow-hidden rounded-full bg-accent-600 ps-3 pe-2 text-caption-1-medium text-text-white shadow-[var(--shadow-button-primary)] ring-1 ring-button-primary-ring transition-[scale,box-shadow] duration-150 ease-out active:scale-[0.985] focus-visible:ring-2 focus-visible:ring-border-focus-ring focus-visible:outline-none [text-shadow:0_1px_1px_color-mix(in_srgb,var(--color-accent-950)_35%,transparent)]",
-              pulseAdd && "scale-[0.985]",
+              "flux-glossy-btn inline-flex h-8 w-full cursor-pointer items-center justify-between rounded-full ps-3 pe-2 text-caption-1-medium ring-1 ring-button-primary-ring focus-visible:ring-2 focus-visible:ring-border-focus-ring focus-visible:outline-none",
+              pulseAdd && "scale-[0.98]",
             )}
           >
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 -z-10 rounded-[inherit] bg-[linear-gradient(180deg,rgb(255_255_255/0.12),transparent_45%,color-mix(in_srgb,var(--color-accent-950)_18%,transparent))]"
-            />
             <span>Add source</span>
-            <Add01Icon className="size-3.5 shrink-0" aria-hidden />
+            <Add01Icon
+              className="size-3.5 shrink-0"
+              aria-hidden
+            />
           </button>
 
           <ul className="mt-1 flex flex-col gap-0.5">
@@ -328,6 +331,7 @@ export function WorkspaceShowcase() {
       <div
         role="tablist"
         aria-label="Preview study tool"
+        onKeyDown={handleTablistKeyDown}
         className="grid grid-cols-3 gap-1 rounded-xl bg-segmented-control-background p-1 ring-1 ring-separator-border"
       >
         {(
@@ -341,6 +345,7 @@ export function WorkspaceShowcase() {
             key={tab.id}
             type="button"
             role="tab"
+            tabIndex={artifactTab === tab.id ? 0 : -1}
             aria-selected={artifactTab === tab.id}
             onClick={() => setArtifactTab(tab.id)}
             className={cx(
@@ -521,6 +526,7 @@ export function WorkspaceShowcase() {
         <div
           role="tablist"
           aria-label="Workspace preview"
+          onKeyDown={handleTablistKeyDown}
           className="inline-flex items-center gap-1 rounded-full bg-background-secondary-default p-1 ring-1 ring-separator-border"
         >
           {(
@@ -534,6 +540,7 @@ export function WorkspaceShowcase() {
               key={pane.id}
               type="button"
               role="tab"
+              tabIndex={mobilePane === pane.id ? 0 : -1}
               aria-selected={mobilePane === pane.id}
               onClick={() => setMobilePane(pane.id)}
               className={cx(

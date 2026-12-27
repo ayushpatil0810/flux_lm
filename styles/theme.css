@@ -441,10 +441,10 @@
     0 6px 16px -6px color-mix(in srgb, var(--color-accent-600) 55%, transparent),
     0 1px 2px color-mix(in srgb, var(--color-accent-900) 30%, transparent);
   --shadow-button-primary-hover:
-    inset 0 1px 0 0 rgb(255 255 255 / 0.4),
+    inset 0 1px 0 0 rgb(255 255 255 / 0.42),
     inset 0 -1px 0 0 color-mix(in srgb, var(--color-accent-950) 35%, transparent),
-    0 8px 18px -6px color-mix(in srgb, var(--color-accent-600) 60%, transparent),
-    0 1px 3px color-mix(in srgb, var(--color-accent-900) 32%, transparent);
+    0 7px 18px -6px color-mix(in srgb, var(--color-accent-600) 62%, transparent),
+    0 1px 3px color-mix(in srgb, var(--color-accent-900) 30%, transparent);
   --shadow-button-primary-active:
     inset 0 1px 2px 0 color-mix(in srgb, var(--color-accent-950) 38%, transparent),
     0 1px 2px color-mix(in srgb, var(--color-accent-900) 24%, transparent);
@@ -738,9 +738,9 @@
     0 6px 16px -6px color-mix(in srgb, var(--color-accent-600) 42%, transparent),
     0 1px 2px rgb(0 0 0 / 0.35);
   --shadow-button-primary-hover:
-    inset 0 1px 0 0 rgb(255 255 255 / 0.36),
-    inset 0 -1px 0 0 color-mix(in srgb, var(--color-accent-950) 45%, transparent),
-    0 8px 18px -6px color-mix(in srgb, var(--color-accent-500) 48%, transparent),
+    inset 0 1px 0 0 rgb(255 255 255 / 0.38),
+    inset 0 -1px 0 0 color-mix(in srgb, var(--color-accent-950) 42%, transparent),
+    0 7px 18px -6px color-mix(in srgb, var(--color-accent-500) 50%, transparent),
     0 1px 3px rgb(0 0 0 / 0.4);
   --shadow-button-primary-active:
     inset 0 1px 2px 0 color-mix(in srgb, var(--color-accent-950) 48%, transparent),
@@ -795,7 +795,7 @@
   --color-closing-band-pattern: rgb(255 255 255 / 0.05);
   --shadow-closing-band: var(--shadow-lg);
   --color-closing-cta-background: var(--color-accent-600);
-  --color-closing-cta-hover: var(--color-accent-600);
+  --color-closing-cta-hover: color-mix(in srgb, var(--color-accent-600) 93%, white);
   --color-closing-cta-text: var(--color-text-white);
   --color-closing-cta-ring: var(--color-button-primary-ring);
   --shadow-closing-cta: var(--shadow-button-primary);
